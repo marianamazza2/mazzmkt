@@ -2,11 +2,12 @@ import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
 import { Highlighted } from "@/components/ui/underline-mark";
+import { SliderDots, useSliderIndex } from "@/components/ui/slider-dots";
 
 // Proceso de las páginas de servicio, igual en todas: una barra por paso, de gris oscuro a gris claro,
 // y el último en blanco con un check. Debajo de cada barra, el título y la explicación.
 // En ordenador, las barras van en fila (la primera redondeada a la izquierda y la última a la derecha);
-// en móvil, cada paso es una tarjeta de un slider horizontal (asoma la siguiente). Al entrar en pantalla aparecen de una en una.
+// en móvil, un slider de un paso por pantalla (línea arriba, como «Lo que hacemos» de la home) con puntos. Al entrar en pantalla aparecen de una en una.
 // Con «reducir movimiento» activado, aparecen ya todas.
 export type ProcessStep = { title: string; description: string };
 
@@ -22,6 +23,7 @@ function barColor(i: number, total: number) {
 
 export function ProcessTimeline({ steps, label = "Cómo trabajamos" }: { steps: ProcessStep[]; label?: string }) {
   const ref = useRef<HTMLOListElement>(null);
+  const slider = useSliderIndex<HTMLDivElement>(steps.length);
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
   const reduceMotion = useReducedMotion();
   const shown = inView || Boolean(reduceMotion);
@@ -36,9 +38,10 @@ export function ProcessTimeline({ steps, label = "Cómo trabajamos" }: { steps: 
           {steps.length} pasos
         </span>
       </div>
+      <div ref={slider.ref} onScroll={slider.onScroll} className="hide-scrollbar -mx-5 overflow-x-auto snap-x snap-mandatory scroll-px-5 px-5 md:mx-0 md:overflow-visible md:px-0">
       <ol
         ref={ref}
-        className="hide-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 md:mx-0 md:grid md:gap-x-1 md:gap-y-0 md:overflow-visible md:px-0"
+        className="flex gap-5 md:grid md:gap-x-1 md:gap-y-0"
         style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` } as React.CSSProperties}
       >
         {steps.map((step, i) => {
@@ -47,10 +50,11 @@ export function ProcessTimeline({ steps, label = "Cómo trabajamos" }: { steps: 
           return (
             <motion.li
               key={step.title}
+              data-slide
               initial={{ opacity: 0, y: 8 }}
               animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
               transition={{ duration: reduceMotion ? 0 : 0.35, delay: reduceMotion ? 0 : i * STEP_SECONDS }}
-              className="w-[82%] shrink-0 snap-start rounded-2xl border border-light/10 bg-[#141414] p-6 sm:w-[60%] md:w-auto md:rounded-none md:border-0 md:bg-transparent md:p-0"
+              className="w-full shrink-0 snap-start border-t border-light/13 pt-5 md:w-auto md:border-t-0 md:pt-0"
             >
               {/* La barra (solo en ordenador): número a la izquierda y, en la última, el check a la derecha.
                   En móvil, el número va delante del título */}
@@ -74,6 +78,8 @@ export function ProcessTimeline({ steps, label = "Cómo trabajamos" }: { steps: 
           );
         })}
       </ol>
+      </div>
+      <SliderDots count={steps.length} active={slider.active} />
     </div>
   );
 }
