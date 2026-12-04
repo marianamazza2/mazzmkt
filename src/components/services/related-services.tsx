@@ -5,14 +5,15 @@ import { receptionist } from "@/data/products";
 import { getServicePage, linkProps } from "@/data/service-pages";
 import { trackEvent } from "@/lib/analytics";
 import { Highlighted } from "@/components/ui/underline-mark";
+import { firstMark } from "@/lib/first-mark";
 
 // «Servicios que complementan…», al final de cada página de servicio.
 // El recorrido del cliente en 4 etapas (que te reconozcan, te elijan, te encuentren y te reserven),
-// con una tarjeta por etapa. La etapa del servicio que se está viendo lleva «Estás aquí»; su tarjeta
-// (resaltada con borde blanco) es el servicio hermano, si lo hay, o el propio servicio.
+// con una tarjeta por etapa. La etapa del servicio que se está viendo lleva «Estás aquí»
+// (la única señal: las cuatro tarjetas son iguales, sin borde resaltado ni pastilla).
 // Cada tarjeta enseña todo su texto, es entera un enlace a su servicio (sin botón abajo, más limpia)
 // y todas miden lo mismo.
-// Debajo, una franja clara: «¿No sabes qué servicio necesitas?», con el botón del auditor.
+// Debajo, una tarjeta oscura con borde fino: «¿No sabes qué servicio necesitas?», con el enlace al auditor.
 
 export const STAGES = ["Que te reconozcan", "Que te elijan", "Que te encuentren", "Que te reserven"] as const;
 
@@ -24,7 +25,7 @@ export type RelatedCard = {
   description: string;
   /** Segunda frase, en gris: el detalle */
   more: string;
-  /** Etiqueta en la esquina de la tarjeta resaltada, por ejemplo «Junto a tu web» */
+  /** Etiqueta de la tarjeta, por ejemplo «Junto a tu web». Ya no se muestra (las cuatro tarjetas van iguales) */
   chip?: string;
 };
 
@@ -32,7 +33,7 @@ export type RelatedData = {
   /** Etiqueta de la sección: «Servicios que complementan tu web» */
   label: string;
   title: string;
-  /** Lo que se está viendo, en la pastilla: «Web a medida» */
+  /** Lo que se está viendo: «Web a medida». Ya no se muestra («Estás aquí» basta) */
   viewing: string;
   /** Explicación; las [[frases]] van destacadas en blanco */
   intro: string;
@@ -54,24 +55,14 @@ function cardInfo(href: string) {
 
 function Card({ card, data, current }: { card: RelatedCard; data: RelatedData; current: string }) {
   const isSelf = card.href === current;
-  const highlighted = card.stage === data.stage;
   const { title, kind, link } = cardInfo(card.href);
-  const className = `group flex h-full cursor-pointer flex-col rounded-2xl border p-6 md:p-7 bg-[#141414] transition-colors duration-300 ${
-    highlighted ? "border-light" : "border-light/10 hover:border-light/40"
-  }`;
+  const className = `group flex h-full cursor-pointer flex-col rounded-2xl border p-6 md:p-7 bg-[#141414] border-light/10 transition-colors duration-300 hover:border-light/40`;
 
   const content = (
     <>
-      <div className="flex min-h-7 items-center justify-between gap-3">
-        <span className={`${mono} whitespace-nowrap text-light/60`} style={{ letterSpacing: "0.12em" }}>
-          {isSelf ? data.yours : `+ ${data.yours}`}
-        </span>
-        {card.chip && (
-          <span className={`${mono} whitespace-nowrap rounded-full border border-light px-2.5 py-1 text-[10px] md:text-[11px] text-light`} style={{ letterSpacing: "0.1em" }}>
-            {card.chip}
-          </span>
-        )}
-      </div>
+      <span className={`${mono} whitespace-nowrap text-light/60`} style={{ letterSpacing: "0.12em" }}>
+        {isSelf ? data.yours : `+ ${data.yours}`}
+      </span>
       <h3 className="normal-case mt-3 text-[20px] md:text-[24px] font-bold leading-[1.1] tracking-[-0.025em] text-light">{title}</h3>
       {/* Un nombre propio (Tiqsi) lleva debajo qué es */}
       {kind && (
@@ -129,14 +120,11 @@ export function RelatedServices({ number, data, current, location }: { number: s
       {/* Cabecera: el titular a la izquierda; a la derecha, qué estás viendo y la explicación */}
       <div className="grid gap-6 md:grid-cols-[1.35fr_1fr] md:items-end md:gap-16 mb-6 md:mb-14">
         <SectionHeading number={number} hideNumberOnMobile label={data.label} title={data.title} className="" />
-        {/* «Estás viendo» y la explicación, solo en ordenador: en móvil hablan las filas */}
+        {/* La explicación, solo en ordenador: en móvil hablan las filas.
+            Sin «Estás viendo»: ya lo dice «Estás aquí» en la línea de tiempo */}
         <div className="hidden md:block">
-          <p className={`${mono} flex flex-wrap items-center gap-3 text-light/60`} style={{ letterSpacing: "0.12em" }}>
-            Estás viendo
-            <span className="rounded-full bg-light px-3 py-1 text-dark">{data.viewing}</span>
-          </p>
-          <p className="mt-4 text-body text-[#a1a1a1]">
-            <Highlighted text={data.intro} />
+          <p className="text-body text-[#a1a1a1]">
+            <Highlighted text={firstMark(data.intro)} />
           </p>
         </div>
       </div>
@@ -185,23 +173,25 @@ export function RelatedServices({ number, data, current, location }: { number: s
       </ol>
 
       {/* ¿No sabes qué servicio necesitas? */}
-      {/* En móvil, una tarjeta oscura con borde fino y un enlace; en ordenador, la franja clara */}
-      <div className="mt-10 md:mt-16 flex flex-col gap-3 md:gap-6 rounded-2xl border border-light/13 p-6 md:border-0 md:bg-light md:p-10 md:flex-row md:items-center md:justify-between">
+      {/* Tarjeta oscura con borde fino: en móvil con un enlace, en ordenador con el botón de borde de siempre.
+          Nada de franja clara: no le quita protagonismo al cierre de la página */}
+      <div className="mt-10 md:mt-16 flex flex-col gap-3 md:gap-6 rounded-2xl border border-light/13 p-6 md:p-10 md:flex-row md:items-center md:justify-between">
         <div>
-          <p className="normal-case max-md:font-heading text-[18px] md:text-[24px] font-bold leading-[1.1] tracking-[-0.025em] text-light md:text-dark">¿No sabes qué servicio necesitas?</p>
+          <p className="normal-case max-md:font-heading text-[18px] md:text-[24px] font-bold leading-[1.1] tracking-[-0.025em] text-light">¿No sabes qué servicio necesitas?</p>
           <p className="md:hidden mt-2 text-[14px] leading-[1.5] text-[#a1a1a1]">Analiza tu web gratis y en un minuto tendrás un diagnóstico.</p>
-          <p className="hidden md:block mt-2 text-body text-dark/70">
-            Puedes <strong className="font-semibold text-dark">comenzar con tu web</strong>. Si ya tienes una, <strong className="font-semibold text-dark">analízala gratis</strong> y en <strong className="font-semibold text-dark">1 minuto</strong> tendrás un <strong className="font-semibold text-dark">diagnóstico</strong> con lo que necesitas mejorar.
+          <p className="hidden md:block mt-2 text-body text-[#a1a1a1]">
+            Puedes comenzar con tu web. Si ya tienes una, analízala gratis y en 1 minuto tendrás un diagnóstico con lo que necesitas mejorar.
           </p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row md:shrink-0">
           <TransitionLink
             to="/auditor"
             onClick={() => trackEvent("cta_click", { location, label: "auditor" })}
-            className="self-start py-2 font-mono text-[12px] font-semibold uppercase text-light underline decoration-light/30 underline-offset-[6px] tracking-[0.09em] md:self-auto md:inline-flex md:items-center md:justify-center md:rounded-full md:bg-dark md:px-6 md:py-4 md:font-sans md:text-[15px] md:normal-case md:tracking-normal md:no-underline md:transition-opacity md:hover:opacity-85"
+            className="self-start py-2 font-mono text-[12px] font-semibold uppercase text-light underline decoration-light/30 underline-offset-[6px] tracking-[0.09em] md:self-auto md:inline-flex md:items-center md:justify-center md:gap-3 md:rounded-[40px] md:border md:border-light/30 md:px-8 md:py-[15px] md:text-[13px] md:no-underline md:transition-colors md:hover:border-light"
           >
             <span className="md:hidden">Analizar mi web</span>
-            <span className="hidden md:inline">Analizar mi web gratis</span>
+            <span className="hidden md:inline">ANALIZAR MI WEB GRATIS</span>
+            <ArrowRight className="hidden md:block h-4 w-4" strokeWidth={1.5} />
           </TransitionLink>
         </div>
       </div>

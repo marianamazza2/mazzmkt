@@ -78,7 +78,7 @@ function TiqsiPage() {
           <>
             <span className="md:hidden">Atiende a tus clientes por chat las 24 horas y les da cita en tu agenda.</span>
             <span className="hidden md:inline">
-              <Marks text="Atiende a tus clientes por chat [[las 24 horas]], les contesta y les [[da cita en tu agenda]], con [[las reglas de tu negocio]], mientras tú trabajas o descansas." />
+              <Marks text="Atiende a tus clientes por chat [[las 24 horas]], les contesta y les da cita en tu agenda, con las reglas de tu negocio, mientras tú trabajas o descansas." />
             </span>
           </>
         }
@@ -117,7 +117,7 @@ function TiqsiPage() {
       <ReceptionistDemo
         number="02"
         title="Así atiende"
-        subtitle="[[Responde]] a cualquier hora, [[ofrece los huecos]] libres de tu agenda y [[confirma la cita]] por email. No son guiones rígidos: entiende a cada cliente y responde como lo haría tu mejor recepcionista."
+        subtitle="Responde a cualquier hora, [[ofrece los huecos]] libres de tu agenda y confirma la cita por email. No son guiones rígidos: entiende a cada cliente y responde como lo haría tu mejor recepcionista."
         businessName={demo.businessName}
         conversation={demo.conversation}
         cta={<BookCallButton location="agentes_demo" />}

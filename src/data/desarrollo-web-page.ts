@@ -16,7 +16,8 @@ export const seo = {
 };
 
 export const hero = {
-  title: "Desarrollo web a medida",
+  // «a medida» siempre junto: que la «a» no quede sola al final de la línea
+  title: "Desarrollo web a\u00a0medida",
   subtitle:
     "Diseñamos y programamos la web de tu negocio con [[código propio]], sin plantillas: [[clara]], [[rápida]] y pensada para que tus clientes [[te escriban]].",
 };

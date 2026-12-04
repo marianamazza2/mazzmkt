@@ -37,7 +37,7 @@ function AnimatedText({
   );
 }
 
-// bookCall: en las páginas de servicio, el botón de móvil dice «Reservar llamada»,
+// bookCall: en las páginas de servicio, el botón dice «Reservar llamada» (en móvil y en ordenador),
 // el mismo con el que empieza la página
 // mobileOnly: solo en móvil (Tiqsi: en ordenador no lleva este cierre)
 // lines: el titular, una línea por elemento; la última va junto al botón en escritorio
@@ -103,9 +103,9 @@ export function PageCTA({
                   to="/contacto"
                   className="inline-flex items-center justify-center gap-3 rounded-[40px] border border-light/30 px-4 py-[15px] text-[13px] font-semibold uppercase text-light transition-colors hover:border-light font-mono md:px-8"
                   style={{ letterSpacing: "0.09em" }}
-                  onClick={() => trackEvent("cta_click", { location: "page_cta", label: "comenzar" })}
+                  onClick={() => trackEvent("cta_click", { location: "page_cta", label: bookCall ? "reservar_llamada" : "comenzar" })}
                 >
-                  COMENZAR
+                  {bookCall ? "RESERVAR LLAMADA" : "COMENZAR"}
                   <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                 </TransitionLink>
                 </motion.div>

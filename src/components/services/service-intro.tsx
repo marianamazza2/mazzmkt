@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { Marks } from "@/components/ui/underline-mark";
+import { firstMark } from "@/lib/first-mark";
 import { getServicePage, linkProps } from "@/data/service-pages";
 
 // Punto 01 de las páginas de servicio: qué es el servicio, siempre a la vista (sin desplegable).
@@ -34,7 +35,7 @@ export function ServiceIntro({
   // de las partes se quedan en el HTML (ocultos con CSS en móvil), así que Google los lee igual.
   return (
     <section id={id} className="scroll-mt-20 border-t border-light/13 py-16">
-      <SectionHeading number={number} hideNumberOnMobile label={label} title={title} subtitle={subtitle} className="" />
+      <SectionHeading number={number} hideNumberOnMobile label={label} title={title} subtitle={firstMark(subtitle)} className="" />
       {link && (
         <TransitionLink
           {...linkProps(getServicePage(link.href))}
@@ -52,7 +53,7 @@ export function ServiceIntro({
           viewport={{ once: true, amount: 0.8 }}
           className="text-body text-light/60 mt-4 md:mt-6 max-w-2xl lg:max-w-[60rem]"
         >
-          <Marks text={note} />
+          <Marks text={firstMark(note)} />
           {link && (
             <>
               {" "}
