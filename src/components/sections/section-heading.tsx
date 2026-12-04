@@ -12,6 +12,7 @@ export function SectionHeading({
   brightLabel = false,
   titleSize = "text-section-title",
   subtitleClassName = "",
+  hideNumberOnMobile = false,
 }: {
   number?: string;
   label: string;
@@ -26,6 +27,8 @@ export function SectionHeading({
   titleSize?: string;
   /** Clases extra del subtítulo (p. ej. el desvanecido del «Ver más» en móvil) */
   subtitleClassName?: string;
+  /** Oculta el «01 /» en móvil (la home lo quita para reducir ruido) */
+  hideNumberOnMobile?: boolean;
 }) {
   const muted = onLight ? "text-[#6b6b6b]" : "text-light/60";
 
@@ -43,7 +46,7 @@ export function SectionHeading({
       >
         {number && (
           <>
-            <span>{number} /</span>{" "}
+            <span className={hideNumberOnMobile ? "hidden md:inline" : undefined}>{number} / </span>
           </>
         )}
         {label}

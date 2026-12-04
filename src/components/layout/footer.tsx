@@ -39,7 +39,7 @@ export function Footer() {
           ))}
         </div>
 
-        <nav className="col-span-2 flex flex-wrap justify-center gap-x-3 lg:col-span-1 lg:justify-start lg:gap-x-6">
+        <nav className="col-span-2 flex flex-wrap justify-start gap-x-4 lg:col-span-1 lg:gap-x-6">
           {legalLinks.map(({ to, label: name }) => (
             <TransitionLink
               key={to}
@@ -51,9 +51,9 @@ export function Footer() {
           ))}
         </nav>
 
-        <p className={`${label} col-span-2 mx-auto max-w-[280px] text-center leading-relaxed text-light/65 lg:col-span-1 lg:mx-0 lg:max-w-none lg:whitespace-nowrap lg:text-left lg:text-light`}>
-          &copy; {new Date().getFullYear()} MAZZMKT.<br className="lg:hidden" />{" "}
-          <span>Todos los derechos reservados.</span>
+        <p className={`${label} col-span-2 leading-relaxed text-light/65 lg:col-span-1 lg:max-w-none lg:whitespace-nowrap lg:text-left lg:text-light`}>
+          &copy; {new Date().getFullYear()} MAZZMKT.{" "}
+          <span className="hidden lg:inline">Todos los derechos reservados.</span>
         </p>
       </div>
     </footer>

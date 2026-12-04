@@ -39,13 +39,13 @@ function AnimatedText({
 
 export function PageCTA() {
   return (
-    <section className="relative overflow-hidden bg-dark py-6 md:py-20">
+    <section className="relative overflow-hidden bg-dark py-16 border-t border-light/10 md:border-t-0 md:py-20">
       <div className="container mx-auto px-5 md:px-6 relative z-10">
-        <div className="flex flex-col items-center gap-6 md:flex-row md:justify-center md:gap-0">
-          {/* En móvil, icono y titular quedan centrados como una sola unidad. */}
+        <div className="flex flex-col items-stretch gap-6 md:flex-row md:items-center md:justify-center md:gap-0">
+          {/* En móvil, titular alineado a la izquierda como el resto de la página */}
           <div className="flex items-center gap-2.5 md:contents">
             <MolinilloQueMira className="hidden h-[36px] w-[36px] shrink-0 text-light md:mr-12 md:block md:h-[150px] md:w-[150px] lg:mr-16 lg:h-[190px] lg:w-[190px]" />
-            <div className="min-w-0 text-center md:text-left">
+            <div className="min-w-0 text-left">
               <h2 className="sr-only">Hagamos crecer tus ideas</h2>
               <div
                 aria-hidden
@@ -107,7 +107,7 @@ export function PageCTA() {
           >
             <TransitionLink
               to="/contacto"
-              className="inline-flex items-center justify-center gap-3 rounded-[40px] border border-light/30 px-4 py-[15px] text-[13px] font-semibold uppercase text-light transition-colors hover:border-light font-mono md:px-8"
+              className="flex w-full items-center justify-center gap-3 rounded-[40px] border border-light bg-light px-4 py-[15px] text-[13px] font-semibold uppercase text-dark font-mono"
               style={{ letterSpacing: "0.09em" }}
               onClick={() => trackEvent("cta_click", { location: "page_cta", label: "comenzar" })}
             >
