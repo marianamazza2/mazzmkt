@@ -9,8 +9,8 @@ import { Highlighted } from "@/components/ui/underline-mark";
 // y el enlace a las preguntas frecuentes (solo en ordenador; en móvil se quita para aligerar).
 export function ServiceProcess({ number, steps, label, note }: { number: string; steps: ProcessStep[]; label: string; note?: string }) {
   return (
-    <section id="proceso" className="scroll-mt-20 py-10 md:py-16">
-      <SectionHeading number={number} label="El proceso" title="Así trabajamos" />
+    <section id="proceso" className="scroll-mt-20 border-t border-light/13 py-16 md:border-t-0">
+      <SectionHeading number={number} hideNumberOnMobile label="El proceso" title="Así trabajamos" />
       <ProcessTimeline steps={steps} label={label} />
       {note && (
         <p className="mt-10 md:mt-14 border-t border-light/13 pt-6 md:pt-8 text-body text-[#a1a1a1] max-w-2xl lg:max-w-[60rem]">

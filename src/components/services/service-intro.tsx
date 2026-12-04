@@ -1,7 +1,5 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/sections/section-heading";
-import { ReadMoreButton } from "@/components/ui/read-more-button";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { Marks } from "@/components/ui/underline-mark";
 import { getServicePage, linkProps } from "@/data/service-pages";
@@ -31,22 +29,22 @@ export function ServiceIntro({
   link?: { href: string; label: string };
   parts?: IntroPart[];
 }) {
-  // En móvil, el segundo párrafo y las partes se esconden tras «Ver más» para no cargar de texto la pantalla.
-  // Siguen en el HTML (solo ocultos con CSS), así que Google los lee igual. En ordenador se ve todo.
-  const [expanded, setExpanded] = useState(false);
-  const hasMore = Boolean(note || parts);
+  // En móvil: el primer párrafo entero (sin degradado ni «Ver más»), las partes como filas
+  // (título y etiquetas) y, si hay enlace, solo el enlace. El segundo párrafo y las descripciones
+  // de las partes se quedan en el HTML (ocultos con CSS en móvil), así que Google los lee igual.
   return (
-    <section id={id} className="scroll-mt-20 border-t border-light/13 py-10 md:py-16">
-      <SectionHeading
-        number={number}
-        label={label}
-        title={title}
-        subtitle={subtitle}
-        className=""
-        subtitleClassName={hasMore && !expanded ? "fade-tail" : ""}
-      />
-      {/* Cerrado (solo móvil): el primer párrafo se desvanece al final y el resto espera tras «Ver más» */}
-      <div className={`${expanded ? "block" : "hidden"} md:block`}>
+    <section id={id} className="scroll-mt-20 border-t border-light/13 py-16">
+      <SectionHeading number={number} hideNumberOnMobile label={label} title={title} subtitle={subtitle} className="" />
+      {link && (
+        <TransitionLink
+          {...linkProps(getServicePage(link.href))}
+          className="md:hidden mt-5 inline-flex py-3 font-mono text-[12px] font-semibold uppercase text-light underline decoration-light/30 underline-offset-[6px]"
+          style={{ letterSpacing: "0.09em" }}
+        >
+          {link.label}
+        </TransitionLink>
+      )}
+      <div className="hidden md:block">
       {note && (
         <motion.p
           initial="hidden"
@@ -68,18 +66,19 @@ export function ServiceIntro({
           )}
         </motion.p>
       )}
+      </div>
       {parts && (
-        <ol className="mt-10 md:mt-14 grid gap-10 md:grid-cols-3 md:gap-10 lg:gap-16">
+        <ol className="mt-8 md:mt-14 grid md:grid-cols-3 md:gap-10 lg:gap-16">
           {parts.map((part, i) => (
-            <li key={part.title} className="border-t border-light/13 pt-5 md:pt-6">
-              <span className="font-mono text-[13px] text-light/50">{String(i + 1).padStart(2, "0")} /</span>
-              <h3 className="normal-case mt-3 font-heading text-[20px] md:text-[24px] font-bold leading-[1.1] tracking-[-0.025em] text-light">
+            <li key={part.title} className="border-t border-light/13 py-5 md:py-0 md:pt-6">
+              <span className="hidden md:inline font-mono text-[13px] text-light/50">{String(i + 1).padStart(2, "0")} /</span>
+              <h3 className="normal-case md:mt-3 font-heading text-[20px] md:text-[24px] font-bold leading-[1.1] tracking-[-0.025em] text-light">
                 {part.title}
               </h3>
               {/* Las etiquetas, separadas por espacio (sin «|», que quedaría suelto al saltar de línea);
                   se cortan entre una y otra, nunca por la mitad */}
               <p
-                className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[12px] md:text-[13px] font-medium uppercase text-light"
+                className="mt-2 md:mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] md:text-[13px] font-medium uppercase text-light/60 md:text-light"
                 style={{ letterSpacing: "0.08em" }}
               >
                 {part.tags.split("|").map((tag, j) => (
@@ -88,13 +87,11 @@ export function ServiceIntro({
                   </span>
                 ))}
               </p>
-              <p className="text-body mt-3 max-w-sm text-[#a1a1a1]">{part.description}</p>
+              <p className="hidden md:block text-body mt-3 max-w-sm text-[#a1a1a1]">{part.description}</p>
             </li>
           ))}
         </ol>
       )}
-      </div>
-      {hasMore && <ReadMoreButton expanded={expanded} onToggle={() => setExpanded((v) => !v)} />}
     </section>
   );
 }
