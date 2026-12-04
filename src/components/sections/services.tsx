@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { TransitionLink } from "@/components/transition/transition-link";
@@ -7,7 +8,7 @@ import { serviceGroups } from "@/data/services";
 import type { ServiceGroup } from "@/types";
 
 // Home · 01 Lo que hacemos: el recorrido de punta a punta en tres pasos (marca → web → automatización).
-// Tres pasos en columnas (en móvil, un slider horizontal).
+// Tres pasos en columnas (en móvil, un slider horizontal con puntos).
 // Los títulos son los mismos que en /servicios (group.title), para que las dos páginas hablen igual.
 const journey: Record<ServiceGroup["id"], { text: string }> = {
   disenamos: {
@@ -27,19 +28,9 @@ function JourneyStep({ group, index }: { group: ServiceGroup; index: number }) {
   const step = journey[group.id];
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="w-[82%] shrink-0 snap-start sm:w-[60%] md:w-auto"
-    >
-      {/* En móvil, tarjeta de un slider (como las de los servicios); en ordenador, columna con línea arriba */}
-      <TransitionLink
-        to="/servicios"
-        hash={group.id}
-        className="group block h-full rounded-2xl border border-light/10 bg-[#141414] p-6 md:rounded-none md:border-x-0 md:border-b-0 md:border-t md:border-light/13 md:bg-transparent md:p-0 md:pt-6"
-      >
+    // Sin animación propia: si cada columna entrara al verse, en el slider de móvil subirían y bajarían al deslizar
+    <div className="w-[82%] shrink-0 snap-start sm:w-[60%] md:w-auto">
+      <TransitionLink to="/servicios" hash={group.id} className="group block border-t border-light/13 pt-5 md:pt-6">
         <span className="block font-mono text-[13px] text-light">
           {String(index + 1).padStart(2, "0")} /{" "}
           <span className="uppercase" style={{ letterSpacing: "0.08em" }}>
@@ -56,11 +47,21 @@ function JourneyStep({ group, index }: { group: ServiceGroup; index: number }) {
         </h3>
         <p className="text-body text-[#a1a1a1] max-w-[340px]">{step.text}</p>
       </TransitionLink>
-    </motion.div>
+    </div>
   );
 }
 
 export function Services() {
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  // Paso visible según cuánto se ha deslizado (cada tarjeta mide lo mismo)
+  const onScroll = () => {
+    const el = sliderRef.current;
+    const first = el?.firstElementChild as HTMLElement | null;
+    if (!el || !first) return;
+    const step = first.offsetWidth + parseFloat(getComputedStyle(el).columnGap || "0");
+    setActive(Math.min(serviceGroups.length - 1, Math.round(el.scrollLeft / step)));
+  };
   return (
     // Va después de "Por qué MAZZMKT": arriba, el mismo aire que hay entre las demás secciones de la home
     <section className="bg-dark pt-7 pb-10 md:pt-20 md:pb-18">
@@ -81,11 +82,32 @@ export function Services() {
 
         </div>
 
-        <div className="hide-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
-          {serviceGroups.map((group, index) => (
-            <JourneyStep key={group.id} group={group} index={index} />
-          ))}
-        </div>
+        {/* En móvil, slider horizontal con la misma estética de columnas; los puntos indican que se desliza */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <div
+            ref={sliderRef}
+            onScroll={onScroll}
+            className="hide-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0"
+          >
+            {serviceGroups.map((group, index) => (
+              <JourneyStep key={group.id} group={group} index={index} />
+            ))}
+          </div>
+          {/* Indicador (no botones): qué paso se ve; se avanza deslizando */}
+          <div className="mt-6 flex items-center gap-2 md:hidden" aria-hidden>
+            {serviceGroups.map((group, index) => (
+              <span
+                key={group.id}
+                className={`h-1.5 rounded-full transition-all duration-300 ${index === active ? "w-5 bg-light" : "w-1.5 bg-light/30"}`}
+              />
+            ))}
+          </div>
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
