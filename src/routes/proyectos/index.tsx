@@ -19,7 +19,7 @@ function ProyectosPage() {
       <PageHero
         crumbs={[{ label: "Proyectos" }]}
         title={<>Nuestros<br />proyectos</>}
-        subtitle="Cada proyecto es una historia de transformación digital. Diseño, tecnología de vanguardia y resultados."
+        subtitle="Webs, marcas y aplicaciones que hemos diseñado y programado para clínicas, psicólogos, inmobiliarias, restaurantes, gimnasios y marcas personales, en Barcelona y en otros lugares. Cada proyecto, con su punto de partida y su proceso."
       />
 
       {/* Projects Section */}

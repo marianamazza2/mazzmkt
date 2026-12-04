@@ -105,6 +105,7 @@ function ProjectPage() {
         compact
         glow={false}
         crumbs={[{ label: "Proyectos", to: "/proyectos" }, { label: project.category }]}
+        pageName={project.title}
         title={project.title}
       />
 

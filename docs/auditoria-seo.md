@@ -264,12 +264,23 @@ Prompt:
 
 Te toca a ti: revisar que los alt describen bien cada imagen.
 
-### Fase 4: schema y textos (unas 2 horas)
+### Fase 4: schema y textos ✅ Hecha el 4 de diciembre (sin publicar)
 
-Prompt:
-> Aplica los puntos 9 a 12 de `docs/auditoria-seo.md`: schema completo de la empresa, BreadcrumbList y Person, textos de las FAQs, más texto en Contacto, Proyectos y Servicios, trailingSlash, og:image en JPG y lastmod en el sitemap.
+Hecho:
+- Schema de la empresa completo: correo hola@mazzmkt.com, teléfono +34 672 340 061, imagen, rango de precios y fundadora. Todas las páginas de servicio y Tiqsi apuntan a la misma empresa (`#empresa`).
+- Migas de pan (BreadcrumbList) en todas las páginas interiores; en las fichas de proyecto, con el nombre del proyecto.
+- Sobre MAZZMKT: ficha de Mariana como persona (Person) unida a la empresa.
+- FAQs: erratas corregidas (WhatsApp, «señal», «comenzar»...), sin «agencia». Las preguntas de SEO, redes sociales y Analytics se reescriben y pasan a Web, Branding y Publicidad. Quedan 32 preguntas en 5 categorías.
+- Contacto: un único correo en toda la web (hola@mazzmkt.com) y un párrafo nuevo sobre qué pasa después de escribir.
+- Proyectos: subtítulo más completo. Servicios: el texto de cada servicio ya está en el HTML (de 146 a 444 palabras) con enlaces a sus páginas.
+- Imagen para redes en JPG (1200 × 630) con su tamaño y texto alternativo; icono para iPhone y color de la barra del navegador.
+- Sitemap con fecha de último cambio por página y sin las páginas legales (llevan noindex). `trailingSlash: false` en Vercel.
 
-Te toca a ti: decidir qué hacer con las preguntas de SEO, redes sociales y Analytics, y darme el correo y teléfono que quieres en el schema.
+No hecho, a propósito: agrupar las FAQs bajo un H2 por categoría. Cambiaría el diseño y las preguntas como H2 ya son una jerarquía correcta.
+
+Te toca a ti:
+- Comprobar que recibes los correos de hola@mazzmkt.com, porque el formulario y el schema ya lo usan.
+- Las imágenes para redes de cada proyecto siguen en WebP (las portadas). WhatsApp y LinkedIn las muestran bien; si alguna no sale, se pueden pasar a JPG.
 
 ### Fase 5: después de publicar
 

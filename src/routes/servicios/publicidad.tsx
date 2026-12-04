@@ -28,7 +28,7 @@ const jsonLd = {
       name: "Gestión de publicidad en Google y Meta",
       serviceType: "Gestión de Google Ads y Meta Ads",
       url: `${SITE_URL}/servicios/publicidad`,
-      provider: { "@type": "ProfessionalService", name: "MAZZMKT", url: SITE_URL },
+      provider: { "@type": "ProfessionalService", "@id": `${SITE_URL}/#empresa`, name: "MAZZMKT", url: SITE_URL },
       description: seo.description,
     },
   ],

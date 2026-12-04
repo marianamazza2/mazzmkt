@@ -16,11 +16,8 @@ const homeSchema = {
   "@id": "https://www.mazzmkt.com/#website",
   "url": "https://www.mazzmkt.com",
   "name": "MAZZMKT | Soluciones digitales",
-  "publisher": {
-    "@type": "Organization",
-    "name": "MAZZMKT",
-    "url": "https://www.mazzmkt.com",
-  },
+  "inLanguage": "es-ES",
+  "publisher": { "@id": "https://www.mazzmkt.com/#empresa" },
 };
 
 function HomePage() {

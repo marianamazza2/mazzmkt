@@ -30,7 +30,7 @@ const faqs: FAQ[] = [
     category: "GENERAL",
     question: "¿Cómo es el proceso para comenzar a trabajar juntos?",
     answer:
-      "Nos contactas por whatsApp o a través de la web y te enviamos un formulario inicial para conocer mejor tu proyecto y tus necesidades. Con esa información preparamos una propuesta general adaptada a lo que buscas. Si lo que ofrecemos encaja con lo que necesitas, coordinamos una reunión para conocernos, conversar y definir detalles.",
+      "Nos contactas por WhatsApp o a través de la web y te enviamos un formulario inicial para conocer mejor tu proyecto y tus necesidades. Con esa información preparamos una propuesta general adaptada a lo que buscas. Si lo que ofrecemos encaja con lo que necesitas, coordinamos una reunión para conocernos, conversar y definir detalles.",
     highlight: "Contacto → formulario → propuesta → reunión. Así de simple.",
   },
   {
@@ -44,9 +44,9 @@ const faqs: FAQ[] = [
    {
     id: 21,
     category: "GENERAL",
-    question: "¿Se pide una seña inicial para comenzar?",
+    question: "¿Se pide una señal para comenzar?",
     answer:
-      "Sí. Para reservar tu lugar en agenda y dar inicio al proyecto, solicitamos una seña del 50% del valor total acordado. El 50% restante se abona al finalizar y antes de la entrega. Esto nos permite planificar tiempos y dedicación real a tu proyecto desde el primer día.",
+      "Sí. Para reservar tu lugar en agenda y dar inicio al proyecto, solicitamos una señal del 50 % del valor total acordado. El 50% restante se abona al finalizar y antes de la entrega. Esto nos permite planificar tiempos y dedicación real a tu proyecto desde el primer día.",
     highlight: "50% para comenzar, 50% a la entrega. Sin sorpresas.",
   },
   {
@@ -54,7 +54,7 @@ const faqs: FAQ[] = [
     category: "GENERAL",
     question: "¿Cómo funcionan las revisiones?",
     answer:
-      "Ofrecemos hasta dos rondas completas de revisiones en cada proyecto. Nuestro proceso estratégico inicial  briefing, investigación y definición de objetivos  está diseñado para alinear la dirección creativa desde el principio y asegurar que el proyecto avance con claridad y coherencia.\n\nEn caso de necesitarlo, se puede realizar una tercera ronda destinada únicamente a ajustes menores o detalles finales.",
+      "Ofrecemos hasta dos rondas completas de revisiones en cada proyecto. Nuestro proceso estratégico inicial (briefing, investigación y definición de objetivos) está diseñado para alinear la dirección creativa desde el principio y asegurar que el proyecto avance con claridad y coherencia.\n\nEn caso de necesitarlo, se puede realizar una tercera ronda destinada únicamente a ajustes menores o detalles finales.",
     highlight: "Hasta 2 rondas completas + 1 de ajustes finales si se necesita.",
   },
 
@@ -73,7 +73,7 @@ const faqs: FAQ[] = [
     category: "WEB",
     question: "¿Código o No-Code? ¿Cuál es mejor para mi proyecto?",
     answer:
-      "Depende de tus objetivos. El No-Code (Webflow, Framer, Wix) es ideal si necesitas una web rápida, con bajo presupuesto y planeas editarla tu mism@. El código a medida es para proyectos que buscan diferenciarse, necesitan funcionalidades específicas, máxima velocidad de carga, o escalar sin limitaciones. Si buscas hacer una página web sin templates en Barcelona, con una experiencia realmente propia y preparada para crecer, el código es el camino.",
+      "Depende de tus objetivos. El No-Code (Webflow, Framer, Wix) es ideal si necesitas una web rápida, con bajo presupuesto y quieres editarla por tu cuenta. El código a medida es para proyectos que buscan diferenciarse, necesitan funcionalidades específicas, máxima velocidad de carga, o escalar sin limitaciones. Si buscas hacer una página web sin templates en Barcelona, con una experiencia realmente propia y preparada para crecer, el código es el camino.",
     highlight: "Si quieres que tu web grite 'esto es premium', necesitas código.",
   },
   {
@@ -81,7 +81,7 @@ const faqs: FAQ[] = [
     category: "WEB",
     question: "¿Hacéis diseño web para pequeños negocios en Barcelona?",
     answer:
-      "Sí. Trabajamos diseño web para pequeños negocios en Barcelona que necesitan una presencia digital clara, profesional y orientada a convertir: restaurantes, estudios, gimnasios, profesionales independientes, proyectos locales y marcas que quieren verse más sólidas online. Como agencia de desarrollo web en Barcelona, no hacemos webs genéricas; definimos estructura, mensajes, diseño y desarrollo según el tipo de cliente y el objetivo comercial de la web.",
+      "Sí. Trabajamos diseño web para pequeños negocios en Barcelona que necesitan una presencia digital clara, profesional y orientada a convertir: restaurantes, estudios, gimnasios, profesionales independientes, proyectos locales y marcas que quieren verse más sólidas online. Desde Barcelona, no hacemos webs genéricas: definimos estructura, mensajes, diseño y desarrollo según el tipo de cliente y el objetivo comercial de la web.",
     highlight: "Webs para negocios reales: claras, rápidas y pensadas para vender.",
   },
   {
@@ -118,7 +118,7 @@ const faqs: FAQ[] = [
   {
     id: 3,
     category: "WEB",
-    question: "¿Voy a poder editar mi web yo mism@?",
+    question: "¿Podré editar la web por mi cuenta?",
     answer:
       "Con No-Code, sí. Plataformas como Webflow o Framer tienen editores visuales intuitivos. O si prefieres no tocar nada, ofrecemos planes de mantenimiento donde nos encargamos de todo lo que necesites.",
     highlight:
@@ -160,7 +160,7 @@ const faqs: FAQ[] = [
     category: "BRANDING",
     question: "¿Cuánto tarda el proceso de branding?",
     answer:
-      "Un branding completo tarda entre 5 y 6 semanas, contadas desde la llamada de inicio. Tiene dos fases, cada una con hasta dos rondas de cambios: primero la estrategia (qué te diferencia, a quién te diriges y cómo hablas) y después la identidad (logo, colores, tipografías y manual). Si ya traes tu estrategia por escrito y solo necesitas la identidad, son 3 a 4 semanas. No apuramos el proceso porque una marca bien construida te dura años.",
+      "Un branding completo tarda entre 5 y 6 semanas, contadas desde la llamada de inicio. Tiene dos fases, cada una con hasta dos rondas de cambios: primero la estrategia (qué te diferencia, a quién te diriges y cómo hablas) y después la identidad (logo, colores, tipografías y manual). Si ya traes tu estrategia por escrito y solo necesitas la identidad, son 3 a 4 semanas. No aceleramos el proceso porque una marca bien construida te dura años.",
     highlight: "5 a 6 semanas para una marca que dure años.",
   },
   {
@@ -168,7 +168,7 @@ const faqs: FAQ[] = [
     category: "BRANDING",
     question: "¿Qué incluye el servicio de branding?",
     answer:
-      "Nuestro branding cubre desde la estrategia de marca hasta la identidad visual completa: logo, paleta de colores, tipografías, sistema de iconos, guidelines de uso, aplicaciones básicas de la marca (tarjetas, redes, papelería) y la marca en vivo, es decir, mockups reales que muestran tu identidad aplicada en distintos soportes para que puedas ver cómo se ve antes de salir al mundo. Y si además contratas el servicio de aplicaciones, sumamos un set ampliado de mockups de ejemplo para mostrar tu marca en acción con mayor profundidad y variedad. No es solo un logo bonito, es construir una identidad que comunique quién sos y por qué deberían elegirte.",
+      "Nuestro branding cubre desde la estrategia de marca hasta la identidad visual completa: logo, paleta de colores, tipografías, sistema de iconos, guidelines de uso, aplicaciones básicas de la marca (tarjetas, redes, papelería) y la marca en vivo, es decir, mockups reales que muestran tu identidad aplicada en distintos soportes para que puedas ver cómo se ve antes de salir al mundo. Y si además contratas el servicio de aplicaciones, sumamos un set ampliado de mockups de ejemplo para mostrar tu marca en acción con mayor profundidad y variedad. No es solo un logo bonito, es construir una identidad que comunique quién eres y por qué deberían elegirte.",
     highlight: "Branding = estrategia + identidad. No solo un logo.",
   },
   {
@@ -186,86 +186,37 @@ const faqs: FAQ[] = [
     answer: `El branding completo, con estrategia e identidad, comienza en ${formatPrecio(precios.branding)} + IVA. Si ya tienes tu estrategia por escrito (qué te diferencia, a quién te diriges y cómo hablas), podemos hacer solo la identidad: logo con sus versiones, colores, tipografías, manual y archivos, desde ${formatPrecio(precios.identidadVisual)} + IVA. El precio cerrado te lo damos después de una llamada de 20 minutos.`,
     highlight: `Branding desde ${formatPrecio(precios.branding)} + IVA. Solo la identidad, desde ${formatPrecio(precios.identidadVisual)} + IVA.`,
   },
-  // SEO
+  // Antes había categorías de SEO, redes sociales y analítica, servicios que ya no tienen página.
+  // Lo útil de esas preguntas se ha recolocado en Web, Branding y Publicidad (4/12).
   {
-    id: 9,
-    category: "SEO",
-    question: "¿Cuánto tarda en verse resultados con SEO?",
+    id: 44,
+    category: "WEB",
+    question: "¿La web incluye SEO?",
     answer:
-      "El SEO es una estrategia a mediano-largo plazo. Los primeros resultados suelen verse entre 3 y 6 meses, dependiendo de la competencia en tu sector y el estado actual de tu web. Pero una vez que posicionas, el tráfico es orgánico y sostenido. Es la inversión que más retorno da a largo plazo.",
-    highlight: "3-6 meses para resultados. Después, tráfico gratis y constante.",
+      "Sí, el SEO orgánico básico va incluido. Cada página lleva su título y su descripción para Google, una estructura de titulares clara, imágenes ligeras con su texto alternativo y una carga rápida. Además generamos el sitemap, revisamos el archivo robots.txt para que Google pueda rastrear todo lo importante y damos de alta la web en Google Search Console, donde se ve qué páginas indexa y por qué búsquedas apareces.\n\nLos primeros resultados en Google suelen notarse entre 3 y 6 meses después de publicar, según la competencia de tu sector.",
+    highlight: "SEO básico incluido en todas las webs, con Search Console desde el primer día.",
   },
   {
-    id: 10,
-    category: "SEO",
-    question: "¿Qué incluye el servicio de SEO?",
+    id: 45,
+    category: "BRANDING",
+    question: "¿Diseñáis las redes sociales de la marca?",
     answer:
-      "Auditoría técnica completa, investigación de palabras clave, optimización on-page (títulos, metas, estructura, velocidad), estrategia de contenido, link building, y reportes mensuales con métricas claras.",
-    highlight: "SEO técnico + contenido + reportes. Todo medible.",
+      "Sí, como aplicación de tu marca. Creamos la línea visual de tu feed y diseñamos las piezas que necesitas (publicaciones, carruseles, historias y portadas), siempre coherentes con tu identidad. También podemos dejarte plantillas editables, en Canva o Figma, para que sigas publicando sin perder el estilo.\n\nNo llevamos la gestión diaria ni la publicación: te entregamos el feed y las piezas listas para que las publiques tú o tu equipo. Las aplicaciones van aparte en la propuesta.",
+    highlight: "Diseñamos tu feed y tus plantillas. La publicación queda en tus manos.",
   },
   {
-    id: 23,
-    category: "SEO",
-    question: "¿Gestionáis Google Search Console?",
+    id: 46,
+    category: "PUBLICIDAD",
+    question: "¿Cómo medís los resultados de los anuncios?",
     answer:
-      "Sí. Google Search Console es una herramienta clave para entender cómo Google ve tu web: qué páginas indexa, por qué palabras clave apareces, qué errores detecta el rastreo y cómo evoluciona tu presencia orgánica. Lo configuramos, lo conectamos con Analytics y lo monitorizamos de forma continua para detectar caídas, errores de cobertura o oportunidades de mejora antes de que afecten tu posicionamiento.",
-    highlight: "Sin Search Console no sabes cómo te ve Google. Nosotros lo vemos por ti.",
-  },
-  {
-    id: 24,
-    category: "SEO",
-    question: "¿Qué es el sitemap y por qué importa para el SEO?",
-    answer:
-      "El sitemap es un archivo XML que le dice a los motores de búsqueda qué páginas existen en tu web y cómo están organizadas. Sin él, Google tiene que descubrir tu contenido solo, lo que puede llevar más tiempo o dejar páginas sin indexar. Nos encargamos de generarlo, mantenerlo actualizado y enviarlo a Search Console para que tu sitio se rastree de forma eficiente desde el primer día.",
-    highlight: "Sitemap = hoja de ruta para que Google no se pierda nada.",
-  },
-  {
-    id: 25,
-    category: "SEO",
-    question: "¿Para qué sirve el archivo robots.txt?",
-    answer:
-      "El robots.txt le indica a los rastreadores de Google (y otros buscadores) qué partes de tu web pueden o no pueden visitar. Mal configurado puede bloquear páginas importantes y hundir tu posicionamiento sin que te des cuenta. Auditamos y configuramos el tuyo correctamente: bloqueamos lo que no debe indexarse (páginas de administración, duplicados, parámetros de URL) y nos aseguramos de que nada relevante quede fuera del alcance de Google.",
-    highlight: "Un robots.txt mal hecho puede dejar tu web invisible. Lo hacemos bien.",
-  },
-  // REDES SOCIALES
-  {
-    id: 11,
-    category: "REDES SOCIALES",
-    question: "¿Qué hacéis en redes sociales?",
-    answer:
-      "Nos centramos en el diseño: creamos la línea visual de tu feed y diseñamos las piezas que necesitas (posts, carruseles, historias y portadas), siempre coherentes con tu marca. No llevamos la gestión diaria ni la publicación; te entregamos un feed con identidad y piezas listas para que las publiques tú o tu equipo.",
-    highlight: "Diseñamos tu feed y tus piezas. La publicación queda en tus manos.",
-  },
-  {
-    id: 12,
-    category: "REDES SOCIALES",
-    question: "¿Me dais plantillas para seguir publicando por mi cuenta?",
-    answer:
-      "Sí. Además de las piezas, podemos diseñarte plantillas editables (por ejemplo en Canva o Figma) para que sigas creando contenido sin perder la coherencia visual. Así tu feed mantiene el mismo estilo aunque publiques tú, sin depender de nosotros para cada post.",
-    highlight: "Plantillas editables para que tu feed siga siendo tuyo y coherente.",
-  },
-  // ANALYTICS
-  {
-    id: 15,
-    category: "ANALYTICS",
-    question: "¿Qué incluye el servicio de Analytics & Tracking?",
-    answer:
-      "Configuramos e implementamos todo el stack de medición que tu negocio necesita: GA4 para seguimiento completo de usuarios, comportamiento y conversiones; Google Tag Manager para gestionar todos los eventos y disparadores sin depender del equipo de desarrollo; Microsoft Clarity para mapas de calor, grabaciones de sesiones y análisis de experiencia; e implementamos los píxeles de Meta y TikTok para que tus campañas de publicidad pagada cuenten con datos precisos y optimización real. El objetivo es que cada decisión que tomes esté respaldada por datos reales, no suposiciones.",
-    highlight: "Sin medición no hay optimización. Sin datos, no hay estrategia.",
-  },
-  {
-    id: 16,
-    category: "ANALYTICS",
-    question: "¿Por qué necesito GA4 y Tag Manager bien configurados?",
-    answer:
-      "Muchos negocios tienen GA4 instalado pero mal configurado: eventos que no disparan, conversiones que no se registran, datos que no reflejan la realidad. Un setup correcto te permite saber exactamente de dónde vienen tus usuarios, qué hacen en tu web, dónde se pierden y cuáles son los canales que realmente convierten. Tag Manager centraliza toda la lógica de tracking en un solo lugar, sin necesidad de tocar el código cada vez que necesitas medir algo nuevo.",
-    highlight: "GA4 mal configurado = decisiones mal tomadas.",
+      "Antes de encender una campaña configuramos la medición: Google Analytics 4 y Google Tag Manager para saber de dónde llega cada visita y qué hace en tu web, y el píxel de Meta para que Instagram y Facebook optimicen con datos reales. Medimos lo que importa a tu negocio: formularios, llamadas, mensajes de WhatsApp y reservas.\n\nCada mes te enviamos un informe claro con lo que ha traído cada euro invertido, y ajustamos o apagamos lo que no funciona.",
+    highlight: "Sin medición no hay campaña: medimos contactos reales, no clics.",
   },
   // IA
   {
     id: 13,
     category: "IA",
-    question: "¿Usan inteligencia artificial? ¿Eso afecta la calidad?",
+    question: "¿Usáis inteligencia artificial? ¿Afecta a la calidad?",
     answer:
       "Sí, y nos ayuda a ser mucho más eficientes. Herramientas como Claude Code y Codex nos permiten desarrollar más rápido, con menos errores, y explorar soluciones que antes nos llevaban días, en horas. La IA nos da una ventaja competitiva real: iteramos más rápido, entregamos mejor, y el resultado final es superior. No lo usamos para hacer lo mismo de siempre, lo usamos para hacer cosas que antes no eran posibles.",
     highlight: "IA = ventaja competitiva real. Más rápido, mejor, sin límites. IA para acelerar, humanos para decidir.",
@@ -340,12 +291,10 @@ const faqs: FAQ[] = [
 
 const categories = [
   "TODOS",
-  "ANALYTICS",
   "BRANDING",
   "GENERAL",
   "IA",
-  "REDES SOCIALES",
-  "SEO",
+  "PUBLICIDAD",
   "WEB",
 ];
 
@@ -387,7 +336,7 @@ function FAQsPage() {
     <>
       <SEOHead
         title="Preguntas frecuentes sobre webs, branding y Tiqsi | MAZZMKT"
-        description="Preguntas frecuentes sobre desarrollo web con código real, branding, web apps, automatización, IA y marketing digital en Barcelona."
+        description="Preguntas frecuentes sobre diseño web a medida, branding, publicidad y Tiqsi, la recepcionista con IA: procesos, plazos y precios. Desde Barcelona."
         jsonLd={faqSchema}
       />
 

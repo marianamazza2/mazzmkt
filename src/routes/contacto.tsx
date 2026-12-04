@@ -73,7 +73,7 @@ function ContactoPage() {
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
               </a>
               <a
-                href="mailto:mazzmkt360@gmail.com"
+                href="mailto:hola@mazzmkt.com"
                 className="inline-flex items-center justify-center gap-3 rounded-[40px] border border-light/30 px-4 md:px-8 py-[15px] text-[13px] font-semibold uppercase text-light transition-colors hover:border-light font-mono"
                 style={{ letterSpacing: "0.09em" }}
                 onClick={() => trackEvent("email_click", { location: "contacto" })}
@@ -171,16 +171,19 @@ function ContactoPage() {
                 <p className="text-body text-[#a1a1a1] max-w-md">
                   Si prefieres ir directo, escríbenos por mail o agendamos una llamada para entender el proyecto.
                 </p>
+                <p className="text-body text-[#a1a1a1] max-w-md mt-4">
+                  Te respondemos en un día laborable con las primeras preguntas y, si encaja, una propuesta. Trabajamos desde Barcelona con negocios de toda España: webs, branding, publicidad en Google y Meta, aplicaciones a medida y Tiqsi, la recepcionista con IA.
+                </p>
               </div>
 
               <div className="flex flex-col gap-5 md:gap-7">
                 <ContactItem icon={Mail} label="Email">
                   <a
-                    href="mailto:mazzmkt360@gmail.com"
+                    href="mailto:hola@mazzmkt.com"
                     className="hover:opacity-70 transition-opacity"
                     onClick={() => trackEvent("email_click", { location: "contacto_info" })}
                   >
-                    mazzmkt360@gmail.com
+                    hola@mazzmkt.com
                   </a>
                 </ContactItem>
                 <ContactItem icon={Phone} label="Teléfono">

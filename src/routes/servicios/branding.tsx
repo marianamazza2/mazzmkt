@@ -28,7 +28,7 @@ const jsonLd = {
       name: "Branding a medida",
       serviceType: "Branding e identidad de marca",
       url: `${SITE_URL}/servicios/branding`,
-      provider: { "@type": "ProfessionalService", name: "MAZZMKT", url: SITE_URL },
+      provider: { "@type": "ProfessionalService", "@id": `${SITE_URL}/#empresa`, name: "MAZZMKT", url: SITE_URL },
       description: seo.description,
     },
   ],
