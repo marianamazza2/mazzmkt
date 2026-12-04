@@ -302,12 +302,9 @@ export function Header() {
                         onClick={toggle}
                         aria-expanded={isOpen}
                         aria-label={`${isOpen ? "Cerrar" : "Ver"} ${item.title.toLowerCase()}`}
-                        className={cn(
-                          "flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-300",
-                          isOpen ? "border-light bg-light text-dark" : "border-light/30 text-light"
-                        )}
+                        className="flex h-9 w-9 shrink-0 items-center justify-center text-light"
                       >
-                        <ChevronDown className={cn("h-4 w-4 transition-transform duration-300", isOpen && "rotate-180")} strokeWidth={1.5} />
+                        <ChevronDown className={cn("h-5 w-5 transition-transform duration-300", isOpen && "rotate-180")} strokeWidth={1.5} />
                       </button>
                     </div>
                     <AnimatePresence initial={false}>

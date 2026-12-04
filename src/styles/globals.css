@@ -96,7 +96,7 @@
   :root {
     --font-display: clamp(40px, 11vw, 56px);
     --lh-display: 0.98;
-    --font-section: clamp(32px, 9.5vw, 40px);
+    --font-section: clamp(28px, 7.5vw, 32px);
     --lh-section: 1;
     --font-subsection: clamp(28px, 8vw, 32px);
     --font-cta: var(--font-section);

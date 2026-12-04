@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { Marks } from "@/components/ui/underline-mark";
@@ -29,9 +31,26 @@ export function ServiceIntro({
   link?: { href: string; label: string };
   parts?: IntroPart[];
 }) {
+  // En móvil, el segundo párrafo y las partes se esconden tras «Ver más» para no cargar de texto la pantalla.
+  // Siguen en el HTML (solo ocultos con CSS), así que Google los lee igual. En ordenador se ve todo.
+  const [expanded, setExpanded] = useState(false);
+  const hasMore = Boolean(note || parts);
   return (
     <section id={id} className="scroll-mt-20 border-t border-light/13 py-10 md:py-16">
       <SectionHeading number={number} label={label} title={title} subtitle={subtitle} className="" />
+      {hasMore && (
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          className="md:hidden mt-4 inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase text-light/80"
+          style={{ letterSpacing: "0.09em" }}
+        >
+          {expanded ? "Ver menos" : "Ver más"}
+          <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} strokeWidth={1.5} />
+        </button>
+      )}
+      <div className={`${expanded ? "block" : "hidden"} md:block`}>
       {note && (
         <motion.p
           initial="hidden"
@@ -78,6 +97,7 @@ export function ServiceIntro({
           ))}
         </ol>
       )}
+      </div>
     </section>
   );
 }
