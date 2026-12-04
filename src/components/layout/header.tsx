@@ -2,21 +2,35 @@ import { useState, useEffect } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouterState } from "@tanstack/react-router";
-import { ArrowRight, Instagram, Linkedin, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Instagram, Linkedin, Menu, Phone, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { Isotipo } from "@/components/brand/isotipo";
-import { receptionist } from "@/data/products";
+import { linkProps, productPages, servicePages, type ServicePageLink } from "@/data/service-pages";
 
-const navigation = [
+type NavEntry = {
+  title: string;
+  /** Página propia; sin ella (Productos), el nombre solo abre el desplegable */
+  href?: string;
+  /** Prefijo de las direcciones que marcan la entrada como activa */
+  section?: string;
+  children?: ServicePageLink[];
+};
+
+const navigation: NavEntry[] = [
   { title: "Home", href: "/" },
-  { title: "Servicios", href: "/servicios" },
-  { title: receptionist.name, href: receptionist.href },
+  { title: "Servicios", href: "/servicios", section: "/servicios", children: servicePages },
+  { title: "Productos", section: "/productos", children: productPages },
   { title: "Proyectos", href: "/proyectos" },
-  { title: "Mazzmkt", href: "/sobre-mi" },
+  { title: "Mazzmkt", href: "/sobre-mazzmkt" },
   { title: "FAQs", href: "/faqs" },
   { title: "Contacto", href: "/contacto" },
 ];
+
+const isActiveEntry = (item: NavEntry, pathname: string) =>
+  item.section ? pathname.startsWith(item.section) : pathname === item.href;
+
+const desktopLink = "text-sm font-bold transition-colors tracking-wide uppercase";
 
 const socials = [
   { href: "https://instagram.com/mazzmkt", icon: Instagram, label: "Instagram" },
@@ -24,12 +38,30 @@ const socials = [
   { href: "https://wa.me/34672340061", icon: Phone, label: "WhatsApp" },
 ];
 
+// Etiqueta discreta para un producto anunciado que aún no tiene página
+function SoonTag() {
+  return (
+    <span
+      className="rounded-full border border-light/30 px-2 py-0.5 font-mono text-[10px] font-medium uppercase leading-none text-light/60"
+      style={{ letterSpacing: "0.1em" }}
+    >
+      Próximamente
+    </span>
+  );
+}
+
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
+  // Panel de escritorio abierto (Servicios o Productos)
+  const [desktopMenu, setDesktopMenu] = useState<string | null>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
+  // Al cambiar de página se cierra todo: menú móvil, sus acordeones y el panel de escritorio
   useEffect(() => {
     setIsMobileMenuOpen(false);
+    setOpenSubmenu(null);
+    setDesktopMenu(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -45,6 +77,10 @@ export function Header() {
         className={cn(
           "fixed top-0 left-0 right-0 z-50 bg-dark",
         )}
+        onMouseLeave={() => setDesktopMenu(null)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") setDesktopMenu(null);
+        }}
       >
         <nav className="container mx-auto px-5 md:px-6">
           <div className="flex items-center justify-between h-20">
@@ -55,24 +91,116 @@ export function Header() {
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-10">
-              {navigation.map((item) => (
-                <TransitionLink
-                  key={item.href}
-                  to={item.href}
-                  className={cn(
-                    "text-sm font-bold transition-colors tracking-wide uppercase",
-                    pathname === item.href
-                      ? "text-[#ffffff]"
-                      : "text-light hover:opacity-80"
-                  )}
-                  style={{ fontFamily: "var(--font-mono)" }}
-                >
-                  {item.title}
-                  {pathname === item.href && (
-                    <span className="block h-[1px] bg-[#ffffff] mt-1" />
-                  )}
-                </TransitionLink>
-              ))}
+              {navigation.map((item) => {
+                const isActive = isActiveEntry(item, pathname);
+                const isOpen = desktopMenu === item.title;
+                const label = (
+                  <>
+                    {item.title}
+                    {(isActive || isOpen) && <span className="block h-[1px] bg-[#ffffff] mt-1" />}
+                  </>
+                );
+                const linkClass = cn(desktopLink, "cursor-pointer", isActive || isOpen ? "text-[#ffffff]" : "text-light hover:opacity-80");
+
+                if (!item.children) {
+                  return (
+                    <TransitionLink
+                      key={item.title}
+                      to={item.href}
+                      className={linkClass}
+                      style={{ fontFamily: "var(--font-mono)" }}
+                      onMouseEnter={() => setDesktopMenu(null)}
+                      onFocus={() => setDesktopMenu(null)}
+                    >
+                      {label}
+                    </TransitionLink>
+                  );
+                }
+
+                // Con panel: se abre al pasar el ratón, al llegar con el teclado o al hacer clic en Productos
+                const triggerProps = {
+                  className: linkClass,
+                  style: { fontFamily: "var(--font-mono)" },
+                  "aria-expanded": isOpen,
+                  "aria-controls": "menu-panel",
+                  onMouseEnter: () => setDesktopMenu(item.title),
+                  onFocus: () => setDesktopMenu(item.title),
+                };
+                return (
+                  <div key={item.title} className="relative" onMouseLeave={() => setDesktopMenu(null)}>
+                    {item.href ? (
+                      <TransitionLink to={item.href} {...triggerProps} onClick={() => setDesktopMenu(null)}>
+                        {label}
+                      </TransitionLink>
+                    ) : (
+                      <button type="button" {...triggerProps} onClick={() => setDesktopMenu(isOpen ? null : item.title)}>
+                        {label}
+                      </button>
+                    )}
+
+                    {/* Desplegable hacia abajo: filas separadas por líneas, como las listas de la web.
+                        pt-6 hace de puente para que no se cierre al bajar el ratón */}
+                    <AnimatePresence>
+                      {isOpen && (
+                        <motion.div
+                          id="menu-panel"
+                          initial={{ opacity: 0, y: -6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -6 }}
+                          transition={{ duration: 0.2, ease: "easeOut" }}
+                          className="absolute -left-5 top-full pt-6"
+                        >
+                          <ul className="w-[340px] rounded-sm border border-light/13 bg-dark p-2">
+                            {item.children.map((child) => {
+                              const isCurrent = child.ready && pathname === child.href;
+                              // Producto sin página todavía: misma fila, sin enlace y con «Próximamente»
+                              if (child.soon) {
+                                return (
+                                  <li key={child.href} className="border-t border-light/13 first:border-t-0">
+                                    <div className="flex items-center gap-4 rounded-sm px-4 py-4 cursor-default">
+                                      <span className="flex-1">
+                                        <span className="flex items-center gap-2 font-heading text-[18px] font-bold leading-[1.15] tracking-[-0.025em] text-light">
+                                          {child.title}
+                                          <SoonTag />
+                                        </span>
+                                        <span className="mt-1 block text-[13px] leading-[1.45] text-light/60">{child.summary}</span>
+                                      </span>
+                                    </div>
+                                  </li>
+                                );
+                              }
+                              return (
+                                <li key={child.href} className="border-t border-light/13 first:border-t-0">
+                                  <TransitionLink
+                                    {...linkProps(child)}
+                                    onClick={() => setDesktopMenu(null)}
+                                    aria-current={isCurrent ? "page" : undefined}
+                                    className="group flex items-center gap-4 rounded-sm px-4 py-4 transition-colors duration-300 hover:bg-light"
+                                  >
+                                    <span className="flex-1">
+                                      <span className="flex items-center gap-2 font-heading text-[18px] font-bold leading-[1.15] tracking-[-0.025em] text-light group-hover:text-dark transition-colors">
+                                        {child.title}
+                                        {isCurrent && <span className="h-1.5 w-1.5 rounded-full bg-light group-hover:bg-dark" aria-hidden />}
+                                      </span>
+                                      <span className="mt-1 block text-[13px] leading-[1.45] text-light/60 group-hover:text-dark/70 transition-colors">
+                                        {child.summary}
+                                      </span>
+                                    </span>
+                                    <ArrowRight
+                                      className="h-4 w-4 shrink-0 -translate-x-1 text-dark opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                                      strokeWidth={1.5}
+                                    />
+                                  </TransitionLink>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
             </div>
 
             {/* Mobile Menu Button */}
@@ -85,6 +213,7 @@ export function Header() {
             </button>
           </div>
         </nav>
+
       </header>
 
       {/* Mobile Fullscreen Overlay */}
@@ -118,25 +247,114 @@ export function Header() {
             {/* Enlaces: número en mono y nombre grande, como el índice de la web */}
             <nav className="flex flex-col flex-1 justify-center px-5">
               {navigation.map((item, i) => {
-                const isActive = pathname === item.href;
-                return (
-                  <TransitionLink
-                    key={item.href}
-                    to={item.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    aria-current={isActive ? "page" : undefined}
-                    className={cn(
-                      "flex items-baseline gap-4 py-3.5 border-b border-light/13 first:border-t transition-colors",
-                      isActive ? "text-light" : "text-light/60 hover:text-light"
-                    )}
-                  >
+                const isActive = item.section ? pathname.startsWith(item.section) : pathname === item.href;
+                const rowClass = cn(
+                  "flex items-baseline gap-4 py-3.5 transition-colors",
+                  isActive ? "text-light" : "text-light/60 hover:text-light"
+                );
+                const content = (
+                  <>
                     <span className="font-mono text-[11px] tracking-[0.13em] text-light">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="font-heading text-[20px] font-bold leading-[1.1] tracking-[-0.025em] normal-case">
                       {item.title}
                     </span>
-                  </TransitionLink>
+                  </>
+                );
+
+                if (!item.children) {
+                  return (
+                    <TransitionLink
+                      key={item.title}
+                      to={item.href}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      aria-current={isActive ? "page" : undefined}
+                      className={cn(rowClass, "border-b border-light/13 first:border-t")}
+                    >
+                      {content}
+                    </TransitionLink>
+                  );
+                }
+
+                // Con desplegable: el nombre lleva a su página (si la tiene) y el círculo abre la lista
+                const isOpen = openSubmenu === item.title;
+                const toggle = () => setOpenSubmenu(isOpen ? null : item.title);
+                return (
+                  <div key={item.title} className="border-b border-light/13 first:border-t">
+                    <div className="flex items-center justify-between gap-4">
+                      {item.href ? (
+                        <TransitionLink
+                          to={item.href}
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          aria-current={pathname === item.href ? "page" : undefined}
+                          className={cn(rowClass, "flex-1")}
+                        >
+                          {content}
+                        </TransitionLink>
+                      ) : (
+                        <button type="button" onClick={toggle} className={cn(rowClass, "flex-1 text-left")}>
+                          {content}
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={toggle}
+                        aria-expanded={isOpen}
+                        aria-label={`${isOpen ? "Cerrar" : "Ver"} ${item.title.toLowerCase()}`}
+                        className={cn(
+                          "flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-300",
+                          isOpen ? "border-light bg-light text-dark" : "border-light/30 text-light"
+                        )}
+                      >
+                        <ChevronDown className={cn("h-4 w-4 transition-transform duration-300", isOpen && "rotate-180")} strokeWidth={1.5} />
+                      </button>
+                    </div>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.ul
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.3, ease: "easeInOut" }}
+                          className="overflow-hidden"
+                        >
+                          {item.children.map((child) => {
+                            const isCurrent = child.ready && pathname === child.href;
+                            if (child.soon) {
+                              return (
+                                <li key={child.href}>
+                                  <span
+                                    className="flex items-center gap-2 py-2.5 pl-[34px] font-mono text-[13px] font-medium uppercase text-light/60 last:mb-3"
+                                    style={{ letterSpacing: "0.08em" }}
+                                  >
+                                    {child.title}
+                                    <SoonTag />
+                                  </span>
+                                </li>
+                              );
+                            }
+                            return (
+                              <li key={child.href}>
+                                <TransitionLink
+                                  {...linkProps(child)}
+                                  onClick={() => setIsMobileMenuOpen(false)}
+                                  aria-current={isCurrent ? "page" : undefined}
+                                  className={cn(
+                                    "block py-2.5 pl-[34px] font-mono text-[13px] font-medium uppercase transition-colors last:mb-3",
+                                    isCurrent ? "text-light" : "text-light/60 hover:text-light"
+                                  )}
+                                  style={{ letterSpacing: "0.08em" }}
+                                >
+                                  {child.title}
+                                </TransitionLink>
+                              </li>
+                            );
+                          })}
+                        </motion.ul>
+                      )}
+                    </AnimatePresence>
+                  </div>
                 );
               })}
             </nav>

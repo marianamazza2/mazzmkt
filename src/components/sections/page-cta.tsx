@@ -21,7 +21,7 @@ function AnimatedText({
         <motion.span
           key={i}
           className="inline-block"
-          // Empieza por debajo de la máscara (más alta ahora por el margen de los trazos)
+          // Comienza por debajo de la máscara (más alta ahora por el margen de los trazos)
           initial={{ y: "130%", opacity: 0 }}
           animate={isInView ? { y: 0, opacity: 1 } : { y: "130%", opacity: 0 }}
           transition={{

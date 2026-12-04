@@ -32,9 +32,9 @@ function HomePage() {
         jsonLd={homeSchema}
       />
       <Hero />
-      {/* 01 Por qué MAZZMKT · 02 Lo que hacemos · 03 Proyectos · 04 Nuestro producto */}
-      <WhyUs />
+      {/* 01 Lo que hacemos · 02 Por qué MAZZMKT · 03 Proyectos · 04 Nuestro producto */}
       <Services />
+      <WhyUs />
       <Projects />
       <AiAgents />
     </>

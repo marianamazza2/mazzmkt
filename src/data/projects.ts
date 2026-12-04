@@ -2,6 +2,20 @@ import type { Project } from "@/types";
 import { projectImages } from "virtual:project-images";
 
 export const projects: Project[] = [
+  {
+    id: "20",
+    title: "Lexa",
+    client: "Apartamentos y clases de esquí",
+    category: "Web",
+    description:
+      "Web para Lexa Snow and Stay: apartamentos y clases de esquí y snowboard en Sierra Nevada. Proyecto en proceso.",
+    image: "/images/projects/lexa/cover.webp",
+    results: [],
+    services: ["Diseño Web", "Desarrollo Web", "UX/UI"],
+    slug: "lexa",
+    featured: false,
+    comingSoon: true,
+  },
    {
     id: "18",
     title: "Mía",
@@ -12,7 +26,7 @@ export const projects: Project[] = [
     about:
       "Mía comenzó siendo una manera de mirar, mucho antes de ser una consultora. Acompaña a mujeres que dirigen empresas a comprender cómo su forma de conducir incide en el funcionamiento de su organización. La pregunta de partida era: ¿qué hacemos con aquello que no se ve, pero que está produciendo efectos concretos? De ahí nació el concepto de marca: operacionalizar lo sensible.",
     work: [
-      "Empezamos por la estrategia: definimos la historia de la marca, su propósito, visión y misión, y el público objetivo. El propósito, darle lugar a aquello que organiza una empresa sin ser percibido, se convirtió en el eje de todas las decisiones posteriores.",
+      "Comenzamos por la estrategia: definimos la historia de la marca, su propósito, visión y misión, y el público objetivo. El propósito, darle lugar a aquello que organiza una empresa sin ser percibido, se convirtió en el eje de todas las decisiones posteriores.",
       "Trabajamos la identidad verbal: personalidad, tono y un manifiesto con una voz clara, precisa y cercana, capaz de nombrar lo que se siente pero no se dice, siempre con criterio.",
       "Diseñamos el logotipo con descriptor 'Consultora para empresarias' y un isotipo protagonizado por una «a» manuscrita dentro de un círculo. Esa «a» se convirtió en el recurso gráfico principal de la marca: patrones, recortes en los bordes y un sistema de versiones para cada soporte.",
       "Definimos una paleta de burdeos, dorado y blanco cálido, que transmite solidez y calidez a la vez, y un sistema tipográfico con Cormorant Garamond para títulos e Inter para el cuerpo de texto.",
@@ -84,7 +98,7 @@ export const projects: Project[] = [
     work: [
       "Partimos del manifiesto de marca, construido alrededor de una idea: la psicoterapia como un espacio para 'ponerle palabras a lo que te sucede'. Ese mensaje define el tono de toda la web: cercano, sin tecnicismos y centrado en la singularidad de cada persona.",
       "Creamos una identidad suave y luminosa: Cormorant Garamond con cursivas expresivas para los titulares, DM Sans para el texto y una paleta de verde bosque y salvia acompañada de tonos pastel (melocotón, bruma y lavanda) que diferencian cada área de trabajo.",
-      "Diseñamos una web mobile-first con hero, sección Sobre mí con pestañas (Quién soy, Enfoque, Diversidad), formación y credenciales desplegables, y preguntas frecuentes para resolver las dudas habituales antes de empezar.",
+      "Diseñamos una web mobile-first con hero, sección Sobre mí con pestañas (Quién soy, Enfoque, Diversidad), formación y credenciales desplegables, y preguntas frecuentes para resolver las dudas habituales antes de comenzar.",
       "Organizamos los servicios en tarjetas con iconografía y color propios: psicoterapia individual, terapia de pareja, acompañamiento al colectivo LGBTIQ+, orientación vocacional y procesos migratorios. Cada una detalla los motivos de consulta más frecuentes para que la persona se reconozca rápidamente.",
       "Cerramos con una página de contacto pensada para reducir la fricción: modalidad presencial u online, teléfono, email y un formulario sencillo para solicitar la primera sesión orientativa.",
     ],
@@ -106,7 +120,7 @@ export const projects: Project[] = [
     about:
       "TrainX nació de un problema concreto: los entrenadores entregan a sus alumnos un PDF estático con el plan de entrenamiento. El usuario tiene que buscar qué día le toca, recordar las series y reps de su semana, y entrenar sin ninguna guía en tiempo real. TrainX convierte ese documento en una app web progresiva que el alumno abre desde el móvil y lo acompaña durante todo el entrenamiento.",
     work: [
-      "Empezamos analizando el plan de entrenamiento en profundidad, dos modalidades (Casa y Gym) con estructuras completamente distintas, e identificando las variables que cambian semana a semana: series, reps, descansos y tiempos de isometría. Modelar bien los datos fue el punto de partida antes de escribir una línea de código.",
+      "Comenzamos analizando el plan de entrenamiento en profundidad, dos modalidades (Casa y Gym) con estructuras completamente distintas, e identificando las variables que cambian semana a semana: series, reps, descansos y tiempos de isometría. Modelar bien los datos fue el punto de partida antes de escribir una línea de código.",
       "Diseñamos la arquitectura UX partiendo del flujo real de uso: selector de modalidad, selector de semana con niveles progresivos (Inicial → Intermedio → Avanzado → Pro), navegación por días y acordeones colapsables por cada bloque de entrenamiento. El objetivo era que cualquier usuario entendiera la app en 10 segundos.",
       "El sistema de timers fue el reto técnico central. Diseñamos tres niveles: un cronómetro global que mide la duración total de la sesión, un timer automático para tabatas y circuitos HIIT que guía el trabajo/descanso con beeps y vibración, y un countdown de descanso entre series para biseries y superseries.",
       "La barra flotante resolvió un problema clave de UX: el botón de acción necesitaba estar siempre visible sin importar dónde estuviera el usuario en el scroll. Una barra fija en la parte inferior controla todo el flujo del entrenamiento — estado de serie, countdown de descanso y progreso — sin interrumpir la lectura de los ejercicios.",
@@ -129,10 +143,10 @@ export const projects: Project[] = [
     description:
       "Branding completo y desarrollo web para Enraíz, una marca de cosmética natural con identidad visual artesanal y orgánica.",
     about:
-      "Enraíz nació de la búsqueda de un nombre que fuera fuerza y concepto al mismo tiempo. 'Volver a lo que importa' es su territorio: cosmética natural con personalidad, honestidad y calidez. Un proyecto construido desde cero — del nombre a la web — donde cada decisión visual conecta con la esencia de la marca.",
+      "Enraíz nació de la búsqueda de un nombre que fuera fuerza y concepto al mismo tiempo. 'Volver a lo que importa' es su territorio: cosmética natural con personalidad, honestidad y calidez. Un proyecto construido desde cero, del nombre a la web, donde cada decisión visual conecta con la esencia de la marca.",
     work: [
-      "Empezamos con un brief express de marca: definimos la dirección creativa completa con paleta de colores (bordo #7B3437 como dominante, verde oliva #7B8255, marrón cálido #8C7054 y fondos crema), tipografías (Cormorant Garamond para display, DM Sans para cuerpo), tono de personalidad y estructura del sitio con 5 secciones.",
-      "Trabajamos el naming explorando seis direcciones (Terrea, Surca, Lavia, Almea, Enraíz, Muda). Se eligió Enraíz — un verbo disfrazado de nombre — porque tiene fuerza semántica y la tilde en la í se convierte en elemento gráfico de identidad.",
+      "Comenzamos con un brief express de marca: definimos la dirección creativa completa con paleta de colores (bordo #7B3437 como dominante, verde oliva #7B8255, marrón cálido #8C7054 y fondos crema), tipografías (Fraunces para los titulares, DM Sans para el cuerpo), tono de personalidad y estructura del sitio con 5 secciones.",
+      "Trabajamos el naming explorando seis direcciones (Terrea, Surca, Lavia, Almea, Enraíz, Muda). Se eligió Enraíz, un verbo disfrazado de nombre, porque tiene fuerza semántica y la tilde en la í se convierte en elemento gráfico de identidad.",
       "Desarrollamos una guía de marca completa de 10 páginas: manifiesto, valores (honestidad, conexión, intención, calidez, tiempo), paleta con reglas de uso, sistema tipográfico, logotipo con versiones y área de protección, tono de voz con ejemplos de copy, aplicaciones en packaging, web y redes, dirección fotográfica, y sección de 'lo que no hacer'.",
       "Para darle personalidad a la web creamos 7 recursos gráficos SVG decorativos en la paleta de marca: flor bordo, hoja marrón con textura stamp, manchas orgánicas verdes, planta tipo ficus, composición de esquina, patrón botánico disperso y hoja con efecto de impresión artesanal.",
       "Diseñamos la imagen hero (1440×720px) en dos versiones iteradas: la composición floral se reubicó a la derecha para liberar espacio al texto y CTAs, sumando más hojas stamp, salpicaduras de tinta y texturas distribuidas por todo el canvas.",
@@ -179,7 +193,7 @@ export const projects: Project[] = [
     about:
       "La Chingona es una taquería de barrio con identidad propia: directa, sabrosa y sin filtros. El proyecto arrancó desde cero — sin logo, sin web, sin sistema visual — y lo construimos todo. Desde el diseño del isotipo a mano en Illustrator hasta una web funcional con carta, carrito de compras y generación de orden, el objetivo era que el sitio tuviera tanto sabor como el local.",
     work: [
-      "El proceso empezó con el logo: lo diseñamos a mano en Illustrator, trabajando cada trazo para que tuviera personalidad y carácter. Desarrollamos dos versiones de la marca — una apilada y otra completamente horizontal — para que pudiera adaptarse a cualquier soporte, desde packaging hasta cabecera web.",
+      "El proceso comenzó con el logo: lo diseñamos a mano en Illustrator, trabajando cada trazo para que tuviera personalidad y carácter. Desarrollamos dos versiones de la marca — una apilada y otra completamente horizontal — para que pudiera adaptarse a cualquier soporte, desde packaging hasta cabecera web.",
       "Con la identidad definida, construimos el sistema visual completo: paleta de colores, tipografías y recursos gráficos que reforzaran el universo de la taquería, mezcla de calle, tradición mexicana y actitud.",
       "Desarrollamos la web con una carta de platos estructurada por categorías, donde cada ítem tiene nombre, descripción y precio. El visitante puede añadir productos a un carrito y generar una orden directamente desde el sitio, simplificando el proceso de pedido para el local.",
       "El resultado es una web que no solo presenta el restaurante, sino que funciona como herramienta operativa: captura pedidos, comunica la personalidad del negocio y le da a La Chingona una presencia digital a la altura de su nombre.",
@@ -219,41 +233,44 @@ export const projects: Project[] = [
     client: "Psicóloga",
     category: "Web",
     description:
-      "Diseño y desarrollo del sitio web personal de Luciana Herrera Manara, Doctora en Psicología clínica en Barcelona.",
+      "Diseño y desarrollo del sitio web personal de Luciana Hedrera Manara, Doctora en Psicología clínica en Barcelona.",
     about:
-      "Luciana Herrera Manara es Doctora en Psicología con formación en las áreas clínica, psicosocial y de género. Ofrece acompañamiento terapéutico individual para jóvenes y personas adultas, en modalidad presencial y online desde Barcelona. Su enfoque integra la dimensión corporal, mental y emocional desde el vínculo terapéutico y centrado en la persona.",
+      "Luciana Hedrera Manara es Doctora en Psicología con formación en las áreas clínica, psicosocial y de género. Ofrece acompañamiento terapéutico individual para jóvenes y personas adultas, en modalidad presencial y online desde Barcelona. Su enfoque integra la dimensión corporal, mental y emocional desde el vínculo terapéutico y centrado en la persona.",
     work: [
       "Comenzamos con una primera reunión con Luciana de la que, junto a Claude, generamos un brief estratégico completo: enfoque terapéutico, público objetivo y valores de marca como punto de partida.",
-      "Para la identidad visual elegimos una paleta cálida y sofisticada: carbón oscuro (#1E1C1A) como base, verde salvia (#7A9E7E) como acento y crema (#F5F0EB) para los textos, transmitiendo calma y profesionalidad.",
+      "Para la identidad visual elegimos una paleta que respira: salvia profundo (#4A6A4E), salvia (#7A9E7E), salvia claro (#B9CDB5), arena (#C4A47C) y crema (#F5F0EB), transmitiendo calma y profesionalidad. La completamos con un sistema de dibujos a línea (ojo, hoja, tres círculos y espiral) que traduce los cuatro pilares de su enfoque.",
       "La tipografía combina Cormorant Garamond en titulares, elegante y con carácter, con DM Sans en el cuerpo, aportando legibilidad moderna.",
       "El resultado es un sitio minimalista, con espacio en blanco generoso y una jerarquía clara que guía al visitante de forma natural hacia el contacto.",
     ],
     image: "/images/projects/lh/cover.webp",
     images: projectImages["lh"],
     results: [],
-    services: ["Diseño Web", "Desarrollo Web"],
+    services: ["Identidad Visual", "Diseño Web", "Desarrollo Web"],
     slug: "lh",
     featured: false,
     url: "https://www.lucianapsicologia.com/",
   },
   {
     id: "5",
-    title: "Griselda di Napoli",
-    client: "Agente Inmobiliaria",
+    title: "Griselda Di Napoli",
+    client: "Asesora Inmobiliaria",
     category: "Branding Digital",
     description:
-      "Branding completo para Griselda di Napoli: identidad visual aplicada a papelería profesional y presencia digital.",
+      "Branding completo para Griselda Di Napoli, asesora inmobiliaria en CABA y GBA: estrategia, logotipo, ilustraciones, redes sociales y papelería.",
     about:
-      "Griselda di Napoli es agente inmobiliaria independiente con una trayectoria sólida en el sector. Nos contactó para desarrollar un branding que transmitiera confianza, profesionalidad y cercanía, y que pudiera trasladarse tanto a sus materiales físicos como a su comunicación en redes.",
+      "Griselda Di Napoli es asesora inmobiliaria independiente en CABA y GBA. Trabaja con atención personalizada en cada operación: escucha antes de proponer, dice la verdad aunque sea incómoda y sigue presente después de la firma. Necesitaba una marca que transmitiera criterio y cercanía, y que funcionara igual en sus redes que en los papeles que entrega a cada cliente.",
     work: [
-      "Empezamos por definir la estrategia de marca: propósito, valores, público objetivo y tono de comunicación. Griselda trabaja con personas en momentos importantes de su vida, por lo que la marca tenía que comunicar seguridad y calidez a partes iguales.",
-      "Con esa base construimos la identidad visual: paleta cromática, logotipo y sus variantes, tipografías y recursos gráficos que refuerzan una estética limpia y sofisticada, coherente con el sector inmobiliario premium.",
-      "Llevamos la identidad a la práctica con las piezas que Griselda necesitaba para su día a día: tarjetas personales para el primer contacto, hojas troqueladas para presentaciones y propuestas, y el diseño de feed para sus redes sociales, logrando una presencia unificada y reconocible.",
+      "Comenzamos por la estrategia: un manifiesto de marca que resume su forma de trabajar («No vendo propiedades: acompaño a las personas en uno de los momentos más importantes de su vida») y cinco valores que guían todo lo demás: cercanía, transparencia, compromiso, calidez y profesionalismo.",
+      "Diseñamos un logotipo con una idea simple: el contorno de una casa, abierto a un lado, dibuja la G, y la puerta toma la forma de la D. A partir de ahí creamos sus versiones: logotipo completo, isotipo, sello circular y una variante con llave.",
+      "Definimos una paleta de azul noche (#0F2A4A), celeste cielo (#BFE3F5), burdeos (#8E1B2A), rosa ladrillo (#EBC1C0) y crema (#F4EFE6), con Instrument Serif para los titulares e Inter Tight para los textos.",
+      "Creamos un universo de ilustraciones planas (edificio, casa, ventana, llaves, sofá, cartel de «Se vende») y etiquetas con sus valores, que dan a la marca un tono cálido y reconocible.",
+      "Llevamos la identidad a redes con un feed de Instagram ordenado por temas (quién soy, propiedades, tips, vender y testimonios) y plantillas de historias para propiedades nuevas, encuestas y tasaciones.",
+      "Cerramos con la papelería: tarjetas personales, hoja membretada y una carpeta con bolsillo troquelado en forma de techo, que se entrega con la documentación de cada operación.",
     ],
     image: "/images/projects/griselda-di-napoli/cover.webp",
     images: projectImages["griselda-di-napoli"],
     results: [],
-    services: ["Dirección Creativa", "Identidad Visual", "Branding Digital"],
+    services: ["Estrategia de Marca", "Identidad Visual", "Redes Sociales", "Branding Digital"],
     slug: "griselda-di-napoli",
     featured: false,
   },

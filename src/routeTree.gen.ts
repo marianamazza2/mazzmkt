@@ -9,22 +9,28 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SobreMiRouteImport } from './routes/sobre-mi'
+import { Route as SobreMazzmktRouteImport } from './routes/sobre-mazzmkt'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
 import { Route as AuditorRouteImport } from './routes/auditor'
-import { Route as AgentesIaRouteImport } from './routes/agentes-ia'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServiciosIndexRouteImport } from './routes/servicios/index'
 import { Route as ProyectosIndexRouteImport } from './routes/proyectos/index'
+import { Route as ServiciosPublicidadRouteImport } from './routes/servicios/publicidad'
+import { Route as ServiciosLandingPagesRouteImport } from './routes/servicios/landing-pages'
+import { Route as ServiciosDesarrolloWebRouteImport } from './routes/servicios/desarrollo-web'
+import { Route as ServiciosDesarrolloAMedidaRouteImport } from './routes/servicios/desarrollo-a-medida'
+import { Route as ServiciosBrandingRouteImport } from './routes/servicios/branding'
+import { Route as ServiciosAutomatizacionRouteImport } from './routes/servicios/automatizacion'
 import { Route as ProyectosSlugRouteImport } from './routes/proyectos/$slug'
+import { Route as ProductosRecepcionistaIaRouteImport } from './routes/productos/recepcionista-ia'
 
-const SobreMiRoute = SobreMiRouteImport.update({
-  id: '/sobre-mi',
-  path: '/sobre-mi',
+const SobreMazzmktRoute = SobreMazzmktRouteImport.update({
+  id: '/sobre-mazzmkt',
+  path: '/sobre-mazzmkt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacidadRoute = PrivacidadRouteImport.update({
@@ -57,11 +63,6 @@ const AuditorRoute = AuditorRouteImport.update({
   path: '/auditor',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AgentesIaRoute = AgentesIaRouteImport.update({
-  id: '/agentes-ia',
-  path: '/agentes-ia',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -77,52 +78,107 @@ const ProyectosIndexRoute = ProyectosIndexRouteImport.update({
   path: '/proyectos/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServiciosPublicidadRoute = ServiciosPublicidadRouteImport.update({
+  id: '/servicios/publicidad',
+  path: '/servicios/publicidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiciosLandingPagesRoute = ServiciosLandingPagesRouteImport.update({
+  id: '/servicios/landing-pages',
+  path: '/servicios/landing-pages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiciosDesarrolloWebRoute = ServiciosDesarrolloWebRouteImport.update({
+  id: '/servicios/desarrollo-web',
+  path: '/servicios/desarrollo-web',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiciosDesarrolloAMedidaRoute =
+  ServiciosDesarrolloAMedidaRouteImport.update({
+    id: '/servicios/desarrollo-a-medida',
+    path: '/servicios/desarrollo-a-medida',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServiciosBrandingRoute = ServiciosBrandingRouteImport.update({
+  id: '/servicios/branding',
+  path: '/servicios/branding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiciosAutomatizacionRoute = ServiciosAutomatizacionRouteImport.update({
+  id: '/servicios/automatizacion',
+  path: '/servicios/automatizacion',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProyectosSlugRoute = ProyectosSlugRouteImport.update({
   id: '/proyectos/$slug',
   path: '/proyectos/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductosRecepcionistaIaRoute =
+  ProductosRecepcionistaIaRouteImport.update({
+    id: '/productos/recepcionista-ia',
+    path: '/productos/recepcionista-ia',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/agentes-ia': typeof AgentesIaRoute
   '/auditor': typeof AuditorRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/contacto': typeof ContactoRoute
   '/cookies': typeof CookiesRoute
   '/faqs': typeof FaqsRoute
   '/privacidad': typeof PrivacidadRoute
-  '/sobre-mi': typeof SobreMiRoute
+  '/sobre-mazzmkt': typeof SobreMazzmktRoute
+  '/productos/recepcionista-ia': typeof ProductosRecepcionistaIaRoute
   '/proyectos/$slug': typeof ProyectosSlugRoute
+  '/servicios/automatizacion': typeof ServiciosAutomatizacionRoute
+  '/servicios/branding': typeof ServiciosBrandingRoute
+  '/servicios/desarrollo-a-medida': typeof ServiciosDesarrolloAMedidaRoute
+  '/servicios/desarrollo-web': typeof ServiciosDesarrolloWebRoute
+  '/servicios/landing-pages': typeof ServiciosLandingPagesRoute
+  '/servicios/publicidad': typeof ServiciosPublicidadRoute
   '/proyectos/': typeof ProyectosIndexRoute
   '/servicios/': typeof ServiciosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/agentes-ia': typeof AgentesIaRoute
   '/auditor': typeof AuditorRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/contacto': typeof ContactoRoute
   '/cookies': typeof CookiesRoute
   '/faqs': typeof FaqsRoute
   '/privacidad': typeof PrivacidadRoute
-  '/sobre-mi': typeof SobreMiRoute
+  '/sobre-mazzmkt': typeof SobreMazzmktRoute
+  '/productos/recepcionista-ia': typeof ProductosRecepcionistaIaRoute
   '/proyectos/$slug': typeof ProyectosSlugRoute
+  '/servicios/automatizacion': typeof ServiciosAutomatizacionRoute
+  '/servicios/branding': typeof ServiciosBrandingRoute
+  '/servicios/desarrollo-a-medida': typeof ServiciosDesarrolloAMedidaRoute
+  '/servicios/desarrollo-web': typeof ServiciosDesarrolloWebRoute
+  '/servicios/landing-pages': typeof ServiciosLandingPagesRoute
+  '/servicios/publicidad': typeof ServiciosPublicidadRoute
   '/proyectos': typeof ProyectosIndexRoute
   '/servicios': typeof ServiciosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/agentes-ia': typeof AgentesIaRoute
   '/auditor': typeof AuditorRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/contacto': typeof ContactoRoute
   '/cookies': typeof CookiesRoute
   '/faqs': typeof FaqsRoute
   '/privacidad': typeof PrivacidadRoute
-  '/sobre-mi': typeof SobreMiRoute
+  '/sobre-mazzmkt': typeof SobreMazzmktRoute
+  '/productos/recepcionista-ia': typeof ProductosRecepcionistaIaRoute
   '/proyectos/$slug': typeof ProyectosSlugRoute
+  '/servicios/automatizacion': typeof ServiciosAutomatizacionRoute
+  '/servicios/branding': typeof ServiciosBrandingRoute
+  '/servicios/desarrollo-a-medida': typeof ServiciosDesarrolloAMedidaRoute
+  '/servicios/desarrollo-web': typeof ServiciosDesarrolloWebRoute
+  '/servicios/landing-pages': typeof ServiciosLandingPagesRoute
+  '/servicios/publicidad': typeof ServiciosPublicidadRoute
   '/proyectos/': typeof ProyectosIndexRoute
   '/servicios/': typeof ServiciosIndexRoute
 }
@@ -130,69 +186,93 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/agentes-ia'
     | '/auditor'
     | '/aviso-legal'
     | '/contacto'
     | '/cookies'
     | '/faqs'
     | '/privacidad'
-    | '/sobre-mi'
+    | '/sobre-mazzmkt'
+    | '/productos/recepcionista-ia'
     | '/proyectos/$slug'
+    | '/servicios/automatizacion'
+    | '/servicios/branding'
+    | '/servicios/desarrollo-a-medida'
+    | '/servicios/desarrollo-web'
+    | '/servicios/landing-pages'
+    | '/servicios/publicidad'
     | '/proyectos/'
     | '/servicios/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/agentes-ia'
     | '/auditor'
     | '/aviso-legal'
     | '/contacto'
     | '/cookies'
     | '/faqs'
     | '/privacidad'
-    | '/sobre-mi'
+    | '/sobre-mazzmkt'
+    | '/productos/recepcionista-ia'
     | '/proyectos/$slug'
+    | '/servicios/automatizacion'
+    | '/servicios/branding'
+    | '/servicios/desarrollo-a-medida'
+    | '/servicios/desarrollo-web'
+    | '/servicios/landing-pages'
+    | '/servicios/publicidad'
     | '/proyectos'
     | '/servicios'
   id:
     | '__root__'
     | '/'
-    | '/agentes-ia'
     | '/auditor'
     | '/aviso-legal'
     | '/contacto'
     | '/cookies'
     | '/faqs'
     | '/privacidad'
-    | '/sobre-mi'
+    | '/sobre-mazzmkt'
+    | '/productos/recepcionista-ia'
     | '/proyectos/$slug'
+    | '/servicios/automatizacion'
+    | '/servicios/branding'
+    | '/servicios/desarrollo-a-medida'
+    | '/servicios/desarrollo-web'
+    | '/servicios/landing-pages'
+    | '/servicios/publicidad'
     | '/proyectos/'
     | '/servicios/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AgentesIaRoute: typeof AgentesIaRoute
   AuditorRoute: typeof AuditorRoute
   AvisoLegalRoute: typeof AvisoLegalRoute
   ContactoRoute: typeof ContactoRoute
   CookiesRoute: typeof CookiesRoute
   FaqsRoute: typeof FaqsRoute
   PrivacidadRoute: typeof PrivacidadRoute
-  SobreMiRoute: typeof SobreMiRoute
+  SobreMazzmktRoute: typeof SobreMazzmktRoute
+  ProductosRecepcionistaIaRoute: typeof ProductosRecepcionistaIaRoute
   ProyectosSlugRoute: typeof ProyectosSlugRoute
+  ServiciosAutomatizacionRoute: typeof ServiciosAutomatizacionRoute
+  ServiciosBrandingRoute: typeof ServiciosBrandingRoute
+  ServiciosDesarrolloAMedidaRoute: typeof ServiciosDesarrolloAMedidaRoute
+  ServiciosDesarrolloWebRoute: typeof ServiciosDesarrolloWebRoute
+  ServiciosLandingPagesRoute: typeof ServiciosLandingPagesRoute
+  ServiciosPublicidadRoute: typeof ServiciosPublicidadRoute
   ProyectosIndexRoute: typeof ProyectosIndexRoute
   ServiciosIndexRoute: typeof ServiciosIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sobre-mi': {
-      id: '/sobre-mi'
-      path: '/sobre-mi'
-      fullPath: '/sobre-mi'
-      preLoaderRoute: typeof SobreMiRouteImport
+    '/sobre-mazzmkt': {
+      id: '/sobre-mazzmkt'
+      path: '/sobre-mazzmkt'
+      fullPath: '/sobre-mazzmkt'
+      preLoaderRoute: typeof SobreMazzmktRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacidad': {
@@ -237,13 +317,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuditorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/agentes-ia': {
-      id: '/agentes-ia'
-      path: '/agentes-ia'
-      fullPath: '/agentes-ia'
-      preLoaderRoute: typeof AgentesIaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -265,6 +338,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProyectosIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/servicios/publicidad': {
+      id: '/servicios/publicidad'
+      path: '/servicios/publicidad'
+      fullPath: '/servicios/publicidad'
+      preLoaderRoute: typeof ServiciosPublicidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios/landing-pages': {
+      id: '/servicios/landing-pages'
+      path: '/servicios/landing-pages'
+      fullPath: '/servicios/landing-pages'
+      preLoaderRoute: typeof ServiciosLandingPagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios/desarrollo-web': {
+      id: '/servicios/desarrollo-web'
+      path: '/servicios/desarrollo-web'
+      fullPath: '/servicios/desarrollo-web'
+      preLoaderRoute: typeof ServiciosDesarrolloWebRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios/desarrollo-a-medida': {
+      id: '/servicios/desarrollo-a-medida'
+      path: '/servicios/desarrollo-a-medida'
+      fullPath: '/servicios/desarrollo-a-medida'
+      preLoaderRoute: typeof ServiciosDesarrolloAMedidaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios/branding': {
+      id: '/servicios/branding'
+      path: '/servicios/branding'
+      fullPath: '/servicios/branding'
+      preLoaderRoute: typeof ServiciosBrandingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios/automatizacion': {
+      id: '/servicios/automatizacion'
+      path: '/servicios/automatizacion'
+      fullPath: '/servicios/automatizacion'
+      preLoaderRoute: typeof ServiciosAutomatizacionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/proyectos/$slug': {
       id: '/proyectos/$slug'
       path: '/proyectos/$slug'
@@ -272,20 +387,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProyectosSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/productos/recepcionista-ia': {
+      id: '/productos/recepcionista-ia'
+      path: '/productos/recepcionista-ia'
+      fullPath: '/productos/recepcionista-ia'
+      preLoaderRoute: typeof ProductosRecepcionistaIaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AgentesIaRoute: AgentesIaRoute,
   AuditorRoute: AuditorRoute,
   AvisoLegalRoute: AvisoLegalRoute,
   ContactoRoute: ContactoRoute,
   CookiesRoute: CookiesRoute,
   FaqsRoute: FaqsRoute,
   PrivacidadRoute: PrivacidadRoute,
-  SobreMiRoute: SobreMiRoute,
+  SobreMazzmktRoute: SobreMazzmktRoute,
+  ProductosRecepcionistaIaRoute: ProductosRecepcionistaIaRoute,
   ProyectosSlugRoute: ProyectosSlugRoute,
+  ServiciosAutomatizacionRoute: ServiciosAutomatizacionRoute,
+  ServiciosBrandingRoute: ServiciosBrandingRoute,
+  ServiciosDesarrolloAMedidaRoute: ServiciosDesarrolloAMedidaRoute,
+  ServiciosDesarrolloWebRoute: ServiciosDesarrolloWebRoute,
+  ServiciosLandingPagesRoute: ServiciosLandingPagesRoute,
+  ServiciosPublicidadRoute: ServiciosPublicidadRoute,
   ProyectosIndexRoute: ProyectosIndexRoute,
   ServiciosIndexRoute: ServiciosIndexRoute,
 }

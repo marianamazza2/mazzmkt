@@ -58,7 +58,7 @@ function PrivacidadPage() {
       <section className="bg-dark py-14 md:py-24">
         <div className="container mx-auto px-6 max-w-3xl">
           <p style={{ fontSize: "12px", color: "#ffffffaa", marginBottom: "40px", letterSpacing: "0.02em" }}>
-            Última actualización: mayo de 2026
+            Última actualización: diciembre de 2026
           </p>
 
           <Section title="1. Responsable del tratamiento">
@@ -92,7 +92,14 @@ function PrivacidadPage() {
               <LI>Dirección IP del remitente (gestionada por Formspree)</LI>
             </UL>
 
-            <P><strong>c) Preferencias de cookies:</strong></P>
+            <P><strong>c) Datos del auditor web</strong> (solo si lo usas y aceptas esta política):</P>
+            <UL>
+              <LI>Dirección de correo electrónico</LI>
+              <LI>Dirección de la web analizada</LI>
+              <LI>Si aceptas o no recibir comunicaciones comerciales, con la fecha en que lo indicas</LI>
+            </UL>
+
+            <P><strong>d) Preferencias de cookies:</strong></P>
             <UL>
               <LI>Decisión de consentimiento (aceptado / rechazado / personalizado), almacenada localmente en tu dispositivo</LI>
             </UL>
@@ -110,6 +117,8 @@ function PrivacidadPage() {
                 {[
                   ["Analítica del sitio (GA4 y Clarity)", "Consentimiento"],
                   ["Gestión del formulario de contacto", "Consentimiento al enviarlo"],
+                  ["Enviarte el análisis del auditor web y contactarte sobre él", "Consentimiento al aceptar esta política"],
+                  ["Enviarte novedades y ofertas por correo (solo si marcas la casilla)", "Consentimiento expreso, que puedes retirar en cualquier momento"],
                   ["Servir la tipografía DM Sans (Google Fonts)", "Interés legítimo en la presentación correcta del sitio"],
                   ["Alojamiento e infraestructura (Vercel)", "Interés legítimo en la operación del servicio"],
                   ["Recordar tus preferencias de cookies", "Interés legítimo en respetar tus elecciones"],
@@ -141,6 +150,7 @@ function PrivacidadPage() {
                   ["Microsoft Corporation (Clarity)", "EEUU", "privacy.microsoft.com/privacystatement"],
                   ["Formspree Inc.", "EEUU", "formspree.io/legal/privacy-policy"],
                   ["Vercel Inc.", "EEUU", "vercel.com/legal/privacy-policy"],
+                  ["Supabase Inc. (datos del auditor, servidores en la UE)", "UE", "supabase.com/privacy"],
                 ].map(([prov, pais, url], i) => (
                   <tr key={i} style={{ borderBottom: "1px solid #ffffff10" }}>
                     <td style={{ padding: "9px 12px 9px 0", color: "#ffffffcc" }}>{prov}</td>
@@ -159,6 +169,7 @@ function PrivacidadPage() {
             <UL>
               <LI><strong>Datos analíticos:</strong> conservados por Google Analytics durante 2 años; por Microsoft Clarity entre 1 día y 1 año según la cookie.</LI>
               <LI><strong>Formulario de contacto:</strong> Formspree conserva los envíos según su propia política. Los correos recibidos se eliminan cuando dejan de ser necesarios para responder tu consulta.</LI>
+              <LI><strong>Auditor web:</strong> conservamos tu correo y la web analizada mientras sean útiles para atender tu consulta, y como máximo 2 años. Si aceptaste recibir comunicaciones comerciales, hasta que te des de baja.</LI>
               <LI><strong>Preferencias de cookies:</strong> almacenadas de forma indefinida en tu navegador hasta que las borres manualmente.</LI>
             </UL>
           </Section>

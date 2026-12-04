@@ -1,0 +1,77 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowDown } from "lucide-react";
+import { SEOHead } from "@/components/seo/SEOHead";
+import { PageHero } from "@/components/sections/page-hero";
+import { ServiceOverview } from "@/components/services/service-overview";
+import { ServiceProcess } from "@/components/services/service-process";
+import { ServiceIntro } from "@/components/services/service-intro";
+import { RelatedServices } from "@/components/services/related-services";
+import { BookCallButton } from "@/components/product/book-call-button";
+import { hero, overview, processNote, related, seo, steps, whatIs } from "@/data/publicidad-page";
+
+export const Route = createFileRoute("/servicios/publicidad")({
+  component: PublicidadPage,
+});
+
+// Página de servicio 4 de 5. Mismo esquema que /servicios/desarrollo-web: hero, 01 qué es (siempre a la vista),
+// resumen en un cuadro, 02 así trabajamos (siempre abierto) y 03 servicios que lo complementan.
+// Los textos están en data/publicidad-page.ts.
+
+const SITE_URL = "https://www.mazzmkt.com";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      name: "Gestión de publicidad en Google y Meta",
+      serviceType: "Gestión de Google Ads y Meta Ads",
+      url: `${SITE_URL}/servicios/publicidad`,
+      provider: { "@type": "ProfessionalService", name: "MAZZMKT", url: SITE_URL },
+      description: seo.description,
+    },
+  ],
+};
+
+function PublicidadPage() {
+  return (
+    <>
+      <SEOHead title={seo.title} description={seo.description} jsonLd={jsonLd} />
+
+      <PageHero
+        crumbs={[{ label: "Servicios", to: "/servicios" }, { label: "Publicidad" }]}
+        title={hero.title}
+        subtitle={hero.subtitle}
+        actions={
+          <>
+            <BookCallButton location="publicidad_hero" />
+            <a
+              href="#incluye"
+              className="inline-flex items-center justify-center gap-3 rounded-[40px] border border-light/30 px-6 md:px-8 py-[15px] text-[13px] font-semibold uppercase text-light transition-colors hover:border-light font-mono"
+              style={{ letterSpacing: "0.09em" }}
+            >
+              QUÉ INCLUYE
+              <ArrowDown className="h-4 w-4" strokeWidth={1.5} />
+            </a>
+          </>
+        }
+      />
+
+      <div className="bg-dark">
+        <div className="container mx-auto px-5 md:px-6">
+          {/* 01 · Qué es: siempre a la vista, sin desplegable */}
+          <ServiceIntro label="Tipos de campaña" title={whatIs.title} subtitle={whatIs.subtitle} note={whatIs.note} parts={whatIs.parts} />
+
+          {/* Resumen: qué hacemos, para quién y qué incluye; igual en todas las páginas de servicio */}
+          <ServiceOverview data={overview} location="publicidad_resumen" />
+
+          {/* 02 · El proceso, como línea de tiempo: siempre abierto */}
+          <ServiceProcess number="02" steps={steps} label="De tu objetivo a la campaña en marcha y su informe" note={processNote} />
+
+          {/* 03 · Servicios que lo complementan: el recorrido en 4 etapas y «¿No sabes qué servicio necesitas?» */}
+          <RelatedServices number="03" data={related} current="/servicios/publicidad" location="publicidad_relacionados" />
+        </div>
+      </div>
+    </>
+  );
+}

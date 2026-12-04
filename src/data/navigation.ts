@@ -4,7 +4,7 @@ export const navigation: NavItem[] = [
   { title: "Inicio", href: "/" },
   { title: "Servicios", href: "/servicios" },
   { title: "Proyectos", href: "/proyectos" },
-  { title: "Sobre Mi", href: "/sobre-mi" },
+  { title: "Sobre MAZZMKT", href: "/sobre-mazzmkt" },
   { title: "FAQs", href: "/faqs" },
   { title: "Contacto", href: "/contacto" },
 ];
@@ -17,7 +17,7 @@ export const footerNavigation = {
     { title: "Branding Digital", href: "/servicios/branding-digital" },
   ],
   empresa: [
-    { title: "Sobre Mi", href: "/sobre-mi" },
+    { title: "Sobre MAZZMKT", href: "/sobre-mazzmkt" },
     { title: "Proyectos", href: "/proyectos" },
     { title: "Blog", href: "/blog" },
     { title: "Contacto", href: "/contacto" },

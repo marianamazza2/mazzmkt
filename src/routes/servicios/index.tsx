@@ -10,6 +10,7 @@ import { MarkedText } from "@/components/ui/underline-mark";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { ProductSpotlight } from "@/components/product/product-spotlight";
 import { serviceGroups } from "@/data/services";
+import { servicePages } from "@/data/service-pages";
 import type { ServiceGroup } from "@/types";
 
 export const Route = createFileRoute("/servicios/")({
@@ -140,7 +141,21 @@ function ServiciosPage() {
                             <ServiceCard key={service.title} service={service} index={index} />
                           ))}
                         </div>
-                        <div className="mt-8 flex justify-start md:mt-10 md:justify-end">
+                        <div className="mt-8 flex flex-wrap justify-start gap-[10px] md:mt-10 md:justify-end md:gap-3">
+                          {/* Las páginas de servicio de este bloque que ya están publicadas */}
+                          {servicePages
+                            .filter((page) => page.ready && page.fallback === `/servicios#${group.id}`)
+                            .map((page) => (
+                              <TransitionLink
+                                key={page.href}
+                                to={page.href}
+                                className="inline-flex items-center justify-center gap-3 rounded-[40px] border border-light/30 px-4 md:px-8 py-[15px] font-mono text-[13px] font-semibold uppercase text-light transition-colors hover:border-light"
+                                style={{ letterSpacing: "0.09em" }}
+                              >
+                                {page.title}
+                                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                              </TransitionLink>
+                            ))}
                           <TransitionLink
                             to="/contacto"
                             search={{ service: group.title }}

@@ -10,7 +10,8 @@ import { Molinillo } from "@/components/brand/molinillo";
 export const Route = createFileRoute("/proyectos/$slug")({
   loader: ({ params }) => {
     const project = projects.find((p) => p.slug === params.slug);
-    if (!project) throw notFound();
+    // Los proyectos «en proceso» aún no tienen página
+    if (!project || project.comingSoon) throw notFound();
     return { project };
   },
   component: ProjectPage,
@@ -141,7 +142,7 @@ function ProjectPage() {
             {project.work && project.work.length > 0 && (
               <ProjectAccordion
                 id="work"
-                title="Qué hicimos"
+                title="El proceso"
                 isOpen={openDetail === "work"}
                 onToggle={() => setOpenDetail(openDetail === "work" ? null : "work")}
               >
