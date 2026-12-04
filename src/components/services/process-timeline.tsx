@@ -6,7 +6,7 @@ import { Highlighted } from "@/components/ui/underline-mark";
 // Proceso de las páginas de servicio, igual en todas: una barra por paso, de gris oscuro a gris claro,
 // y el último en blanco con un check. Debajo de cada barra, el título y la explicación.
 // En ordenador, las barras van en fila (la primera redondeada a la izquierda y la última a la derecha);
-// en móvil, una debajo de otra. Al entrar en pantalla aparecen de una en una.
+// en móvil, cada paso es una tarjeta de un slider horizontal (asoma la siguiente). Al entrar en pantalla aparecen de una en una.
 // Con «reducir movimiento» activado, aparecen ya todas.
 export type ProcessStep = { title: string; description: string };
 
@@ -38,7 +38,7 @@ export function ProcessTimeline({ steps, label = "Cómo trabajamos" }: { steps: 
       </div>
       <ol
         ref={ref}
-        className="grid md:gap-x-1"
+        className="hide-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 md:mx-0 md:grid md:gap-x-1 md:gap-y-0 md:overflow-visible md:px-0"
         style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` } as React.CSSProperties}
       >
         {steps.map((step, i) => {
@@ -50,7 +50,7 @@ export function ProcessTimeline({ steps, label = "Cómo trabajamos" }: { steps: 
               initial={{ opacity: 0, y: 8 }}
               animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
               transition={{ duration: reduceMotion ? 0 : 0.35, delay: reduceMotion ? 0 : i * STEP_SECONDS }}
-              className="col-span-full md:col-span-1 border-t border-light/13 py-5 last:pb-0 md:border-t-0 md:py-0"
+              className="w-[82%] shrink-0 snap-start rounded-2xl border border-light/10 bg-[#141414] p-6 sm:w-[60%] md:w-auto md:rounded-none md:border-0 md:bg-transparent md:p-0"
             >
               {/* La barra (solo en ordenador): número a la izquierda y, en la última, el check a la derecha.
                   En móvil, el número va delante del título */}
@@ -64,11 +64,11 @@ export function ProcessTimeline({ steps, label = "Cómo trabajamos" }: { steps: 
                 {isLast && <Check className="h-5 w-5" strokeWidth={2} aria-hidden />}
               </div>
               <div className="md:mt-8 md:pr-4">
-                <h3 className="normal-case mb-2 text-[17px] md:text-[18px] leading-[1.2] tracking-[-0.02em] font-bold text-light">
-                  <span className="md:hidden mr-2 font-mono text-[13px] font-medium text-light/50">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="normal-case mb-3 text-[20px] md:text-[24px] leading-[1.1] tracking-[-0.025em] font-bold text-light">
+                  <span className="md:hidden mr-2 font-mono text-[14px] font-medium text-light/50">{String(i + 1).padStart(2, "0")}</span>
                   {step.title}
                 </h3>
-                <p className="text-[14px] md:text-[15px] leading-[1.55] text-[#a1a1a1]"><Highlighted text={step.description} /></p>
+                <p className="text-body text-[#a1a1a1]"><Highlighted text={step.description} /></p>
               </div>
             </motion.li>
           );
