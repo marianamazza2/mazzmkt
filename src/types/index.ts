@@ -31,6 +31,8 @@ export interface Project {
   featured: boolean;
   url?: string;
   urlDisabled?: boolean;
+  /** Proyecto en marcha: sale en la web con «En proceso», sin página propia ni sitemap */
+  comingSoon?: boolean;
 }
 
 export interface NavItem {

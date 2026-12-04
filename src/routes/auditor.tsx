@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowRight, RotateCcw } from "lucide-react";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { PageHero } from "@/components/sections/page-hero";
 import { SectionHeading } from "@/components/sections/section-heading";
@@ -21,14 +21,23 @@ export const Route = createFileRoute("/auditor")({
   component: AuditorPage,
 });
 
-// Auditor web gratuito: el negocio pega su web y recibe un informe de seis puntos.
-// Sin email y sin cookies nuevas. El análisis lo hace api/auditor.ts; los textos están en data/auditor.ts.
+// Auditor web gratuito: el negocio deja su correo y su web, y recibe un informe de seis puntos.
+// El correo se guarda solo si acepta la política de privacidad; las comunicaciones comerciales
+// van en una casilla aparte, opcional y sin marcar (RGPD y LSSI). Sin cookies nuevas.
+// El análisis y el guardado los hace api/auditor.ts; los textos están en data/auditor.ts.
 
 type Estado =
   | { fase: "inicio" }
   | { fase: "analizando" }
   | { fase: "informe"; informe: InformeAuditor }
   | { fase: "error"; mensaje: string };
+
+const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const inputClass =
+  "min-w-0 rounded-[40px] border border-light/30 bg-transparent px-6 py-[14px] text-[16px] text-light placeholder:text-light/40 outline-none transition-colors focus:border-light disabled:opacity-50";
+const checkClass = "flex cursor-pointer items-start gap-3 text-[13px] md:text-[14px] leading-snug text-light/70";
+const boxClass = "mt-[2px] h-4 w-4 shrink-0 cursor-pointer accent-white";
 
 const pillClass =
   "inline-flex items-center justify-center gap-3 rounded-[40px] border px-6 md:px-8 py-[15px] text-[13px] font-semibold uppercase transition-colors font-mono";
@@ -89,7 +98,7 @@ function Informe({ informe, onReiniciar }: { informe: InformeAuditor; onReinicia
   return (
     <div>
       <SectionHeading
-        number="02"
+        number="03"
         label={informe.web ?? "Tu web"}
         title={titulo}
         subtitle="Esto es lo que hemos visto en tu web. Arriba lo importante, debajo qué significa para tu negocio."
@@ -126,7 +135,7 @@ function Informe({ informe, onReiniciar }: { informe: InformeAuditor; onReinicia
       <div className="mt-10 md:mt-14 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <p className="text-body text-light max-w-xl">
           {destino.label === "agentes_ia"
-            ? "Con una recepcionista con IA en tu web, tus clientes piden cita a cualquier hora y tú no tienes que estar pendiente del teléfono."
+            ? "Con Tiqsi, una recepcionista con IA en tu web, tus clientes piden cita a cualquier hora y tú no tienes que estar pendiente del teléfono."
             : "Si quieres una web que se parezca a tu negocio y funcione sola, nos ocupamos de todo."}
         </p>
         <div className="flex flex-col gap-3 sm:flex-row">
@@ -160,18 +169,26 @@ function Informe({ informe, onReiniciar }: { informe: InformeAuditor; onReinicia
 }
 
 function AuditorPage() {
+  const [email, setEmail] = useState("");
   const [url, setUrl] = useState("");
+  const [privacidad, setPrivacidad] = useState(false);
+  const [comercial, setComercial] = useState(false);
+  const listo = EMAIL_VALIDO.test(email.trim()) && url.trim() !== "" && privacidad;
   const [estado, setEstado] = useState<Estado>({ fase: "inicio" });
   const resultadoRef = useRef<HTMLDivElement>(null);
 
   const analizar = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!url.trim() || estado.fase === "analizando") return;
+    if (!listo || estado.fase === "analizando") return;
     setEstado({ fase: "analizando" });
     requestAnimationFrame(() => resultadoRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
 
     try {
-      const res = await fetch(`/api/auditor?url=${encodeURIComponent(url.trim())}`);
+      const res = await fetch("/api/auditor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), url: url.trim(), privacidad, comercial }),
+      });
       const body = await res.json().catch(() => ({ error: "fallo" }));
       if (!res.ok) {
         setEstado({ fase: "error", mensaje: errores[body.error] ?? errores.fallo });
@@ -189,17 +206,18 @@ function AuditorPage() {
     }
   };
 
+  // Al probar otra web se mantienen el correo y las casillas
   const reiniciar = () => {
     setUrl("");
     setEstado({ fase: "inicio" });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    document.getElementById("analizar")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
     <>
       <SEOHead
         title="Auditor web gratuito | MAZZMKT"
-        description="Pega la dirección de tu web y en unos segundos te contamos cómo está: móvil, seguridad, reserva online y más. Gratis y sin dejar tu email."
+        description="Déjanos tu correo y la dirección de tu web, y en unos segundos te contamos cómo está: móvil, seguridad, reserva online y más. Gratis."
       />
 
       <PageHero
@@ -211,61 +229,124 @@ function AuditorPage() {
             por ti?
           </>
         }
-        subtitle="Pega su dirección y en unos segundos te contamos [[cómo está]]: móvil, seguridad, reservas y más. [[Gratis y sin dejar tu email]]."
+        subtitle="Déjanos tu correo y la dirección de tu web, y en unos segundos te contamos [[cómo está]]: móvil, seguridad, reservas y más. [[Gratis]]."
         actions={
-          <form onSubmit={analizar} className="w-full max-w-2xl flex flex-col gap-3 sm:flex-row">
-            <label htmlFor="auditor-url" className="sr-only">
-              Dirección de tu web
-            </label>
-            <input
-              id="auditor-url"
-              type="text"
-              inputMode="url"
-              autoComplete="url"
-              autoCapitalize="none"
-              spellCheck={false}
-              placeholder="tuweb.com"
-              value={url}
-              onChange={(e) => setUrl(e.target.value)}
-              disabled={estado.fase === "analizando"}
-              className="min-w-0 flex-1 rounded-[40px] border border-light/30 bg-transparent px-6 py-[14px] text-[16px] text-light placeholder:text-light/40 outline-none transition-colors focus:border-light disabled:opacity-50"
-            />
-            <button
-              type="submit"
-              disabled={!url.trim() || estado.fase === "analizando"}
-              className={`${pillClass} bg-light text-dark border-light hover:bg-light/90 disabled:opacity-40 disabled:cursor-not-allowed`}
-              style={{ letterSpacing: "0.09em" }}
-            >
-              Analizar mi web
-              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-            </button>
-          </form>
+          <a
+            href="#analizar"
+            className={`${pillClass} bg-light text-dark border-light hover:bg-light/90`}
+            style={{ letterSpacing: "0.09em" }}
+          >
+            Analizar mi web
+            <ArrowDown className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+          </a>
         }
       />
 
+      <section className="bg-dark">
+        <div className="container mx-auto px-5 md:px-6">
+          {/* 01 · Qué miramos: primero se ve qué se analiza y después el formulario */}
+          <div className="pb-10 md:pb-16">
+            <SectionHeading
+              number="01"
+              label="Qué miramos"
+              title="Seis cosas que tus clientes notan"
+              subtitle="Sin tecnicismos: te decimos qué está bien, qué se puede mejorar y qué significa para tu negocio."
+            />
+            <ul className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+              {["Si está preparada para el móvil", "Si es segura", "Si tus clientes pueden reservar solos", "Si tiene botones para contactar", "Si es plantilla o a medida", "Cuándo se tocó por última vez"].map(
+                (item, index) => (
+                  <li key={item} className="border-t border-light/13 py-5 flex gap-4 items-baseline">
+                    <span className="font-mono text-[13px] text-light/50">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="text-body text-light">{item}</span>
+                  </li>
+                ),
+              )}
+            </ul>
+          </div>
+
+          {/* 02 · El formulario: correo, web, botón y las dos casillas */}
+          <div id="analizar" className="scroll-mt-20 border-t border-light/13 py-10 md:py-16">
+            <SectionHeading
+              number="02"
+              label="Tu web"
+              title="Analiza tu web"
+              subtitle="Déjanos tu correo y la dirección de tu web. En unos segundos tienes el informe aquí debajo."
+            />
+              <form id="auditor-form" onSubmit={analizar} className="w-full max-w-2xl flex flex-col gap-4">
+                <label htmlFor="auditor-email" className="sr-only">
+                  Tu correo electrónico
+                </label>
+                <input
+                  id="auditor-email"
+                  type="email"
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  placeholder="tu@correo.com"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  disabled={estado.fase === "analizando"}
+                  className={inputClass}
+                />
+                <div className="flex flex-col gap-4 sm:flex-row">
+                  <label htmlFor="auditor-url" className="sr-only">
+                    Dirección de tu web
+                  </label>
+                  <input
+                    id="auditor-url"
+                    type="text"
+                    inputMode="url"
+                    autoComplete="url"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    placeholder="tuweb.com"
+                    required
+                    value={url}
+                    onChange={(e) => setUrl(e.target.value)}
+                    disabled={estado.fase === "analizando"}
+                    className={`${inputClass} flex-1`}
+                  />
+                  <button
+                    type="submit"
+                    disabled={!listo || estado.fase === "analizando"}
+                    className={`${pillClass} bg-light text-dark border-light hover:bg-light/90 disabled:opacity-40 disabled:cursor-not-allowed`}
+                    style={{ letterSpacing: "0.09em" }}
+                  >
+                    Analizar mi web
+                    <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+                  </button>
+                </div>
+
+                {/* Dos casillas separadas: la de privacidad es obligatoria; la comercial, opcional y sin marcar */}
+                <div className="mt-4 flex flex-col gap-4">
+                  <label className={checkClass}>
+                    <input type="checkbox" required checked={privacidad} onChange={(e) => setPrivacidad(e.target.checked)} className={boxClass} />
+                    <span>
+                      He leído y acepto la{" "}
+                      <a href="/privacidad" target="_blank" className="underline underline-offset-2 text-light/80 hover:text-light">
+                        política de privacidad
+                      </a>
+                      .
+                    </span>
+                  </label>
+                  <label className={checkClass}>
+                    <input type="checkbox" checked={comercial} onChange={(e) => setComercial(e.target.checked)} className={boxClass} />
+                    <span>Quiero recibir novedades y ofertas de MAZZMKT por correo. Es opcional y puedes darte de baja cuando quieras.</span>
+                  </label>
+                </div>
+                <p className="mt-2 text-[12px] leading-relaxed text-light/45 max-w-xl">
+                  Guardamos tu correo y la web analizada para enviarte el informe y
+                  ponernos en contacto contigo sobre él. No los cedemos a terceros. Puedes acceder a tus datos, corregirlos o pedir
+                  que los borremos escribiéndonos. Más información en la política de privacidad.
+                </p>
+              </form>
+          </div>
+        </div>
+      </section>
+
       <section ref={resultadoRef} className="bg-dark pb-16 md:pb-28 scroll-mt-20">
         <div className="container mx-auto px-5 md:px-6">
-          {estado.fase === "inicio" && (
-            <div>
-              <SectionHeading
-                number="01"
-                label="Qué miramos"
-                title="Seis cosas que tus clientes notan"
-                subtitle="Sin tecnicismos: te decimos qué está bien, qué se puede mejorar y qué significa para tu negocio."
-              />
-              <ul className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
-                {["Si está preparada para el móvil", "Si es segura", "Si tus clientes pueden reservar solos", "Si tiene botones para contactar", "Si es plantilla o a medida", "Cuándo se tocó por última vez"].map(
-                  (item, index) => (
-                    <li key={item} className="border-t border-light/13 py-5 flex gap-4 items-baseline">
-                      <span className="font-mono text-[13px] text-light/50">{String(index + 1).padStart(2, "0")}</span>
-                      <span className="text-body text-light">{item}</span>
-                    </li>
-                  ),
-                )}
-              </ul>
-            </div>
-          )}
-
           {estado.fase === "analizando" && <MensajeCarga />}
 
           {estado.fase === "error" && (

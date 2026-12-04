@@ -56,7 +56,7 @@ export function ProductSpotlight({
           style={{ letterSpacing: "0.13em" }}
         >
           <Molinillo className="h-[0.9em] w-[0.9em]" />
-          {receptionist.label}
+          {receptionist.label} · {receptionist.kind}
         </p>
         <h3
           className={`flex items-center gap-3 md:gap-4 font-heading text-[28px] md:text-[40px] font-bold uppercase leading-[0.95] tracking-[-0.025em] ${

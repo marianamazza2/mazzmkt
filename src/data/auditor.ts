@@ -233,9 +233,9 @@ export function puntosDelInforme(r: InformeAuditor, anioActual = new Date().getF
   ];
 }
 
-// Regla de destino del plan: sin reserva online, a /agentes-ia; en cualquier otro caso, a la home
+// Regla de destino del plan: sin reserva online, a la página del Recepcionista IA; en cualquier otro caso, a la home
 export function destinoDelInforme(r: InformeAuditor) {
   return r.reserva === "none" || r.reserva === "dudoso"
-    ? { to: "/agentes-ia", texto: "Que tus clientes reserven solos", label: "agentes_ia" }
+    ? { to: "/productos/recepcionista-ia", texto: "Que tus clientes reserven solos", label: "agentes_ia" }
     : { to: "/", texto: "Ver qué podemos hacer por tu web", label: "home" };
 }

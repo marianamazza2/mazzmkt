@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/sections/section-heading";
 
-// Home · 01 Por qué MAZZMKT: el diferencial, todo el recorrido con un solo estudio.
+// Home · 02 Por qué MAZZMKT: el diferencial, todo el recorrido con un solo estudio.
 // Una comparación compacta en un bloque blanco (lo habitual frente a MAZZMKT), sin iconos.
 const comparison = [
   { usual: "Diseñador + agencia web + técnico", us: "Un solo estudio, de la marca a la automatización" },
@@ -17,10 +17,10 @@ export function WhyUs() {
     <section className="bg-dark pt-12 pb-10 md:pt-30 md:pb-18">
       <div className="container mx-auto px-5 md:px-6">
         <SectionHeading
-          number="01"
+          number="02"
           label="Por qué MAZZMKT"
           title="Todo en un mismo lugar"
-          subtitle="[[Crear tu marca]], [[lanzar tu web]] y [[automatizar tu negocio]] suele implicar [[tres equipos]], [[tres presupuestos]] y [[contar lo mismo desde cero]] a distintas agencias. En mazzmkt [[conocemos tu marca desde el inicio]] y [[la hacemos crecer contigo]]: desde su creación hasta la automatización de tus procesos."
+          subtitle="[[Crear tu marca]], [[lanzar tu web]] y [[automatizar tu negocio]] suele implicar [[tres equipos]], [[tres propuestas]] y [[contar lo mismo desde cero]] a distintas agencias. En mazzmkt [[conocemos tu marca desde el inicio]] y [[la hacemos crecer contigo]]: desde su creación hasta la automatización de tus procesos."
           className="mb-8 md:mb-12"
         />
 

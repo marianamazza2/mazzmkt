@@ -7,36 +7,28 @@ import { PageHero } from "@/components/sections/page-hero";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Molinillo } from "@/components/brand/molinillo";
 
-export const Route = createFileRoute("/sobre-mi")({
+export const Route = createFileRoute("/sobre-mazzmkt")({
   component: SobreMiPage,
 });
 
-// Los cuatro valores, cada uno con cómo se nota en la práctica
+// Los cuatro valores (Estrategia MAZZMKT, 03/11): los filtros de cada decisión, con cómo se notan en la práctica
 const valores = [
   {
     title: "Claridad",
-    text: "Siempre sabes en qué estamos trabajando y por qué. Sin tecnicismos, y si se nos escapa uno, te lo explicamos.",
+    text: "Siempre sabes en qué estamos y por qué: fechas claras, avances que te presentamos en reuniones y nada de tecnicismos sin explicar.",
   },
   {
     title: "Cercanía",
-    text: "Te escuchamos de verdad y hablamos como personas, no como una agencia.",
+    text: "Te escuchamos de verdad y hablamos como personas, no como una agencia. Trato humano y relajado, sin estructuras rígidas.",
   },
   {
     title: "Autenticidad",
-    text: "Nada de plantillas ni fórmulas copiadas: tu marca se parece a ti, no a la de al lado.",
+    text: "Nada de plantillas ni fórmulas copiadas. Captamos la esencia de tu marca para que se parezca a ti, y nos mostramos tal como somos.",
   },
   {
     title: "Calidad que se ve",
-    text: "No te la prometemos, te la enseñamos en cada entrega.",
+    text: "No la prometemos: te la enseñamos en cada entrega. Orden, detalle y un resultado que impacta.",
   },
-];
-
-// Cómo trabajamos: el orden de trabajo, con los límites claros desde el principio
-const pasos = [
-  { title: "Escuchamos", text: "Una reunión para entender tu negocio, lo que quieres y a quién le vendes." },
-  { title: "Creamos", text: "Marca y web a medida, con fechas claras y rondas de cambios pactadas desde el principio." },
-  { title: "Automatizamos", text: "Ponemos tu negocio a funcionar solo: citas, respuestas, procesos." },
-  { title: "Te acompañamos", text: "Después de entregar seguimos ahí, con mantenimiento si lo necesitas." },
 ];
 
 // La persona detrás. Foto en public/images; mientras "photo" esté vacío se muestra un hueco reservado.
@@ -50,7 +42,7 @@ const fundadora = {
 };
 
 // Fila de columnas separadas por una línea arriba (número en mono, titular y texto),
-// la misma pieza que los pasos del proceso en /agentes-ia y "Lo que hacemos" en la home
+// la misma pieza que los pasos del proceso en la página del Recepcionista IA y "Lo que hacemos" en la home
 function Columnas({ items }: { items: { title: string; text: string }[] }) {
   return (
     <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4 md:gap-6">
@@ -78,21 +70,26 @@ function SobreMiPage() {
   return (
     <>
       <SEOHead
-        title="Sobre nosotros | MAZZMKT"
-        description="Somos MAZZMKT, un estudio digital en Barcelona. Diseñamos, programamos y automatizamos tu negocio digital con código real e inteligencia artificial."
+        title="Sobre MAZZMKT | Soluciones digitales"
+        description="MAZZMKT, soluciones digitales a medida en Barcelona: creamos tu marca, la llevamos al mundo digital y automatizamos tu negocio, con diseño y código propios."
       />
 
       <PageHero
         heading="crumbs"
-        crumbs={[{ label: "Quiénes somos" }]}
+        crumbs={[{ label: "Sobre MAZZMKT" }]}
         title={<>Humano<br />y digital</>}
-        subtitle="Creamos tu marca, la llevamos a lo digital y la ponemos a funcionar sola. Todo en uno, y tú tranquila."
+        subtitle="Llegas sin marca y te vas con una identidad que te representa, una web que no se parece a ninguna otra y un negocio que funciona solo."
       />
 
       {/* 01 · Valores */}
       <section className="bg-dark pt-10 pb-10 md:pt-16 md:pb-20">
         <div className="container mx-auto px-5 md:px-6">
-          <SectionHeading number="01" label="Creemos en" title="Valores" />
+          <SectionHeading
+            number="01"
+            label="Creemos en"
+            title="Valores"
+            subtitle="No son palabras bonitas: son [[los filtros por los que pasa cada decisión]], desde cómo te atendemos hasta cómo diseñamos tu marca."
+          />
           <Columnas items={valores} />
         </div>
       </section>
@@ -120,8 +117,9 @@ function SobreMiPage() {
               funcionan solos.
             </p>
             <p className="text-body text-[#a1a1a1] mb-5 md:mb-8">
-              Trabajamos con negocios que quieren verse y funcionar a la altura de lo que valen. Nuestro trabajo es
-              darles movimiento.
+              Trabajamos con negocios que quieren verse y funcionar a la altura de lo que valen, porque creemos que
+              cualquier negocio, sepa o no de tecnología, puede crecer con las mismas herramientas que los grandes y
+              verse igual de bien. Nuestro trabajo es darle movimiento.
               <Molinillo className="ml-2 h-[0.7em] w-[0.7em] align-baseline" />
             </p>
 
@@ -196,19 +194,6 @@ function SobreMiPage() {
               </p>
             </div>
           </motion.div>
-        </div>
-      </section>
-
-      {/* 04 · Cómo trabajamos */}
-      <section className="bg-dark py-10 md:py-20">
-        <div className="container mx-auto px-5 md:px-6">
-          <SectionHeading
-            number="04"
-            label="Cómo trabajamos"
-            title="Paso a paso, sin sorpresas"
-            subtitle="Un orden claro de principio a fin, con fechas y rondas de cambios pactadas desde el primer día."
-          />
-          <Columnas items={pasos} />
         </div>
       </section>
     </>

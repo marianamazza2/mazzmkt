@@ -21,7 +21,7 @@ const journey: Record<ServiceGroup["id"], { text: string }> = {
   },
 };
 
-// Tres columnas separadas por una línea arriba, como los pasos del proceso en /agentes-ia:
+// Tres columnas separadas por una línea arriba, como los pasos del proceso en la página del Recepcionista IA:
 // un resumen ligero (el detalle vive en /servicios). Cada columna enlaza con su bloque.
 function JourneyStep({ group, index }: { group: ServiceGroup; index: number }) {
   const step = journey[group.id];
@@ -60,7 +60,7 @@ export function Services() {
     <section className="bg-dark pt-7 pb-10 md:pt-20 md:pb-18">
       <div className="container mx-auto px-5 md:px-6">
         <div className="mb-8 md:mb-20 grid gap-6 md:grid-cols-[1fr_auto] md:gap-x-10 md:gap-y-0">
-          <SectionHeading number="02" label="Soluciones digitales en Barcelona" title="Lo que hacemos" className="" />
+          <SectionHeading number="01" label="Soluciones digitales en Barcelona" title="Lo que hacemos" className="" />
 
           <motion.p
             initial="hidden"

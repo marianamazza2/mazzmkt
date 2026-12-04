@@ -1,0 +1,137 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { motion } from "framer-motion";
+import { ArrowDown } from "lucide-react";
+import { SEOHead } from "@/components/seo/SEOHead";
+import { PageHero } from "@/components/sections/page-hero";
+import { SectionHeading } from "@/components/sections/section-heading";
+import { ReceptionistDemo } from "@/components/product/receptionist-demo";
+import { BookCallButton } from "@/components/product/book-call-button";
+import { ServiceOverview } from "@/components/services/service-overview";
+import { ServiceProcess } from "@/components/services/service-process";
+import { ServiceIntro } from "@/components/services/service-intro";
+import { RelatedServices } from "@/components/services/related-services";
+import { receptionist } from "@/data/products";
+import { demo, overview, processNote, related, steps, testimonials, whatIs } from "@/data/receptionist-page";
+
+export const Route = createFileRoute("/productos/recepcionista-ia")({
+  component: TiqsiPage,
+});
+
+// Página de Tiqsi, la recepcionista con IA. Sigue el esquema de las páginas de servicio:
+// hero, 01 qué es (siempre a la vista), resumen en un cuadro (con lo esencial del portal), 02 la demo,
+// 03 así trabajamos y 04 servicios que la complementan. Las preguntas van en /faqs.
+// Los textos están en data/receptionist-page.ts. Sin precio: se da en la llamada.
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Tiqsi, recepcionista con IA",
+  serviceType: "Recepcionista virtual con inteligencia artificial para webs de negocios",
+  provider: {
+    "@type": "Organization",
+    name: "MAZZMKT",
+    url: "https://www.mazzmkt.com",
+  },
+  areaServed: "ES",
+  description:
+    "Tiqsi, recepcionista con IA para negocios que viven de las citas: atiende por chat las 24 horas, contesta las dudas y da cita en la agenda del negocio.",
+};
+
+const reveal = {
+  initial: { opacity: 0, y: 30 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.6 },
+};
+
+function TiqsiPage() {
+  // Los testimonios solo aparecen cuando los hay; la numeración se ajusta sola
+  const hasTestimonials = testimonials.length > 0;
+  const n = (i: number) => String(i).padStart(2, "0");
+  const relatedNumber = hasTestimonials ? 5 : 4;
+
+  return (
+    <>
+      <SEOHead
+        title="Tiqsi, recepcionista con IA para tu web | MAZZMKT"
+        description="Tiqsi es la recepcionista con IA para clínicas: contesta a tus clientes por chat y les da cita en tu agenda, las 24 horas y con las reglas de tu negocio."
+        jsonLd={jsonLd}
+      />
+
+      <PageHero
+        crumbs={[{ label: "Productos" }, { label: receptionist.name }]}
+        title={
+          <>
+            Tiqsi, tu
+            <br />
+            recepcionista con IA
+          </>
+        }
+        subtitle="Atiende a tus clientes por chat [[las 24 horas]], les contesta y les [[da cita en tu agenda]], con [[las reglas de tu negocio]], mientras tú trabajas o descansas."
+        actions={
+          <>
+            <BookCallButton location="agentes_hero" />
+            <a
+              href="#demo"
+              className="inline-flex items-center justify-center gap-3 rounded-[40px] border border-light/30 px-6 md:px-8 py-[15px] text-[13px] font-semibold uppercase text-light transition-colors hover:border-light font-mono"
+              style={{ letterSpacing: "0.09em" }}
+            >
+              VER CÓMO FUNCIONA
+              <ArrowDown className="h-4 w-4" strokeWidth={1.5} />
+            </a>
+          </>
+        }
+      />
+
+      <div className="bg-dark">
+        <div className="container mx-auto px-5 md:px-6">
+          {/* 01 · Qué es Tiqsi: siempre a la vista, sin desplegable */}
+          <ServiceIntro label="Qué es Tiqsi" title={whatIs.title} subtitle={whatIs.subtitle} note={whatIs.note} />
+
+          {/* Resumen: qué hace, para quién y qué incluye; la misma pieza que las páginas de servicio */}
+          <ServiceOverview data={overview} location="agentes_resumen" />
+        </div>
+      </div>
+
+      {/* 02 · La demo: el chat animado */}
+      <ReceptionistDemo
+        number="02"
+        title="Así atiende"
+        subtitle="[[Responde]] a cualquier hora, [[ofrece los huecos]] libres de tu agenda y [[confirma la cita]] por email. No son guiones rígidos: entiende a cada cliente y responde como lo haría tu mejor recepcionista."
+        businessName={demo.businessName}
+        conversation={demo.conversation}
+        cta={<BookCallButton location="agentes_demo" />}
+      />
+
+      <div className="bg-dark">
+        <div className="container mx-auto px-5 md:px-6">
+          {/* 03 · El proceso, como línea de tiempo: siempre abierto, con las condiciones debajo */}
+          <ServiceProcess number="03" steps={steps} label="De tu alta a Tiqsi atendiendo: 1 a 2 semanas" note={processNote} />
+
+          {/* Testimonios (solo cuando los haya) */}
+          {hasTestimonials && (
+            <section className="border-t border-light/13 py-10 md:py-16">
+              <SectionHeading number="04" label="Negocios que ya la usan" title="Lo que dicen" />
+              <div className="grid gap-8 md:grid-cols-2 md:gap-6">
+                {testimonials.map((t) => (
+                  <motion.figure key={t.name} {...reveal} className="border-t border-light/13 pt-6">
+                    <blockquote className="text-[18px] md:text-[22px] font-medium leading-[1.4] text-light">
+                      &laquo;{t.quote}&raquo;
+                    </blockquote>
+                    <figcaption className="mt-5 font-mono text-[12px] uppercase text-[#a1a1a1]" style={{ letterSpacing: "0.08em" }}>
+                      {t.name} · {t.role}
+                    </figcaption>
+                  </motion.figure>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* 04 (o 05 con testimonios) · Servicios que la complementan: el recorrido en 4 etapas y «¿No sabes qué servicio necesitas?».
+              Las preguntas de Tiqsi están en /faqs (25/11), enlazadas desde «Así trabajamos» */}
+          <RelatedServices number={n(relatedNumber)} data={related} current={receptionist.href} location="agentes_relacionados" />
+        </div>
+      </div>
+    </>
+  );
+}

@@ -1,117 +1,140 @@
-// Contenido de la página del Recepcionista IA (/agentes-ia), pensado para cualquier negocio que
-// reciba reservas o preguntas: clínicas, centros de estética, peluquerías, estudios, academias…
+// Contenido de la página de Tiqsi, la recepcionista con IA (/productos/recepcionista-ia).
+// Ficha del servicio (03/12): para negocios que viven de las citas (clínicas de estética, medicina
+// estética, dentales). Atiende por chat 24 h, contesta y da cita en la agenda real con las reglas del
+// negocio. Se presenta siempre como asistente virtual. Implantación + cuota mensual, permanencia mínima
+// de 3 meses (sin piloto gratis ni ajustes gratis el primer mes en la web, 03/12). Plazo: 1 a 2 semanas desde el alta y la firma.
+// Incluye agenda propia; la conexión con otras agendas (Google Calendar…) NO se promete.
+// El panel interno de MAZZMKT (altas, conversaciones, gasto en IA) no sale en la web.
 // Todo el texto vive aquí para poder ajustar plazos o añadir testimonios sin tocar la maqueta.
+
+import { receptionist } from "@/data/products";
+import type { ServiceOverviewData } from "@/components/services/service-overview";
+import type { ProcessStep } from "@/components/services/process-timeline";
+import type { RelatedData } from "@/components/services/related-services";
 
 // Enlace de "Reservar llamada" (Calendly). Mientras esté vacío, el botón lleva a /contacto.
 export const bookingUrl = "";
 
-// Demo del chat: una conversación de ejemplo
+// Demo del chat: el caso de las 23:00 (se presenta como asistente virtual y confirma por email)
 export const demo = {
-  businessName: "Estudio Lúa · Estética y peluquería",
+  businessName: "Clínica Lúa · Estética",
   conversation: [
-    { from: "user" as const, text: "Hola, ¿tenéis hueco esta semana para corte y color? 💇‍♀️" },
+    { from: "user" as const, text: "Hola, ¿tenéis hueco para una limpieza facial el sábado?" },
     {
       from: "agent" as const,
-      text: "¡Hola! Claro 😊 Tengo el miércoles a las 18:30 o el jueves a las 10:00 con Laura. ¿Cuál te va mejor?",
+      text: "¡Hola! Soy la asistente virtual de Clínica Lúa 😊 El sábado tengo libre a las 10:00, a las 11:30 o a las 13:00. ¿Cuál te va mejor?",
     },
-    { from: "user" as const, text: "El miércoles 18:30 perfecto" },
+    { from: "user" as const, text: "A las 11:30, perfecto" },
     {
       from: "agent" as const,
-      text: "¡Reservado! ✅ Miércoles 18:30 con Laura. Te mando un recordatorio el día antes. ¿Necesitas algo más?",
+      text: "¡Reservada! ✅ Sábado a las 11:30, limpieza facial. Te acabo de enviar un email con el enlace a tu cita y la política de cancelación.",
     },
   ],
 };
 
-// Lo que hace
-export const capabilities = [
+// Resumen (bajo el «¿Qué es Tiqsi?»): qué hace, para quién, qué incluye y el botón.
+// Misma pieza que las páginas de servicio (components/services/service-overview.tsx).
+// Sin precio: se da en la llamada.
+export const overview: ServiceOverviewData = {
+  statement: "Una recepcionista con IA en tu web, que contesta a tus clientes y les da cita en tu agenda, las 24 horas.",
+  audience: "Para negocios que viven de las citas: clínicas de estética, de medicina estética y dentales.",
+  note: "En marcha en 1 a 2 semanas · implantación y cuota mensual",
+  itemsLabel: "Qué hace",
+  includes: [
+    "Burbuja de chat en tu web",
+    "Agenda online incluida",
+    "Alta guiada por chat",
+    "Tu portal con la agenda",
+    "Confirmaciones por email",
+  ],
+  // Lo esencial del portal, en texto (sin sección propia)
+  extras:
+    "Te das de alta hablando con un chat, en una tarde. Desde tu portal ves la agenda de cada profesional y pides cambios como «Núria no viene el jueves». Permanencia mínima de 3 meses.",
+  items: [
+    {
+      verb: "Responde",
+      tags: "Precios | Horarios | Tratamientos | Cuidados",
+      description:
+        "Precios, servicios, horarios, dirección o cómo cancelar. También cómo es un tratamiento y sus cuidados, a partir de tus documentos: tu carta en PDF o la foto de un folleto.",
+    },
+    {
+      verb: "Da cita",
+      tags: "Huecos reales | Email | Cambios",
+      description:
+        "Solo en huecos reales, con el horario de cada profesional, festivos y márgenes entre citas. Confirma por email y cambia o cancela con un código que llega al email de quien reservó.",
+    },
+    {
+      verb: "Pasa al equipo",
+      tags: "Salud | Hablar con una persona",
+      description:
+        "Las preguntas de salud, o cuando alguien quiere hablar con una persona, van a tu equipo. No da consejo médico ni promete resultados.",
+    },
+  ],
+};
+
+// 01 · Qué es Tiqsi
+export const whatIs = {
+  title: "¿Qué es Tiqsi?",
+  subtitle:
+    "Una [[recepcionista con inteligencia artificial (IA)]] para negocios que viven de las citas. Atiende por chat las 24 horas, contesta las dudas y [[da cita en tu agenda de verdad]], con las reglas de tu negocio.",
+  note:
+    "Va en tu web como una burbuja de chat: [[no hay que instalar nada]], basta con pegar una línea de código. Y se presenta siempre como asistente virtual: nunca se hace pasar por una persona.",
+};
+
+// 03 · El proceso: de la llamada a Tiqsi atendiendo
+export const steps: ProcessStep[] = [
+  { title: "Contacto", description: "Te enseñamos a Tiqsi funcionando y te damos la propuesta." },
+  { title: "Tu acceso", description: "Te damos de alta en nuestro sistema y te enviamos el acceso a tu portal." },
   {
-    title: "Atiende mientras trabajas",
-    description: "Responde al instante aunque estés con otro cliente, de noche o en festivo, y a varios a la vez.",
+    title: "Alta de tu negocio",
+    description: "Completas la información y las reglas de tu negocio, hablando con el chat o con formularios, como prefieras.",
   },
-  {
-    title: "Agenda sin llamadas",
-    description: "Consulta tu agenda, ofrece los huecos libres y confirma la cita sin solapes ni idas y vueltas.",
-  },
-  {
-    title: "Conoce tu negocio",
-    description: "Servicios, precios, horarios, equipo y cómo llegar. Responde con el tono de tu negocio.",
-  },
-  {
-    title: "Menos ausencias",
-    description: "Envía recordatorios antes de cada cita para que tus clientes no se olviden.",
-  },
-  {
-    title: "Filtra las consultas",
-    description: "Distingue a quien quiere reservar de quien solo pregunta, y te deja los contactos ordenados.",
-  },
-  {
-    title: "Te pasa lo delicado",
-    description: "Si un cliente necesita a una persona, te pasa la conversación con todo el contexto.",
-  },
+  { title: "Revisión", description: "Revisamos tu portal y ajustamos lo que haga falta." },
+  { title: "En tu web", description: "Pegas una línea de código, aparece la burbuja de chat y la activamos." },
+  { title: "Primer mes", description: "Tiqsi comienza a atender y se activa la cuota mensual." },
 ];
 
-// Opciones de contratación. Plazos orientativos: revisar antes de publicar.
-// El precio no se muestra: es cerrado y se da en la llamada.
-export const plans = [
-  {
-    name: "Recepcionista IA",
-    for: "Para negocios que ya tienen web y quieren que atienda y agende sola.",
-    includes: [
-      "Instalación en tu web actual",
-      "Entrenamiento con tus servicios y precios",
-      "Conexión con tu agenda",
-      "Recordatorios de cita",
-      "Ajustes mensuales según sus conversaciones",
-    ],
-    timing: "En marcha en unas 2 semanas",
-  },
-  {
-    name: "Web + Recepcionista IA",
-    for: "Para negocios sin web o con una web que no trae clientes.",
-    includes: [
-      "Web a medida, con código real",
-      "Pensada para que tus clientes reserven",
-      "El Recepcionista IA ya integrado",
-      "Conexión con tu agenda y recordatorios",
-      "Ajustes mensuales según sus conversaciones",
-    ],
-    timing: "En marcha en unas 4 a 6 semanas",
-  },
-];
+// Debajo de la línea de tiempo: condiciones del servicio
+export const processNote =
+  "[[Implantación y cuota mensual]], con una permanencia mínima de 3 meses.";
 
-// Preguntas frecuentes: las objeciones antes de decir que sí
-export const faqs = [
-  {
-    question: "Ya uso una plataforma de reservas, ¿para qué lo necesito?",
-    answer:
-      "Las plataformas como Doctoralia, Booksy o Treatwell te traen clientes desde su directorio. El Recepcionista IA atiende a los que llegan a tu propia web y a tus redes, que ya te han elegido a ti, y además resuelve sus dudas. No compiten: una te da visibilidad y el otro hace que nadie se quede sin respuesta. En la llamada vemos cómo encaja con tu agenda actual.",
-  },
-  {
-    question: "No me fío de dejar a mis clientes en manos de una IA",
-    answer:
-      "No decide nada por ti: responde con la información que tú le das y con el tono de tu negocio. Lo probamos contigo antes de que hable con nadie, y cuando una conversación necesita a una persona (una queja, un caso especial, algo delicado) te la pasa con todo el contexto.",
-  },
-  {
-    question: "¿No es caro?",
-    answer:
-      "Tiene un precio cerrado y una cuota fija, sin cargos por uso. Para hacerte una idea: si cada mes recupera solo un par de clientes que antes se iban sin respuesta, normalmente ya se ha pagado. En la llamada te damos el precio exacto para tu negocio.",
-  },
-  {
-    question: "¿Y si se equivoca o no sabe responder?",
-    answer:
-      "Si no tiene la respuesta, no se la inventa: te pasa la conversación a ti o a tu equipo. Cada mes revisamos lo que ha respondido y lo afinamos para que la próxima vez sí sepa hacerlo.",
-  },
-  {
-    question: "¿Qué pasa con los datos de mis clientes?",
-    answer:
-      "Lo configuramos para pedir solo lo necesario para atender la consulta o gestionar la cita. Revisamos contigo cómo queda reflejado en el aviso de privacidad de tu web.",
-  },
-  {
-    question: "¿Tengo que cambiar mi web?",
-    answer:
-      "No. Se instala en tu web actual (WordPress, Webflow o una hecha a medida) sin tocar tu diseño. Y si no tienes web o no te convence, la opción Web + Recepcionista IA incluye una nueva.",
-  },
-];
+// 04 · Servicios que complementan a Tiqsi (components/services/related-services.tsx).
+// Tiqsi es la etapa 4 del recorrido: «Que te reserven».
+export const related: RelatedData = {
+  label: "Servicios que complementan a Tiqsi",
+  title: "Servicios que puedes sumar a Tiqsi",
+  viewing: "Tiqsi",
+  intro:
+    "Tiqsi se encarga de que te reserven. Para que tenga a quién atender, puedes sumarle: [[branding]], para que hable con el tono de tu marca; [[desarrollo web]], si necesitas una web nueva con Tiqsi ya dentro; y [[publicidad]], para que lleguen más visitas a tu web.",
+  yours: "Tiqsi",
+  stage: 4,
+  cards: [
+    {
+      stage: 1,
+      href: "/servicios/branding",
+      description: "Que Tiqsi hable con el tono de tu marca.",
+      more: "Con tu marca definida, sabemos cómo habla tu negocio, y Tiqsi responde igual que lo harías tú.",
+    },
+    {
+      stage: 3,
+      href: "/servicios/publicidad",
+      description: "Más visitas a tu web, y Tiqsi las atiende al momento.",
+      more: "Los anuncios traen gente a tu web; Tiqsi les responde y les da cita, también fuera de horario.",
+    },
+    {
+      stage: 2,
+      href: "/servicios/desarrollo-web",
+      description: "Una web pensada para reservar, con Tiqsi ya dentro.",
+      more: "Si no tienes web o la tuya no te trae clientes, la hacemos nueva con Tiqsi integrada desde el primer día.",
+    },
+    {
+      stage: 4,
+      href: receptionist.href,
+      description: "Contesta y da cita en tu agenda, las 24 horas.",
+      more: "Va en tu web como una burbuja de chat, aprende tu negocio y se ocupa de que nadie se quede sin respuesta.",
+    },
+  ],
+};
 
 // Testimonios de clientes. La sección solo aparece cuando haya al menos uno.
 export const testimonials: { quote: string; name: string; role: string }[] = [];

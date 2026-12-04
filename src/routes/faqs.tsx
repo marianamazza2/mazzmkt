@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { formatPrecio, precios } from "@/data/precios";
 import { motion, AnimatePresence } from "framer-motion";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { useState } from "react";
@@ -38,7 +39,7 @@ const faqs: FAQ[] = [
     question: "¿Cómo funciona el proceso antes de iniciar un proyecto?",
     answer:
       "Una vez aprobada la propuesta, enviamos un contrato digital junto con el primer pago de reserva. Esto nos permite alinear expectativas, definir el alcance del proyecto y comenzar el trabajo de manera organizada.",
-    highlight: "Propuesta aprobada → contrato + reserva → empezamos.",
+    highlight: "Propuesta aprobada → contrato + reserva → comenzamos.",
   },
    {
     id: 21,
@@ -57,6 +58,15 @@ const faqs: FAQ[] = [
     highlight: "Hasta 2 rondas completas + 1 de ajustes finales si se necesita.",
   },
 
+  {
+    id: 37,
+    category: "GENERAL",
+    question: "¿Trabajáis solo en Barcelona?",
+    answer:
+      "Estamos en Barcelona, pero trabajamos con negocios de cualquier sitio: las llamadas y las revisiones se hacen en línea.",
+    highlight: "Desde Barcelona, para cualquier sitio.",
+  },
+
   // WEB
   {
     id: 1,
@@ -65,14 +75,6 @@ const faqs: FAQ[] = [
     answer:
       "Depende de tus objetivos. El No-Code (Webflow, Framer, Wix) es ideal si necesitas una web rápida, con bajo presupuesto y planeas editarla tu mism@. El código a medida es para proyectos que buscan diferenciarse, necesitan funcionalidades específicas, máxima velocidad de carga, o escalar sin limitaciones. Si buscas hacer una página web sin templates en Barcelona, con una experiencia realmente propia y preparada para crecer, el código es el camino.",
     highlight: "Si quieres que tu web grite 'esto es premium', necesitas código.",
-  },
-  {
-    id: 2,
-    category: "WEB",
-    question: "¿En cuánto tiempo puedo tener mi web lista?",
-    answer:
-      "Con código, una landing page de alta conversión puede estar lista en 2-3 días hábiles si ya tienes el diseño o el branding definido. Proyectos más complejos con e-commerce, integraciones o funcionalidades custom pueden tomar 1-3 semanas. El No-Code suele tomar tiempos similares pero con menos flexibilidad para cambios estructurales.",
-    highlight: "2-3 días si ya tienes tu diseño listo. Sin vueltas.",
   },
   {
     id: 26,
@@ -94,9 +96,8 @@ const faqs: FAQ[] = [
     id: 28,
     category: "WEB",
     question: "¿Cuánto cuesta una página web en España?",
-    answer:
-      "Depende del alcance. No cuesta lo mismo una landing page que una web corporativa, una tienda online o una web con diseño, branding, SEO e integraciones. En España, el precio de una página web profesional suele variar según estrategia, número de secciones, nivel de diseño, desarrollo a medida, contenidos y mantenimiento. Por eso no damos precios cerrados sin entender antes el proyecto: primero analizamos lo que necesitas y después preparamos una propuesta clara.",
-    highlight: "El precio depende del alcance, no de una tarifa genérica.",
+    answer: `Nuestras webs a medida comienzan en ${formatPrecio(precios.desarrolloWeb)} + IVA, con hasta 5 páginas, y las landing pages en ${formatPrecio(precios.landing)} + IVA. El precio final depende del alcance: número de páginas, funciones especiales o integraciones. Te damos el precio cerrado después de una llamada de 20 minutos.`,
+    highlight: `Webs a medida desde ${formatPrecio(precios.desarrolloWeb)} + IVA. El precio cerrado, tras una llamada.`,
   },
   {
     id: 29,
@@ -131,14 +132,36 @@ const faqs: FAQ[] = [
       "El dominio es tuyo y lo registras tú (te guiamos si lo necesitas). Para el hosting, en proyectos con código usamos Vercel, una plataforma de alto rendimiento que en muchos casos es gratuita. En proyectos No-Code, el hosting ya está incluido en la plataforma elegida. En todos los casos te asesoramos para que todo quede bajo tu control y no dependas de nosotros para nada crítico.",
     highlight: "Tu dominio, tu hosting, tu control. Nosotros te guiamos.",
   },
+  {
+    id: 34,
+    category: "WEB",
+    question: "¿Qué diferencia hay entre una web y una landing page?",
+    answer: `Una web tiene varias páginas unidas por un menú y presenta todo tu negocio: cada servicio con su página, para que Google pueda enseñar cada una en su búsqueda. Una landing page es una sola página, sin menú, pensada para una única acción, como que te escriban o reserven desde una campaña. Si tienes dos servicios o más, te recomendamos una web. Las webs comienzan en ${formatPrecio(precios.desarrolloWeb)} + IVA y las landing pages en ${formatPrecio(precios.landing)} + IVA.`,
+    highlight: "Dos servicios o más: web. Una campaña concreta: landing.",
+  },
+  {
+    id: 35,
+    category: "WEB",
+    question: "¿Quién escribe los textos de la web?",
+    answer: `Puedes traerlos tú o los escribimos nosotros aparte, por ${formatPrecio(precios.textosPorPagina)} + IVA cada página. Los escribimos pensando en tus clientes y en cómo te buscan en Google.`,
+    highlight: "Tus textos, o los escribimos nosotros.",
+  },
+  {
+    id: 36,
+    category: "WEB",
+    question: "¿Y si necesito más de 5 páginas o más imágenes?",
+    answer: `Sin problema. Las webs incluyen hasta 5 páginas y 12 imágenes con IA; las páginas de más, las imágenes por encima de las incluidas y los cambios fuera del proyecto van aparte, en una propuesta. Si prefieres despreocuparte, el mantenimiento opcional comienza en ${formatPrecio(precios.mantenimientoWeb)} + IVA.`,
+    highlight: "Lo que pase de lo incluido va aparte, en una propuesta.",
+  },
+
   // BRANDING
   {
     id: 19,
     category: "BRANDING",
     question: "¿Cuánto tarda el proceso de branding?",
     answer:
-      "Un branding completo tarda entre 2 y 4 semanas, dependiendo de la complejidad de la marca y la velocidad de feedback de tu parte. El proceso tiene etapas claras: estrategia y brief, exploración de conceptos, desarrollo de la identidad elegida, y entrega de archivos finales con guidelines. No apuramos el proceso porque una identidad bien construida es una inversión a largo plazo.",
-    highlight: "2-4 semanas para una identidad que dure años.",
+      "Un branding completo tarda entre 5 y 6 semanas, contadas desde la llamada de inicio. Tiene dos fases, cada una con hasta dos rondas de cambios: primero la estrategia (qué te diferencia, a quién te diriges y cómo hablas) y después la identidad (logo, colores, tipografías y manual). Si ya traes tu estrategia por escrito y solo necesitas la identidad, son 3 a 4 semanas. No apuramos el proceso porque una marca bien construida te dura años.",
+    highlight: "5 a 6 semanas para una marca que dure años.",
   },
   {
     id: 5,
@@ -155,6 +178,13 @@ const faqs: FAQ[] = [
     answer:
       "Un logo solo no es branding. Si tu marca no tiene coherencia visual (colores definidos, tipografías, tono de comunicación), cada pieza que crees va a sentirse desconectada. Podemos trabajar desde tu logo existente y construir un sistema visual completo, o si el logo no está a la altura, proponer un rediseño.",
     highlight: "Logo ≠ Branding. Tu marca necesita un sistema completo.",
+  },
+  {
+    id: 38,
+    category: "BRANDING",
+    question: "¿Cuánto cuesta el branding? ¿Puedo encargar solo la identidad?",
+    answer: `El branding completo, con estrategia e identidad, comienza en ${formatPrecio(precios.branding)} + IVA. Si ya tienes tu estrategia por escrito (qué te diferencia, a quién te diriges y cómo hablas), podemos hacer solo la identidad: logo con sus versiones, colores, tipografías, manual y archivos, desde ${formatPrecio(precios.identidadVisual)} + IVA. El precio cerrado te lo damos después de una llamada de 20 minutos.`,
+    highlight: `Branding desde ${formatPrecio(precios.branding)} + IVA. Solo la identidad, desde ${formatPrecio(precios.identidadVisual)} + IVA.`,
   },
   // SEO
   {
@@ -240,21 +270,21 @@ const faqs: FAQ[] = [
       "Sí, y nos ayuda a ser mucho más eficientes. Herramientas como Claude Code y Codex nos permiten desarrollar más rápido, con menos errores, y explorar soluciones que antes nos llevaban días, en horas. La IA nos da una ventaja competitiva real: iteramos más rápido, entregamos mejor, y el resultado final es superior. No lo usamos para hacer lo mismo de siempre, lo usamos para hacer cosas que antes no eran posibles.",
     highlight: "IA = ventaja competitiva real. Más rápido, mejor, sin límites. IA para acelerar, humanos para decidir.",
   },
-  // IA · Recepcionista IA
+  // IA · Tiqsi, la recepcionista con IA
   {
     id: 31,
     category: "IA",
-    question: "¿Tengo que cambiar mi web para instalar el Recepcionista IA?",
+    question: "¿Tengo que cambiar mi web para instalar Tiqsi, la recepcionista con IA?",
     answer:
-      "No. Se instala en cualquier web (WordPress, Shopify, Webflow o una hecha a medida) sin tocar tu diseño. Lo instalamos nosotros.",
+      "No. Funciona en cualquier web (WordPress, Shopify, Webflow o una hecha a medida) sin tocar tu diseño: basta con pegar una línea de código, y si lo necesitas te ayudamos. Y si no tienes web o no te convence la tuya, la opción Web + Tiqsi incluye una nueva.",
     highlight: "Funciona con tu web tal como está.",
   },
   {
     id: 32,
     category: "IA",
-    question: "¿Qué pasa si el Recepcionista IA no sabe responder?",
+    question: "¿Qué pasa si Tiqsi se equivoca o no sabe responder?",
     answer:
-      "Te pasa la conversación a ti o a tu equipo, con lo que ha preguntado el cliente. Y lo afinamos para que la próxima vez sí sepa hacerlo.",
+      "Si no tiene la respuesta, no se la inventa: te pasa la conversación a ti o a tu equipo, con lo que ha preguntado el cliente. Cada mes revisamos lo que ha respondido y lo afinamos para que la próxima vez sí sepa hacerlo.",
     highlight: "Si no sabe, te avisa. Y aprende para la próxima.",
   },
   {
@@ -262,8 +292,49 @@ const faqs: FAQ[] = [
     category: "IA",
     question: "¿Y si mi agenda está en otra herramienta?",
     answer:
-      "Conectamos el Recepcionista IA con Google Calendar, Calendly y las herramientas que ya usas. Si usas otra, la integramos.",
-    highlight: "Se adapta a tu agenda, no al revés.",
+      "Tiqsi trae su propia agenda online, con un portal donde ves las citas de cada profesional y añades o cancelas a mano. Si ya usas otra agenda, en la llamada vemos cómo encaja en tu día a día.",
+    highlight: "Si no tienes agenda online, te la damos.",
+  },
+  // Pasadas aquí el 25/11 desde la página de Tiqsi, que ya no tiene preguntas propias
+  {
+    id: 39,
+    category: "IA",
+    question: "¿Y si mi negocio no trabaja con citas? ¿Me sirve Tiqsi?",
+    answer:
+      "Tiqsi está pensada para negocios que viven de las citas, como clínicas de estética, de medicina estética o dentales: su punto fuerte es dar cita en tu agenda. Si tu negocio no trabaja con citas, escríbenos y vemos qué te conviene; quizá una web o una automatización encajen mejor.",
+    highlight: "Pensada para negocios que viven de las citas.",
+  },
+  {
+    id: 40,
+    category: "IA",
+    question: "Ya uso una plataforma de reservas, ¿para qué necesito Tiqsi?",
+    answer:
+      "Las plataformas como Doctoralia, Booksy o Treatwell te traen clientes desde su directorio. Tiqsi atiende a los que llegan a tu propia web y a tus redes, que ya te han elegido a ti, y además resuelve sus dudas. No compiten: una te da visibilidad y la otra hace que nadie se quede sin respuesta. En la llamada vemos cómo encaja con tu agenda actual.",
+    highlight: "Una te da visibilidad; Tiqsi, respuesta.",
+  },
+  {
+    id: 41,
+    category: "IA",
+    question: "No me fío de dejar a mis clientes en manos de una IA",
+    answer:
+      "Tiqsi no decide nada por ti: responde con la información que tú le das y con el tono de tu negocio. La probamos contigo antes de que hable con nadie, y cuando una conversación necesita a una persona (una queja, un caso especial, algo delicado) te la pasa con todo el contexto.",
+    highlight: "Responde con lo que tú le enseñas. Lo delicado, te lo pasa.",
+  },
+  {
+    id: 42,
+    category: "IA",
+    question: "¿Tiqsi no es caro?",
+    answer:
+      "Tiene un precio cerrado y una cuota fija, sin cargos por uso. Para hacerte una idea: si cada mes recupera solo un par de clientes que antes se iban sin respuesta, normalmente ya se ha pagado. En la llamada te damos la propuesta económica para tu negocio.",
+    highlight: "Precio cerrado y cuota fija, sin cargos por uso.",
+  },
+  {
+    id: 43,
+    category: "IA",
+    question: "¿Qué pasa con los datos de mis clientes si uso Tiqsi?",
+    answer:
+      "La configuramos para pedir solo lo necesario para atender la consulta o gestionar la cita. Revisamos contigo cómo queda reflejado en el aviso de privacidad de tu web.",
+    highlight: "Solo lo necesario, y revisado contigo.",
   },
 ];
 

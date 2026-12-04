@@ -1,29 +1,29 @@
 import { Fragment } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
-// Subrayado que se dibuja solo, de izquierda a derecha, uno detrás de otro, y deja la frase en blanco.
+// Frase destacada: pasa de gris a blanco, una detrás de otra, y va en seminegrita.
+// Sin subrayado, para que no se confunda con un enlace (los enlaces son los subrayados).
 // Va dentro de un motion.p con initial="hidden" y whileInView="shown" (o de <MarkedText>).
-// Con movimiento reducido aparece ya subrayado.
+// Con movimiento reducido aparece ya en blanco.
 export function Mark({ step, children }: { step: number; children: React.ReactNode }) {
   const reduced = useReducedMotion();
   return (
     <motion.span
       variants={{
-        hidden: { backgroundSize: reduced ? "100% 1px" : "0% 1px", color: reduced ? "#ffffff" : "#a1a1a1" },
+        hidden: { color: reduced ? "#ffffff" : "#a1a1a1" },
         shown: {
-          backgroundSize: "100% 1px",
           color: "#ffffff",
-          transition: { duration: reduced ? 0 : 0.9, delay: reduced ? 0 : 0.4 + step * 1.1, ease: [0.65, 0, 0.35, 1] },
+          transition: { duration: reduced ? 0 : 0.6, delay: reduced ? 0 : 0.3 + step * 0.5, ease: [0.65, 0, 0.35, 1] },
         },
       }}
-      className="bg-no-repeat pb-[2px] [box-decoration-break:clone] [background-position:0_100%] [background-image:linear-gradient(currentColor,currentColor)]"
+      className="font-semibold"
     >
       {children}
     </motion.span>
   );
 }
 
-// Convierte un texto con [[corchetes dobles]] en fragmentos, subrayando en orden las frases marcadas.
+// Convierte un texto con [[corchetes dobles]] en fragmentos, destacando en orden las frases marcadas.
 // Ej.: "Llevamos [[tu marca al mundo digital]] con [[código real]]."
 export function Marks({ text }: { text: string }) {
   return (
@@ -41,11 +41,29 @@ export function Marks({ text }: { text: string }) {
   );
 }
 
-// Párrafo con frases marcadas que se subrayan al entrar en pantalla
+// Párrafo con frases marcadas que se destacan al entrar en pantalla
 export function MarkedText({ text, className }: { text: string; className?: string }) {
   return (
     <motion.p initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.8 }} className={className}>
       <Marks text={text} />
     </motion.p>
+  );
+}
+
+// Lo mismo, sin animación: las [[frases]] van ya en blanco y seminegrita.
+// Para textos que no van en un motion.p (proceso, explicación de servicios relacionados…).
+export function Highlighted({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/\[\[(.+?)\]\]/).map((part, i) =>
+        i % 2 === 1 ? (
+          <strong key={i} className="font-semibold text-light">
+            {part}
+          </strong>
+        ) : (
+          <Fragment key={i}>{part}</Fragment>
+        ),
+      )}
+    </>
   );
 }

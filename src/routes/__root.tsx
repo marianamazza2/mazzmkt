@@ -33,7 +33,7 @@ const organizationSchema = {
     "Gestión de Google Ads y Meta Ads",
     "Aplicaciones web a medida",
     "Automatización de procesos",
-    "Recepcionista IA",
+    "Tiqsi, recepcionista con IA",
   ],
   sameAs: [
     "https://instagram.com/mazzmkt",
@@ -45,7 +45,7 @@ const organizationSchema = {
 
 function RootComponent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const hidePageCTA = pathname === "/agentes-ia" || pathname === "/auditor";
+  const hidePageCTA = pathname === "/productos/recepcionista-ia" || pathname === "/auditor";
 
   return (
     <>
