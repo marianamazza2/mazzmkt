@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { projects as allProjects } from "@/data/projects";
 import { ProjectTile } from "@/components/projects/project-tile";
+import { mobileTextLink } from "@/components/ui/mobile-text-link";
 
 
 // Proyectos de la home como carrusel: una tarjeta grande y la siguiente asomando por el borde
@@ -45,7 +46,7 @@ export function Projects() {
     "flex h-11 w-11 md:h-14 md:w-14 items-center justify-center rounded-full border border-light/30 text-light transition-colors duration-300 hover:border-light hover:bg-light hover:text-dark disabled:pointer-events-none disabled:opacity-30";
 
   return (
-    <section className="bg-dark py-10 md:py-20 relative overflow-hidden">
+    <section className="bg-dark py-16 border-t border-light/10 md:border-t-0 md:py-20 relative overflow-hidden">
       <div className="container mx-auto px-5 md:px-6 relative">
         {/* Cabecera: título a la izquierda; contador y flechas a la derecha */}
         <motion.div
@@ -60,14 +61,15 @@ export function Projects() {
               className="text-[11px] uppercase mb-2 md:text-[13px] md:mb-5 md:font-medium font-mono text-light/60"
               style={{ letterSpacing: "0.13em" }}
             >
-              <span>03 /</span> NUESTRO TRABAJO
+              <span className="hidden md:inline">03 / </span>NUESTRO TRABAJO
             </p>
             <h2 className="block normal-case text-section-title font-bold leading-none tracking-[-0.04em] text-light font-heading md:font-bold md:leading-[0.92] md:tracking-[-0.045em] md:text-[#ffffff]">
               Proyectos
             </h2>
           </div>
 
-          <div className="flex shrink-0 items-center gap-3 md:gap-5">
+          {/* En móvil, sin flechas: basta con deslizar */}
+          <div className="hidden md:flex shrink-0 items-center gap-3 md:gap-5">
             <span className="hidden sm:inline font-mono text-[12px] md:text-[13px] text-light/60" aria-live="polite">
               <span className="text-light">{pad(active + 1)}</span> / {pad(slides.length)}
             </span>
@@ -92,7 +94,7 @@ export function Projects() {
           ref={railRef}
           onScroll={onScroll}
           role="region"
-          aria-label="Proyectos; desliza o usa las flechas para ver más"
+          aria-label="Proyectos; desliza para ver más"
           className="hide-scrollbar flex snap-x snap-mandatory gap-4 md:gap-6 overflow-x-auto pb-2"
           style={{ marginRight: "calc(50% - 50vw)" }}
         >
@@ -106,7 +108,7 @@ export function Projects() {
         </div>
 
         {/* Barra de recorrido y enlace a todos los proyectos */}
-        <div className="mt-6 md:mt-10 flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
+        <div className="mt-6 md:mt-10 flex items-center gap-6 md:gap-10">
           <div className="flex flex-1 items-center gap-3">
             <span className="sm:hidden font-mono text-[11px] text-light/60">
               <span className="text-light">{pad(active + 1)}</span> / {pad(slides.length)}
@@ -124,11 +126,12 @@ export function Projects() {
           </div>
           <TransitionLink
             to="/proyectos"
-            className="self-start md:self-auto inline-flex items-center justify-center gap-3 rounded-[40px] border border-light/30 px-4 md:px-8 py-[15px] text-[13px] font-semibold uppercase text-light transition-colors hover:border-light font-mono"
+            className={`shrink-0 ${mobileTextLink}`}
             style={{ letterSpacing: "0.09em" }}
           >
-            VER TODOS LOS PROYECTOS
-            <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            <span className="md:hidden">VER TODOS</span>
+            <span className="hidden md:inline">VER TODOS LOS PROYECTOS</span>
+            <ArrowRight className="hidden md:block h-4 w-4" strokeWidth={1.5} />
           </TransitionLink>
         </div>
       </div>

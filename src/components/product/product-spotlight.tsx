@@ -12,8 +12,11 @@ export function ProductSpotlight({
   onLight = false,
   detailed = false,
   wide = false,
+  className = "",
 }: {
   onLight?: boolean;
+  /** Clases extra de la tarjeta (p. ej. un borde fino en la versión móvil de la home) */
+  className?: string;
   detailed?: boolean;
   wide?: boolean;
 }) {
@@ -46,7 +49,7 @@ export function ProductSpotlight({
             : "md:flex-row md:items-end md:justify-between"
       } ${
         onLight ? "bg-dark text-light" : "bg-light text-dark"
-      }`}
+      } ${className}`}
     >
       <div className={wide ? "lg:flex lg:h-full lg:flex-col" : undefined}>
         <p

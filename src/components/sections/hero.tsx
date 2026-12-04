@@ -6,7 +6,7 @@ import { HeroGlow } from "@/components/sections/hero-glow";
 
 export function Hero() {
   return (
-    <section className="bg-dark pt-[100px] pb-7 md:pt-32 md:pb-16 md:min-h-[calc(100svh-58px)] md:flex md:items-end relative overflow-hidden">
+    <section className="bg-dark pt-[100px] pb-16 md:pt-32 md:pb-16 md:min-h-[calc(100svh-58px)] md:flex md:items-end relative overflow-hidden">
       {/* Sin imagen: un destello que sigue al cursor */}
       <HeroGlow />
       <div className="container mx-auto px-5 md:px-6 relative w-full">
@@ -16,7 +16,8 @@ export function Hero() {
             style={{ letterSpacing: "0.13em", "--enter-x": "-20px", "--enter-y": "0px", "--enter-delay": "0.2s" } as React.CSSProperties}
           >
             <Molinillo className="h-[0.95em] w-[0.95em] opacity-50" alasClassName="molinillo-intro" />
-            MAZZMKT — Digital Studio · Barcelona
+            <span className="md:hidden">Soluciones digitales · Barcelona</span>
+            <span className="hidden md:inline">MAZZMKT — Digital Studio · Barcelona</span>
           </p>
 
           <h1
@@ -73,25 +74,31 @@ export function Hero() {
             className="enter text-body text-light/67 max-w-xl mb-6 md:mb-9"
             style={{ "--enter-y": "20px", "--enter-delay": "0.4s" } as React.CSSProperties}
           >
-            Diseñamos webs, creamos marcas y automatizamos procesos con código e inteligencia artificial. Soluciones digitales adaptadas a lo que tu negocio necesita.
+            {/* En móvil, una sola línea corta: el titular ya dice lo que hacemos */}
+            <span className="md:hidden">Webs, marcas y procesos con código e inteligencia artificial.</span>
+            <span className="hidden md:inline">
+              Diseñamos webs, creamos marcas y automatizamos procesos con código e inteligencia artificial. Soluciones digitales adaptadas a lo que tu negocio necesita.
+            </span>
           </p>
 
           <div
-            className="enter flex flex-wrap items-center gap-3"
+            className="enter flex flex-col-reverse items-stretch gap-2 md:flex-row md:flex-wrap md:items-center md:gap-3"
             style={{ "--enter-y": "20px", "--enter-delay": "0.5s" } as React.CSSProperties}
           >
             <TransitionLink
               to="/proyectos"
-              className="inline-flex items-center justify-center gap-3 rounded-[40px] border border-light/30 px-4 md:px-8 py-[15px] text-[13px] font-semibold uppercase text-light transition-colors hover:border-light font-mono"
+              // En móvil, enlace de texto secundario; en escritorio, botón con borde
+              className="self-center inline-flex items-center justify-center gap-3 py-3 text-[12px] font-semibold uppercase text-light font-mono underline decoration-light/30 underline-offset-[6px] md:self-auto md:no-underline md:rounded-[40px] md:border md:border-light/30 md:px-8 md:py-[15px] md:text-[13px] md:transition-colors md:hover:border-light"
               style={{ letterSpacing: "0.09em" }}
               onClick={() => trackEvent("cta_click", { location: "hero", label: "ver_proyectos" })}
             >
               VER PROYECTOS
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              <ArrowRight className="hidden md:block h-4 w-4" strokeWidth={1.5} />
             </TransitionLink>
             <TransitionLink
               to="/contacto"
-              className="inline-flex items-center justify-center gap-3 rounded-[40px] border border-light/30 px-4 md:px-8 py-[15px] text-[13px] font-semibold uppercase text-light transition-colors hover:border-light font-mono"
+              // En móvil, el único botón relleno de la portada
+              className="inline-flex items-center justify-center gap-3 rounded-[40px] border border-light text-light max-md:bg-light max-md:text-dark px-4 py-[15px] text-[13px] font-semibold uppercase font-mono md:border-light/30 md:px-8 md:transition-colors md:hover:border-light"
               style={{ letterSpacing: "0.09em" }}
               onClick={() => trackEvent("cta_click", { location: "hero", label: "contactar" })}
             >

@@ -14,7 +14,8 @@ function WhatsAppIcon({ className }: { className?: string }) {
   );
 }
 
-// Botón flotante en la paleta de la web (blanco; negro al pasar el cursor), sin el verde de la marca de WhatsApp
+// Botón flotante en la paleta de la web, sin el verde de la marca de WhatsApp.
+// Móvil: pequeño (48 px) y oscuro con borde fino, para no tapar el contenido. Escritorio: blanco; negro al pasar el cursor.
 export function WhatsAppButton() {
   const whatsappNumber = "34672340061"; // Número de WhatsApp de MAZZMKT
   const message = "¡Hola! Me gustaría saber más sobre vuestros servicios.";
@@ -25,7 +26,7 @@ export function WhatsAppButton() {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 rounded-full border border-dark bg-light p-4 text-dark shadow-lg transition-colors duration-300 hover:border-dark hover:bg-dark hover:text-light"
+      className="fixed bottom-4 right-4 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-light/20 bg-[#1c1c1c] text-light md:bottom-6 md:right-6 md:h-auto md:w-auto md:border-dark md:bg-light md:p-4 md:text-dark md:shadow-lg md:transition-colors md:duration-300 md:hover:border-dark md:hover:bg-dark md:hover:text-light"
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ delay: 1, duration: 0.3 }}
@@ -34,7 +35,7 @@ export function WhatsAppButton() {
       aria-label="Contactar por WhatsApp"
       onClick={() => trackEvent("whatsapp_click", { location: "floating_button" })}
     >
-      <WhatsAppIcon className="h-6 w-6" />
+      <WhatsAppIcon className="h-5 w-5 md:h-6 md:w-6" />
     </motion.a>
   );
 }
