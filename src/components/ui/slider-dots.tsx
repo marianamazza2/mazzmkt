@@ -1,6 +1,6 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-// Sliders de móvil (un paso por pantalla): saber qué paso se ve según cuánto se ha deslizado.
+// Sliders de móvil (asoma el paso siguiente): saber qué paso se ve según cuánto se ha deslizado.
 export function useSliderIndex<T extends HTMLElement>(count: number) {
   const ref = useRef<T>(null);
   const [active, setActive] = useState(0);
@@ -10,8 +10,18 @@ export function useSliderIndex<T extends HTMLElement>(count: number) {
     const first = el?.querySelector<HTMLElement>("[data-slide]");
     if (!el || !first?.parentElement) return;
     const step = first.offsetWidth + (parseFloat(getComputedStyle(first.parentElement).columnGap) || 0);
-    if (step > 0) setActive(Math.min(count - 1, Math.max(0, Math.round(el.scrollLeft / step))));
+    if (step <= 0) return;
+    // Al llegar al final, el último paso (no siempre puede quedar alineado a la izquierda)
+    const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 2;
+    setActive(atEnd ? count - 1 : Math.min(count - 1, Math.max(0, Math.round(el.scrollLeft / step))));
   }, [count]);
+  // Además del scroll, al terminar de deslizar (tras el ajuste del snap) se recalcula el paso
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.addEventListener("scrollend", onScroll);
+    return () => el.removeEventListener("scrollend", onScroll);
+  }, [onScroll]);
   return { ref, active, onScroll };
 }
 

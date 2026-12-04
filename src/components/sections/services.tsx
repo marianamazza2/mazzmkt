@@ -8,7 +8,7 @@ import { serviceGroups } from "@/data/services";
 import type { ServiceGroup } from "@/types";
 
 // Home · 01 Lo que hacemos: el recorrido de punta a punta en tres pasos (marca → web → automatización).
-// Tres pasos en columnas (en móvil, un slider de un paso por pantalla con puntos).
+// Tres pasos en columnas (en móvil, un slider con puntos en el que asoma el paso siguiente).
 // Los títulos son los mismos que en /servicios (group.title), para que las dos páginas hablen igual.
 const journey: Record<ServiceGroup["id"], { text: string }> = {
   disenamos: {
@@ -29,7 +29,7 @@ function JourneyStep({ group, index }: { group: ServiceGroup; index: number }) {
 
   return (
     // Sin animación propia: si cada columna entrara al verse, en el slider de móvil subirían y bajarían al deslizar
-    <div data-slide className="w-full shrink-0 snap-start md:w-auto">
+    <div data-slide className="w-[85%] shrink-0 snap-start md:w-auto">
       <TransitionLink to="/servicios" hash={group.id} className="group block border-t border-light/13 pt-5 md:pt-6">
         <span className="block font-mono text-[13px] text-light">
           {String(index + 1).padStart(2, "0")} /{" "}
