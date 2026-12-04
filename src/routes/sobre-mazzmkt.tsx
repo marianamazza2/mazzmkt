@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { imageSize } from "@/lib/image-size";
 import { motion } from "framer-motion";
 
 import { SEOHead } from "@/components/seo/SEOHead";
@@ -207,6 +208,8 @@ function SobreMiPage() {
                 <img
                   src={fundadora.photo}
                   alt={`${fundadora.name}, fundadora de MAZZMKT`}
+                  {...imageSize(fundadora.photo)}
+                  decoding="async"
                   className="h-full w-full object-cover grayscale"
                   loading="lazy"
                 />

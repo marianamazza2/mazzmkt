@@ -6,6 +6,7 @@ import { projects } from "@/data/projects";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { PageHero } from "@/components/sections/page-hero";
 import { Molinillo } from "@/components/brand/molinillo";
+import { imageSize } from "@/lib/image-size";
 
 export const Route = createFileRoute("/proyectos/$slug")({
   loader: ({ params }) => {
@@ -177,7 +178,12 @@ function ProjectPage() {
                 >
                   <img
                     src={src}
-                    alt={`${project.title} — imagen ${index + 1}`}
+                    alt={`${project.title}, imagen ${index + 1}`}
+                    {...imageSize(src)}
+                    // Las dos primeras se ven al entrar; las demás se piden al acercarse
+                    loading={index < 2 ? "eager" : "lazy"}
+                    decoding="async"
+                    fetchPriority={index === 0 ? "high" : undefined}
                     className="w-full h-auto block cursor-pointer active:opacity-90 transition-opacity"
                     onClick={() => openSlider(index)}
                   />
@@ -247,7 +253,7 @@ function ProjectPage() {
                   <motion.img
                     key={sliderIndex}
                     src={images[sliderIndex]}
-                    alt={`${project.title} — imagen ${sliderIndex + 1}`}
+                    alt={`${project.title}, imagen ${sliderIndex + 1}`}
                     className="block max-h-[80vh] max-w-[calc(100vw-8rem)] w-auto h-auto rounded-sm"
                     initial={{ opacity: 0, x: 40 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -360,22 +366,19 @@ function ProjectAccordion({
           <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} strokeWidth={1.5} />
         </span>
       </button>
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            id={`project-${id}-content`}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="overflow-hidden"
-          >
-            <div className={`text-body space-y-4 pb-6 text-light/67 md:pb-8 ${contentClassName}`}>
-              {children}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Siempre en el HTML (Google lo lee aunque esté cerrado); cerrado, solo se oculta */}
+      <motion.div
+        id={`project-${id}-content`}
+        initial={false}
+        animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+        transition={{ duration: 0.3, ease: "easeInOut" }}
+        className="overflow-hidden"
+        inert={!isOpen}
+      >
+        <div className={`text-body space-y-4 pb-6 text-light/67 md:pb-8 ${contentClassName}`}>
+          {children}
+        </div>
+      </motion.div>
     </div>
   );
 }

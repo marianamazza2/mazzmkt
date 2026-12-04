@@ -498,6 +498,8 @@ function FAQsPage() {
                   >
                     <button
                       onClick={() => toggleFaq(faq.id)}
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-${faq.id}-answer`}
                       className="group w-full py-6 md:py-8 flex items-center gap-4 md:gap-6 text-left"
                     >
                       {/* Content */}
@@ -533,16 +535,15 @@ function FAQsPage() {
                       </div>
                     </button>
 
-                    {/* Answer */}
-                    <AnimatePresence>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3, ease: "easeInOut" }}
-                          className="overflow-hidden"
-                        >
+                    {/* Answer: siempre en el HTML (Google la lee aunque esté cerrada); cerrada, solo se oculta */}
+                    <motion.div
+                      id={`faq-${faq.id}-answer`}
+                      initial={false}
+                      animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      className="overflow-hidden"
+                      inert={!isOpen}
+                    >
                           <div className="pb-6 md:pb-10">
                             <div className="text-body max-w-4xl text-[#a1a1a1] mb-4 md:mb-6 space-y-4">
                               {faq.answer.split("\n\n").map((paragraph, i) => (
@@ -551,9 +552,9 @@ function FAQsPage() {
                             </div>
                             {faq.highlight && (
                               <motion.div
-                                initial={{ opacity: 0, x: -10 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: 0.2 }}
+                                initial={false}
+                                animate={isOpen ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
+                                transition={{ delay: isOpen ? 0.2 : 0 }}
                                 className="inline-flex items-center gap-2 md:gap-3 px-3 py-2.5 md:px-4 md:py-3 bg-light/5 border-l-2 border-light"
                               >
                                 <Zap
@@ -566,9 +567,7 @@ function FAQsPage() {
                               </motion.div>
                             )}
                           </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    </motion.div>
                   </motion.div>
                 );
               })}

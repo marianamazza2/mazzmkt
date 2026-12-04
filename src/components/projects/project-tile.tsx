@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { Isotipo } from "@/components/brand/isotipo";
 import type { Project } from "@/types";
+import { imageSize } from "@/lib/image-size";
 
 // Tarjeta de proyecto única para toda la web: imagen limpia firmada con el isotipo
 // y, debajo, el nombre y la categoría.
@@ -13,6 +14,7 @@ export function ProjectTile({
   wide = false,
   revealOnScroll = true,
   aspectClassName,
+  eager = false,
 }: {
   project: Project;
   index: number;
@@ -22,6 +24,8 @@ export function ProjectTile({
   revealOnScroll?: boolean;
   /** Proporción de la imagen, si la tarjeta necesita otra (p. ej. el carrusel de la home) */
   aspectClassName?: string;
+  /** Imagen visible al cargar la página: se pide enseguida y con prioridad; las demás, al acercarse */
+  eager?: boolean;
 }) {
   const isOwnProject = project.client.toLowerCase().startsWith("proyecto propio");
   const imageRef = useRef<HTMLDivElement>(null);
@@ -47,7 +51,11 @@ export function ProjectTile({
           {project.image && (
             <img
               src={project.image}
-              alt={`${project.title} — ${project.category} para ${project.client}`}
+              alt={`${project.title}, ${project.category} para ${project.client}`}
+              {...imageSize(project.image)}
+              loading={eager ? "eager" : "lazy"}
+              decoding="async"
+              fetchPriority={eager ? "high" : undefined}
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
             />
           )}

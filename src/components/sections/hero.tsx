@@ -17,7 +17,7 @@ export function Hero() {
           >
             <Molinillo className="h-[0.95em] w-[0.95em] opacity-50" alasClassName="molinillo-intro" />
             <span className="md:hidden">Soluciones digitales · Barcelona</span>
-            <span className="hidden md:inline">MAZZMKT — Digital Studio · Barcelona</span>
+            <span className="hidden md:inline">MAZZMKT · Soluciones digitales · Barcelona</span>
           </p>
 
           <h1

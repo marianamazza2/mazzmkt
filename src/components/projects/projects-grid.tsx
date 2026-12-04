@@ -330,7 +330,7 @@ export function ProjectsGrid({ projects }: ProjectsGridProps) {
                         onMouseLeave={() => setHoveredProject(null)}
                       />
                     ) : (
-                      <ProjectTile project={project} index={index} wide={viewMode === "showcase"} />
+                      <ProjectTile project={project} index={index} wide={viewMode === "showcase"} eager={index === 0} />
                     )}
                   </motion.div>
                 ))}
