@@ -59,8 +59,8 @@ export function ProductSpotlight({
           {receptionist.label} · {receptionist.kind}
         </p>
         <h3
-          className={`flex items-center gap-3 md:gap-4 font-heading text-[20px] md:text-[40px] font-bold uppercase leading-[0.95] tracking-[-0.025em] ${
-            detailed && !wide ? "xl:text-[32px]" : ""
+          className={`flex items-center gap-3 md:gap-4 font-heading text-[20px] md:text-[24px] font-bold uppercase leading-[1.1] tracking-[-0.025em] ${
+            ""
           }`}
         >
           {receptionist.name}
@@ -92,7 +92,7 @@ export function ProductSpotlight({
 
       {wide && (
         <div className="lg:flex lg:h-full lg:flex-col">
-          <p className="mb-6 max-w-xl font-heading text-[19px] font-semibold leading-[1.25] tracking-[-0.02em] md:text-[22px]">
+          <p className="mb-6 max-w-xl font-heading text-[20px] font-bold leading-[1.1] tracking-[-0.025em] md:text-[24px]">
             {receptionist.tagline}
           </p>
           <div className="lg:mt-auto">{features}</div>

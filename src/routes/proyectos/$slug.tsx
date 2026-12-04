@@ -172,7 +172,8 @@ function ProjectPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: index * 0.05 }}
-                  className="w-full overflow-hidden rounded-sm"
+                  // Una imagen con «-wide» en el nombre (p. ej. una banda separadora) ocupa todo el ancho
+                  className={`w-full overflow-hidden rounded-sm ${src.includes("-wide") ? "col-span-2" : ""}`}
                 >
                   <img
                     src={src}

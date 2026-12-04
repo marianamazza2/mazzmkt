@@ -152,7 +152,7 @@ export function RelatedServices({ number, data, current, location }: { number: s
       {/* ¿No sabes qué servicio necesitas? */}
       <div className="mt-14 md:mt-16 flex flex-col gap-6 rounded-2xl bg-light p-7 md:flex-row md:items-center md:justify-between md:p-10">
         <div>
-          <p className="normal-case text-[22px] md:text-[36px] font-bold leading-[1.1] tracking-[-0.04em] text-dark">¿No sabes qué servicio necesitas?</p>
+          <p className="normal-case text-[20px] md:text-[24px] font-bold leading-[1.1] tracking-[-0.025em] text-dark">¿No sabes qué servicio necesitas?</p>
           <p className="mt-2 text-body text-dark/70">
             Puedes <strong className="font-semibold text-dark">comenzar con tu web</strong>. Si ya tienes una, <strong className="font-semibold text-dark">analízala gratis</strong> y en <strong className="font-semibold text-dark">1 minuto</strong> tendrás un <strong className="font-semibold text-dark">diagnóstico</strong> con lo que necesitas mejorar.
           </p>

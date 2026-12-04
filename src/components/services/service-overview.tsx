@@ -89,13 +89,13 @@ export function ServiceOverview({ data, location }: { data: ServiceOverviewData;
                 <li key={item.verb} className="grid grid-cols-[2rem_1fr] md:grid-cols-[3.5rem_1fr] gap-x-3 md:gap-x-4 border-b border-light/13 last:border-b-0 py-4 first:pt-1 lg:first:pt-8 md:py-8 last:pb-0">
                   <span className="pt-1 md:pt-2 font-mono text-[12px] md:text-[13px] text-light/50">{String(i + 1).padStart(2, "0")} /</span>
                   <div>
-                    <h3 className="normal-case font-heading text-[20px] md:text-[34px] font-bold leading-[1] tracking-[-0.04em] text-light">
+                    <h3 className="normal-case font-heading text-[20px] md:text-[24px] font-bold leading-[1.1] tracking-[-0.025em] text-light">
                       {item.verb}
                     </h3>
                     <p className="mt-2 md:mt-3 font-mono text-[11px] md:text-[13px] font-medium uppercase text-light" style={{ letterSpacing: "0.08em" }}>
                       {item.tags}
                     </p>
-                    <p className="mt-2 md:mt-3 max-w-xl text-[14px] leading-[1.55] md:text-body text-[#a1a1a1]">{item.description}</p>
+                    <p className="mt-2 md:mt-3 max-w-xl text-body text-[#a1a1a1]">{item.description}</p>
                   </div>
                 </li>
               ))}
@@ -114,7 +114,7 @@ export function ServiceOverview({ data, location }: { data: ServiceOverviewData;
               labelClassName="mb-4"
               className={`order-1 ${SHOW_STATEMENT ? "lg:mt-12 lg:border-t lg:border-light/13 lg:pt-8" : ""}`}
             >
-              <p className="text-[14px] leading-[1.55] md:text-body text-light/80 max-w-xl">{data.audience}</p>
+              <p className="text-body text-light/80 max-w-xl">{data.audience}</p>
             </OverviewPanel>
 
             {data.includes && (

@@ -511,7 +511,7 @@ function FAQsPage() {
                           </span>
                         </div>
                         <h2
-                          className="normal-case text-[18px] md:text-[22px] lg:text-[24px] font-bold leading-tight text-light"
+                          className="normal-case text-[20px] md:text-[24px] font-bold leading-[1.1] tracking-[-0.025em] text-light"
                           style={{ letterSpacing: "-0.025em" }}
                         >
                           {faq.question}
