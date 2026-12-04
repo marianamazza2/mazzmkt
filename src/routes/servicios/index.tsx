@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, useLocation } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { PageHero } from "@/components/sections/page-hero";
@@ -44,13 +44,13 @@ function ServiciosPage() {
   return (
     <>
       <SEOHead
-        title="Servicios | MAZZMKT"
+        title="Servicios de diseño web, branding y automatización | MAZZMKT"
         description="Branding, webs, web apps, e-commerce, automatización e IA. Diseñamos, programamos y automatizamos tu negocio digital con código real."
       />
 
       <PageHero
         crumbs={[{ label: "Servicios" }]}
-        title="Lo que hacemos"
+        title="Servicios digitales"
         subtitle={
           <>
             Diseñamos, programamos y automatizamos tu negocio digital. Te acompañamos de punta a punta:{" "}
@@ -122,15 +122,14 @@ function ServiciosPage() {
                   </button>
                 </div>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
+                {/* Siempre en el HTML (Google lee los servicios y sigue sus enlaces); cerrado, solo se oculta */}
+                <motion.div
                       id={panelId}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
+                      initial={false}
+                      animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
                       transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }}
                       className="overflow-hidden"
+                      inert={!isOpen}
                     >
                       <div className="pb-10 md:pb-16">
                         <div className="mb-8 md:mb-12">
@@ -168,8 +167,6 @@ function ServiciosPage() {
                         </div>
                       </div>
                     </motion.div>
-                  )}
-                </AnimatePresence>
               </section>
             );
           })}

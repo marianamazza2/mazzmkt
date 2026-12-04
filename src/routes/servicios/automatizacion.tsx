@@ -28,7 +28,7 @@ const jsonLd = {
       name: "Automatización de procesos",
       serviceType: "Automatización de procesos e integraciones",
       url: `${SITE_URL}/servicios/automatizacion`,
-      provider: { "@type": "ProfessionalService", name: "MAZZMKT", url: SITE_URL },
+      provider: { "@type": "ProfessionalService", "@id": `${SITE_URL}/#empresa`, name: "MAZZMKT", url: SITE_URL },
       description: seo.description,
     },
   ],

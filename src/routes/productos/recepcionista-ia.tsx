@@ -28,8 +28,10 @@ const jsonLd = {
   "@type": "Service",
   name: "Tiqsi, recepcionista con IA",
   serviceType: "Recepcionista virtual con inteligencia artificial para webs de negocios",
+  url: "https://www.mazzmkt.com/productos/recepcionista-ia",
   provider: {
-    "@type": "Organization",
+    "@type": "ProfessionalService",
+    "@id": "https://www.mazzmkt.com/#empresa",
     name: "MAZZMKT",
     url: "https://www.mazzmkt.com",
   },

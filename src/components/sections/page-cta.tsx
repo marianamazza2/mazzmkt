@@ -60,7 +60,7 @@ export function PageCTA({
           <div className="flex items-center gap-2.5 md:contents">
             <MolinilloQueMira className="hidden h-[36px] w-[36px] shrink-0 text-light md:mr-12 md:block md:h-[150px] md:w-[150px] lg:mr-16 lg:h-[190px] lg:w-[190px]" />
             <div className="min-w-0 text-left">
-              <h2 className="sr-only">{lines.join(" ")}</h2>
+              <p className="sr-only">{lines.join(" ")}</p>
               <div
                 aria-hidden
                 className="font-bold normal-case text-[#ffffff]"

@@ -12,15 +12,14 @@ function ProyectosPage() {
   return (
     <>
       <SEOHead
-        title="Proyectos | MAZZMKT"
+        title="Proyectos de diseño web y branding | MAZZMKT"
         description="Webs, marcas, web apps y automatizaciones creadas desde cero con código real e IA. Proyectos reales con tiempos de entrega en días."
       />
 
       <PageHero
-        heading="crumbs"
         crumbs={[{ label: "Proyectos" }]}
-        title={<>Nuestro<br />trabajo</>}
-        subtitle="Cada proyecto es una historia de transformación digital. Diseño, tecnología de vanguardia y resultados."
+        title={<>Nuestros<br />proyectos</>}
+        subtitle="Webs, marcas y aplicaciones que hemos diseñado y programado para clínicas, psicólogos, inmobiliarias, restaurantes, gimnasios y marcas personales, en Barcelona y en otros lugares. Cada proyecto, con su punto de partida y su proceso."
       />
 
       {/* Projects Section */}

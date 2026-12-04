@@ -330,7 +330,7 @@ export function ProjectsGrid({ projects }: ProjectsGridProps) {
                         onMouseLeave={() => setHoveredProject(null)}
                       />
                     ) : (
-                      <ProjectTile project={project} index={index} wide={viewMode === "showcase"} />
+                      <ProjectTile project={project} index={index} wide={viewMode === "showcase"} eager={index === 0} headingLevel={2} />
                     )}
                   </motion.div>
                 ))}
@@ -404,9 +404,9 @@ function ProjectListItem({
         <span className="text-[10px] font-semibold tracking-widest uppercase text-light transition-colors font-mono">
           {project.category}
         </span>
-        <h3 className="normal-case text-xl font-bold text-[#ffffff] truncate transition-colors">
+        <h2 className="normal-case text-xl font-bold text-[#ffffff] truncate transition-colors">
           {project.title}
-        </h3>
+        </h2>
         <p className="text-sm text-light/67 group-hover:text-light transition-colors">
           {project.client}
         </p>

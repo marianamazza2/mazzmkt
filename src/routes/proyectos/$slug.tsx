@@ -6,6 +6,21 @@ import { projects } from "@/data/projects";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { PageHero } from "@/components/sections/page-hero";
 import { Molinillo } from "@/components/brand/molinillo";
+import { imageSize } from "@/lib/image-size";
+import { TransitionLink } from "@/components/transition/transition-link";
+
+// Cada etiqueta de servicio del proyecto enlaza a la página del servicio que la cubre
+const serviceLinks: Record<string, string> = {
+  "Diseño Web": "/servicios/desarrollo-web",
+  "Desarrollo Web": "/servicios/desarrollo-web",
+  "UX/UI": "/servicios/desarrollo-web",
+  "Copywriting": "/servicios/desarrollo-web",
+  "Estrategia de Marca": "/servicios/branding",
+  "Identidad Visual": "/servicios/branding",
+  "Branding Digital": "/servicios/branding",
+  "Dirección Creativa": "/servicios/branding",
+  "Inteligencia Artificial": "/servicios/automatizacion",
+};
 
 export const Route = createFileRoute("/proyectos/$slug")({
   loader: ({ params }) => {
@@ -24,6 +39,9 @@ function ProjectPage() {
   const [openDetail, setOpenDetail] = useState<string | null>(null);
   const touchStartX = useRef(0);
   const images = project.images ?? [];
+  // Texto alternativo propio de cada imagen (data/projects.ts); si falta, nombre del proyecto y número
+  const altFor = (src: string, index: number) =>
+    project.imageAlts?.[src.split("/").pop() ?? ""] ?? `${project.title}, imagen ${index + 1}`;
 
   const openSlider = (index: number) => {
     setSliderIndex(index);
@@ -67,15 +85,18 @@ function ProjectPage() {
       url: "https://www.mazzmkt.com",
     },
     ...(project.image && { image: `https://www.mazzmkt.com${project.image}` }),
-    ...(project.url && { url: project.url }),
+    // La ficha es la página de esta obra; la web del cliente va aparte
+    url: `https://www.mazzmkt.com/proyectos/${project.slug}`,
+    ...(project.url && !project.urlDisabled && { sameAs: project.url }),
     keywords: project.services.join(", "),
   };
 
   return (
     <>
       <SEOHead
-        title={`${project.title} | MAZZMKT`}
-        description={project.description}
+        title={`${project.seoTitle ?? project.title} | MAZZMKT`}
+        description={project.seoDescription ?? project.description}
+        image={project.image ? `https://www.mazzmkt.com${project.image}` : undefined}
         jsonLd={projectSchema}
       />
 
@@ -84,6 +105,7 @@ function ProjectPage() {
         compact
         glow={false}
         crumbs={[{ label: "Proyectos", to: "/proyectos" }, { label: project.category }]}
+        pageName={project.title}
         title={project.title}
       />
 
@@ -104,11 +126,20 @@ function ProjectPage() {
                     <Molinillo className="ml-2 inline-block h-[0.7em] w-[0.7em] align-baseline" />
                   </p>
                   <div className="flex flex-wrap gap-2">
-                    {project.services.map((service) => (
-                      <span key={service} className="rounded-full border border-light px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.09em] text-light">
-                        {service}
-                      </span>
-                    ))}
+                    {project.services.map((service) => {
+                      const tag = "rounded-full border border-light px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.09em] text-light";
+                      // Una web app es programación a medida, no una web
+                      const href = project.category === "WebApp" && service === "Desarrollo Web" ? "/servicios/desarrollo-a-medida" : serviceLinks[service];
+                      return href ? (
+                        <TransitionLink key={service} to={href} className={`${tag} transition-colors hover:bg-light hover:text-dark`}>
+                          {service}
+                        </TransitionLink>
+                      ) : (
+                        <span key={service} className={tag}>
+                          {service}
+                        </span>
+                      );
+                    })}
                   </div>
                 </div>
                 {project.url && !project.urlDisabled && (
@@ -177,7 +208,12 @@ function ProjectPage() {
                 >
                   <img
                     src={src}
-                    alt={`${project.title} — imagen ${index + 1}`}
+                    alt={altFor(src, index)}
+                    {...imageSize(src)}
+                    // Las dos primeras se ven al entrar; las demás se piden al acercarse
+                    loading={index < 2 ? "eager" : "lazy"}
+                    decoding="async"
+                    fetchPriority={index === 0 ? "high" : undefined}
                     className="w-full h-auto block cursor-pointer active:opacity-90 transition-opacity"
                     onClick={() => openSlider(index)}
                   />
@@ -247,7 +283,7 @@ function ProjectPage() {
                   <motion.img
                     key={sliderIndex}
                     src={images[sliderIndex]}
-                    alt={`${project.title} — imagen ${sliderIndex + 1}`}
+                    alt={altFor(images[sliderIndex], sliderIndex)}
                     className="block max-h-[80vh] max-w-[calc(100vw-8rem)] w-auto h-auto rounded-sm"
                     initial={{ opacity: 0, x: 40 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -360,22 +396,19 @@ function ProjectAccordion({
           <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} strokeWidth={1.5} />
         </span>
       </button>
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            id={`project-${id}-content`}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="overflow-hidden"
-          >
-            <div className={`text-body space-y-4 pb-6 text-light/67 md:pb-8 ${contentClassName}`}>
-              {children}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Siempre en el HTML (Google lo lee aunque esté cerrado); cerrado, solo se oculta */}
+      <motion.div
+        id={`project-${id}-content`}
+        initial={false}
+        animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+        transition={{ duration: 0.3, ease: "easeInOut" }}
+        className="overflow-hidden"
+        inert={!isOpen}
+      >
+        <div className={`text-body space-y-4 pb-6 text-light/67 md:pb-8 ${contentClassName}`}>
+          {children}
+        </div>
+      </motion.div>
     </div>
   );
 }

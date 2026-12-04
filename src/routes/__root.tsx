@@ -12,10 +12,22 @@ import { CookieBanner } from "@/components/ui/cookie-banner";
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  // Las demás páginas se refieren a la empresa con este @id
+  "@id": "https://www.mazzmkt.com/#empresa",
   name: "MAZZMKT",
   alternateName: ["MazzMkt", "MazzMkt | Soluciones digitales"],
   url: "https://www.mazzmkt.com",
   logo: "https://www.mazzmkt.com/favicon.png",
+  image: "https://www.mazzmkt.com/images/og-image.jpg",
+  email: "hola@mazzmkt.com",
+  telephone: "+34 672 340 061",
+  priceRange: "€€",
+  founder: {
+    "@type": "Person",
+    "@id": "https://www.mazzmkt.com/#mariana",
+    name: "Mariana Mazzariello",
+    jobTitle: "Fundadora",
+  },
   description: "Soluciones digitales en Barcelona: diseño web, branding y desarrollo a medida. Diseñamos marcas y webs con código propio, y automatizamos procesos con IA.",
   address: {
     "@type": "PostalAddress",

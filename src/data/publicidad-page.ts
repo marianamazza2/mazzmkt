@@ -19,7 +19,7 @@ export const seo = {
 };
 
 export const hero = {
-  title: "Publicidad",
+  title: "Publicidad en Google y Meta",
   subtitle:
     "Gestionamos tus anuncios en [[Google]] e [[Instagram]] para que te lleguen [[clientes]], no solo clics. Con un [[informe claro]] cada mes.",
 };

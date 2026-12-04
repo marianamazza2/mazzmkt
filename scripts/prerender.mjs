@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { execFileSync } from "node:child_process";
 
 const root = resolve(import.meta.dirname, "..");
 const dist = join(root, "dist");
@@ -57,15 +58,34 @@ for (const route of routes) {
 
 // Mapa del sitio con las mismas rutas del prerender (menos la 404), siempre con www
 const SITE_URL = "https://www.mazzmkt.com";
+// Fecha del último cambio de cada página: el último commit que tocó su archivo o sus datos.
+// Sin historial de git (o sin commits de ese archivo), la dirección va sin fecha: mejor nada que una fecha falsa.
+function lastmod(route) {
+  const files = [routeSource(route)];
+  if (route.startsWith("/proyectos/")) files.push("src/data/projects.ts");
+  const data = { "/servicios": "src/data/services.ts", "/productos/recepcionista-ia": "src/data/receptionist-page.ts" }[route]
+    ?? (route.startsWith("/servicios/") ? `src/data/${route.split("/")[2]}-page.ts` : null);
+  if (data) files.push(data);
+  try {
+    return execFileSync("git", ["log", "-1", "--format=%cs", "--", ...files], { cwd: root, encoding: "utf8" }).trim();
+  } catch {
+    return "";
+  }
+}
+// Fuera del sitemap: la 404 y las páginas legales, que llevan noindex
+const NOINDEX = ["/404", "/privacidad", "/aviso-legal", "/cookies"];
 const urls = routes
-  .filter((route) => route !== "/404")
-  .map((route) => `  <url>\n    <loc>${SITE_URL}${route}</loc>\n  </url>`)
+  .filter((route) => !NOINDEX.includes(route))
+  .map((route) => {
+    const date = lastmod(route);
+    return `  <url>\n    <loc>${SITE_URL}${route}</loc>${date ? `\n    <lastmod>${date}</lastmod>` : ""}\n  </url>`;
+  })
   .join("\n");
 writeFileSync(
   join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
 );
-console.log(`sitemap ${routes.length - 1} direcciones → dist/sitemap.xml`);
+console.log(`sitemap ${routes.length - NOINDEX.length} direcciones → dist/sitemap.xml`);
 
 rmSync(ssrDir, { recursive: true, force: true });
 // El manifiesto solo sirve para el build: no se publica

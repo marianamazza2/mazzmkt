@@ -13,13 +13,17 @@ export function ProductSpotlight({
   detailed = false,
   wide = false,
   className = "",
+  duplicate = false,
 }: {
   onLight?: boolean;
   /** Clases extra de la tarjeta (p. ej. un borde fino en la versión móvil de la home) */
   className?: string;
   detailed?: boolean;
   wide?: boolean;
+  /** Copia de la tarjeta para otra pantalla: el nombre no se repite como h3 en el HTML */
+  duplicate?: boolean;
 }) {
+  const Name = duplicate ? "p" : "h3";
   const muted = onLight ? "text-light/70" : "text-dark/70";
 
   const features = (
@@ -61,7 +65,8 @@ export function ProductSpotlight({
           <Molinillo className="h-[0.9em] w-[0.9em]" />
           {receptionist.label} · {receptionist.kind}
         </p>
-        <h3
+        <Name
+          {...(duplicate && { role: "heading", "aria-level": 3 })}
           className={`flex items-center gap-3 md:gap-4 font-heading text-[20px] md:text-[24px] font-bold uppercase leading-[1.1] tracking-[-0.025em] ${
             ""
           }`}
@@ -77,7 +82,7 @@ export function ProductSpotlight({
           >
             <ArrowRight className="h-4 w-4 md:h-5 md:w-5" strokeWidth={1.5} />
           </span>
-        </h3>
+        </Name>
 
         {wide ? (
           <>

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { imageSize } from "@/lib/image-size";
 import { motion } from "framer-motion";
 
 import { SEOHead } from "@/components/seo/SEOHead";
@@ -37,6 +38,24 @@ const valores = [
 ];
 
 // La persona detrás. Foto en public/images; mientras "photo" esté vacío se muestra un hueco reservado.
+// Página «Sobre»: la empresa y la persona que está detrás, para Google
+const aboutSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  url: "https://www.mazzmkt.com/sobre-mazzmkt",
+  about: { "@id": "https://www.mazzmkt.com/#empresa" },
+  mainEntity: {
+    "@type": "Person",
+    "@id": "https://www.mazzmkt.com/#mariana",
+    name: "Mariana Mazzariello",
+    jobTitle: "Fundadora de MAZZMKT",
+    description: "Diseño, código y automatización. Viene de recursos humanos, se enamoró del diseño y acabó programando.",
+    image: "https://www.mazzmkt.com/images/IMG_7931.webp",
+    worksFor: { "@id": "https://www.mazzmkt.com/#empresa" },
+    address: { "@type": "PostalAddress", addressLocality: "Barcelona", addressCountry: "ES" },
+  },
+};
+
 const fundadora = {
   name: "Hola, soy Mariana",
   role: "Fundadora · Diseño, código y automatización",
@@ -86,10 +105,10 @@ function SobreMiPage() {
       <SEOHead
         title="Sobre MAZZMKT | Soluciones digitales"
         description="MAZZMKT, soluciones digitales a medida en Barcelona: creamos tu marca, la llevamos al mundo digital y automatizamos tu negocio, con diseño y código propios."
+        jsonLd={aboutSchema}
       />
 
       <PageHero
-        heading="crumbs"
         crumbs={[{ label: "Sobre MAZZMKT" }]}
         title={<>Humano<br />y digital</>}
         subtitle="Llegas sin marca y te vas con una identidad que te representa, una web que no se parece a ninguna otra y un negocio que funciona solo."
@@ -207,6 +226,8 @@ function SobreMiPage() {
                 <img
                   src={fundadora.photo}
                   alt={`${fundadora.name}, fundadora de MAZZMKT`}
+                  {...imageSize(fundadora.photo)}
+                  decoding="async"
                   className="h-full w-full object-cover grayscale"
                   loading="lazy"
                 />

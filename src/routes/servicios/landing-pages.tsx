@@ -28,7 +28,7 @@ const jsonLd = {
       name: "Landing pages a medida",
       serviceType: "Diseño y desarrollo de landing pages",
       url: `${SITE_URL}/servicios/landing-pages`,
-      provider: { "@type": "ProfessionalService", name: "MAZZMKT", url: SITE_URL },
+      provider: { "@type": "ProfessionalService", "@id": `${SITE_URL}/#empresa`, name: "MAZZMKT", url: SITE_URL },
       description: seo.description,
     },
   ],

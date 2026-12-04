@@ -29,7 +29,7 @@ const jsonLd = {
       name: "Desarrollo web a medida",
       serviceType: "Diseño y desarrollo web a medida",
       url: `${SITE_URL}/servicios/desarrollo-web`,
-      provider: { "@type": "ProfessionalService", name: "MAZZMKT", url: SITE_URL },
+      provider: { "@type": "ProfessionalService", "@id": `${SITE_URL}/#empresa`, name: "MAZZMKT", url: SITE_URL },
       description: seo.description,
     },
   ],

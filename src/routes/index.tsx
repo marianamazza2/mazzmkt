@@ -16,19 +16,16 @@ const homeSchema = {
   "@id": "https://www.mazzmkt.com/#website",
   "url": "https://www.mazzmkt.com",
   "name": "MAZZMKT | Soluciones digitales",
-  "publisher": {
-    "@type": "Organization",
-    "name": "MAZZMKT",
-    "url": "https://www.mazzmkt.com",
-  },
+  "inLanguage": "es-ES",
+  "publisher": { "@id": "https://www.mazzmkt.com/#empresa" },
 };
 
 function HomePage() {
   return (
     <>
       <SEOHead
-        title="MAZZMKT | Digital Studio Barcelona"
-        description="Digital Studio en Barcelona. Diseñamos webs, creamos marcas y automatizamos procesos con código real e IA. Soluciones digitales adaptadas a lo que tu negocio necesita."
+        title="MAZZMKT | Soluciones digitales en Barcelona: webs y marcas"
+        description="Soluciones digitales en Barcelona: diseño web con código propio, branding y automatización con IA. Hacemos lo que tu negocio necesita para crecer."
         jsonLd={homeSchema}
       />
       <Hero />
