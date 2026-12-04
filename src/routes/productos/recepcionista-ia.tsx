@@ -11,6 +11,7 @@ import { ServiceProcess } from "@/components/services/service-process";
 import { ServiceIntro } from "@/components/services/service-intro";
 import { RelatedServices } from "@/components/services/related-services";
 import { receptionist } from "@/data/products";
+import { Marks } from "@/components/ui/underline-mark";
 import { demo, overview, processNote, related, steps, testimonials, whatIs } from "@/data/receptionist-page";
 
 export const Route = createFileRoute("/productos/recepcionista-ia")({
@@ -58,18 +59,29 @@ function TiqsiPage() {
         jsonLd={jsonLd}
       />
 
+      {/* En móvil, el chat va justo después del hero: enseñar antes que explicar.
+          En ordenador se mantiene el orden del HTML */}
+      <div className="flex flex-col">
+      <div className="max-md:order-1">
       <PageHero
-        meta={overview.note}
+        meta="En marcha en 1 a 2 semanas"
         stackActions
         crumbs={[{ label: "Productos" }, { label: receptionist.name }]}
         title={
           <>
             Tiqsi, tu
             <br />
-            recepcionista con IA
+            recepcionista con&nbsp;IA
           </>
         }
-        subtitle="Atiende a tus clientes por chat [[las 24 horas]], les contesta y les [[da cita en tu agenda]], con [[las reglas de tu negocio]], mientras tú trabajas o descansas."
+        subtitle={
+          <>
+            <span className="md:hidden">Atiende a tus clientes por chat las 24 horas y les da cita en tu agenda.</span>
+            <span className="hidden md:inline">
+              <Marks text="Atiende a tus clientes por chat [[las 24 horas]], les contesta y les [[da cita en tu agenda]], con [[las reglas de tu negocio]], mientras tú trabajas o descansas." />
+            </span>
+          </>
+        }
         actions={
           <>
             <BookCallButton location="agentes_hero" hero />
@@ -78,17 +90,22 @@ function TiqsiPage() {
               className="self-center inline-flex items-center justify-center gap-3 py-3 font-mono text-[12px] font-semibold uppercase text-light underline decoration-light/30 underline-offset-[6px] md:self-auto md:no-underline md:rounded-[40px] md:border md:border-light/30 md:px-8 md:py-[15px] md:text-[13px] md:transition-colors md:hover:border-light"
               style={{ letterSpacing: "0.09em" }}
             >
-              VER CÓMO FUNCIONA
+              <span className="md:hidden">VER CÓMO ATIENDE</span>
+              <span className="hidden md:inline">VER CÓMO FUNCIONA</span>
               <ArrowDown className="hidden md:block h-4 w-4" strokeWidth={1.5} />
             </a>
           </>
         }
       />
 
-      <div className="bg-dark">
+      </div>
+
+      <div className="bg-dark max-md:order-3">
         <div className="container mx-auto px-5 md:px-6">
-          {/* 01 · Qué es Tiqsi: siempre a la vista, sin desplegable */}
-          <ServiceIntro label="Qué es Tiqsi" title={whatIs.title} subtitle={whatIs.subtitle} note={whatIs.note} />
+          {/* 01 · Qué es Tiqsi: siempre a la vista en ordenador; en móvil se quita porque repite el hero */}
+          <div className="hidden md:block">
+            <ServiceIntro label="Qué es Tiqsi" title={whatIs.title} subtitle={whatIs.subtitle} note={whatIs.note} />
+          </div>
 
           {/* Resumen: qué hace, para quién y qué incluye; la misma pieza que las páginas de servicio */}
           <ServiceOverview data={overview} location="agentes_resumen" />
@@ -96,6 +113,7 @@ function TiqsiPage() {
       </div>
 
       {/* 02 · La demo: el chat animado */}
+      <div className="max-md:order-2">
       <ReceptionistDemo
         number="02"
         title="Así atiende"
@@ -104,8 +122,9 @@ function TiqsiPage() {
         conversation={demo.conversation}
         cta={<BookCallButton location="agentes_demo" />}
       />
+      </div>
 
-      <div className="bg-dark">
+      <div className="bg-dark max-md:order-4">
         <div className="container mx-auto px-5 md:px-6">
           {/* 03 · El proceso, como línea de tiempo: siempre abierto, con las condiciones debajo */}
           <ServiceProcess number="03" steps={steps} label="De tu alta a Tiqsi atendiendo: 1 a 2 semanas" note={processNote} />
@@ -133,6 +152,7 @@ function TiqsiPage() {
               Las preguntas de Tiqsi están en /faqs (25/11), enlazadas desde «Así trabajamos» */}
           <RelatedServices number={n(relatedNumber)} data={related} current={receptionist.href} location="agentes_relacionados" />
         </div>
+      </div>
       </div>
     </>
   );

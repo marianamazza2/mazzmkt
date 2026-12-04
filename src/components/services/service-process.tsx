@@ -11,9 +11,9 @@ export function ServiceProcess({ number, steps, label, note }: { number: string;
   return (
     <section id="proceso" className="scroll-mt-20 border-t border-light/13 py-16 md:border-t-0">
       <SectionHeading number={number} hideNumberOnMobile label="El proceso" title="Así trabajamos" />
-      <ProcessTimeline steps={steps} label={label} />
+      <ProcessTimeline steps={steps} label={label} mobileNote={note} />
       {note && (
-        <p className="mt-10 md:mt-14 border-t border-light/13 pt-6 md:pt-8 text-body text-[#a1a1a1] max-w-2xl lg:max-w-[60rem]">
+        <p className="hidden md:block mt-10 md:mt-14 border-t border-light/13 pt-6 md:pt-8 text-body text-[#a1a1a1] max-w-2xl lg:max-w-[60rem]">
           <Highlighted text={note} />
         </p>
       )}

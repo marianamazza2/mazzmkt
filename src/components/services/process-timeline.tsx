@@ -20,7 +20,7 @@ function barColor(i: number, total: number) {
   return `rgb(${value}, ${value}, ${value})`;
 }
 
-export function ProcessTimeline({ steps, label = "Cómo trabajamos" }: { steps: ProcessStep[]; label?: string }) {
+export function ProcessTimeline({ steps, label = "Cómo trabajamos", mobileNote }: { steps: ProcessStep[]; label?: string; mobileNote?: string }) {
   const ref = useRef<HTMLOListElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
   const reduceMotion = useReducedMotion();
@@ -36,6 +36,12 @@ export function ProcessTimeline({ steps, label = "Cómo trabajamos" }: { steps: 
           {steps.length} pasos
         </span>
       </div>
+      {/* En móvil, la aclaración (condiciones) va aquí, junto al plazo, y no suelta al final */}
+      {mobileNote && (
+        <p className="md:hidden -mt-3 mb-6 text-[14px] leading-[1.5] text-[#a1a1a1]">
+          <Highlighted text={mobileNote} />
+        </p>
+      )}
       <ol
         ref={ref}
         className="flex flex-col md:grid md:gap-x-1 md:gap-y-0"

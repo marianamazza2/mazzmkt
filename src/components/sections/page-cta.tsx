@@ -39,16 +39,28 @@ function AnimatedText({
 
 // bookCall: en las páginas de servicio, el botón de móvil dice «Reservar llamada»,
 // el mismo con el que empieza la página
-export function PageCTA({ bookCall = false }: { bookCall?: boolean }) {
+// mobileOnly: solo en móvil (Tiqsi: en ordenador no lleva este cierre)
+// lines: el titular, una línea por elemento; la última va junto al botón en escritorio
+export function PageCTA({
+  bookCall = false,
+  mobileOnly = false,
+  lines = ["Hagamos crecer", "tus ideas"],
+}: {
+  bookCall?: boolean;
+  mobileOnly?: boolean;
+  lines?: string[];
+}) {
+  const firstLines = lines.slice(0, -1);
+  const lastLine = lines[lines.length - 1];
   return (
-    <section className="relative overflow-hidden bg-dark py-16 border-t border-light/10 md:border-t-0 md:py-20">
+    <section className={`relative overflow-hidden bg-dark py-16 border-t border-light/10 md:border-t-0 md:py-20 ${mobileOnly ? "md:hidden" : ""}`}>
       <div className="container mx-auto px-5 md:px-6 relative z-10">
         <div className="flex flex-col items-stretch gap-6 md:flex-row md:items-center md:justify-center md:gap-0">
           {/* En móvil, titular alineado a la izquierda como el resto de la página */}
           <div className="flex items-center gap-2.5 md:contents">
             <MolinilloQueMira className="hidden h-[36px] w-[36px] shrink-0 text-light md:mr-12 md:block md:h-[150px] md:w-[150px] lg:mr-16 lg:h-[190px] lg:w-[190px]" />
             <div className="min-w-0 text-left">
-              <h2 className="sr-only">Hagamos crecer tus ideas</h2>
+              <h2 className="sr-only">{lines.join(" ")}</h2>
               <div
                 aria-hidden
                 className="font-bold normal-case text-[#ffffff]"
@@ -59,9 +71,11 @@ export function PageCTA({ bookCall = false }: { bookCall?: boolean }) {
                   letterSpacing: "-0.045em",
                 }}
               >
-                <div className="overflow-hidden pb-[0.16em] -mb-[0.16em] pr-[0.08em] -mr-[0.08em]">
-                  <AnimatedText text="Hagamos crecer" delay={0} />
-                </div>
+                {firstLines.map((line, i) => (
+                  <div key={line} className="overflow-hidden pb-[0.16em] -mb-[0.16em] pr-[0.08em] -mr-[0.08em]">
+                    <AnimatedText text={line} delay={i * 0.4} />
+                  </div>
+                ))}
               </div>
               {/* En escritorio el botón va justo después de "ideas", en la misma línea */}
               <div className="md:flex md:items-center md:gap-8 lg:gap-10">
@@ -75,7 +89,7 @@ export function PageCTA({ bookCall = false }: { bookCall?: boolean }) {
                     letterSpacing: "-0.045em",
                   }}
                 >
-                  <AnimatedText text="tus ideas" delay={0.4} />
+                  <AnimatedText text={lastLine} delay={firstLines.length * 0.4} />
                 </div>
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}

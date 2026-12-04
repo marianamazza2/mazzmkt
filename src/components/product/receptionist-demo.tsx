@@ -59,7 +59,7 @@ function ChatMockup({ businessName, conversation }: { businessName: string; conv
   return (
     <div
       ref={ref}
-      className="w-full max-w-[380px] rounded-2xl border overflow-hidden mx-auto"
+      className="w-full md:max-w-[380px] rounded-2xl border overflow-hidden mx-auto"
       style={{ background: "#1a1a1a", borderColor: "rgba(255,255,255,0.1)" }}
     >
       {/* Header */}
@@ -83,7 +83,7 @@ function ChatMockup({ businessName, conversation }: { businessName: string; conv
       </div>
 
       {/* Messages */}
-      <div className="px-4 py-4 flex flex-col gap-2.5 min-h-[320px]">
+      <div className="px-4 py-4 flex flex-col gap-2.5 min-h-[300px] md:min-h-[320px]">
         {conversation.slice(0, visible).map((msg, i) => (
           <motion.div
             key={i}
@@ -135,18 +135,27 @@ export function ReceptionistDemo({
   cta: React.ReactNode;
 }) {
   return (
-    <section id="demo" className="bg-dark pt-10 pb-10 md:pt-16 md:pb-20 scroll-mt-20">
+    // En móvil: solo la etiqueta, el titular y el chat (sin párrafo, ventajas ni botón: ya están en el hero)
+    <section id="demo" className="bg-dark border-t border-light/13 md:border-t-0 py-16 md:pt-16 md:pb-20 scroll-mt-20">
       <div className="container mx-auto px-5 md:px-6">
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-2 md:gap-10 lg:gap-16 items-center">
           <div>
-            <SectionHeading number={number} label="Míralo en acción" title={title} subtitle={subtitle} className="mb-8" />
+            <SectionHeading
+              number={number}
+              hideNumberOnMobile
+              label="Míralo en acción"
+              title={title}
+              subtitle={subtitle}
+              className="mb-6 md:mb-8"
+              subtitleClassName="hidden md:block"
+            />
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="grid grid-cols-2 gap-3 md:gap-4 mb-8 max-w-lg"
+              className="hidden md:grid grid-cols-2 gap-3 md:gap-4 mb-8 max-w-lg"
             >
               {capabilities.map((cap) => {
                 const Icon = cap.icon;
@@ -164,6 +173,7 @@ export function ReceptionistDemo({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.3 }}
+              className="hidden md:block"
             >
               {cta}
             </motion.div>
