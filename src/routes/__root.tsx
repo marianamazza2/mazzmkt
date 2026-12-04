@@ -60,7 +60,7 @@ function RootComponent() {
           <main>
             <Outlet />
           </main>
-          {!hidePageCTA && <PageCTA />}
+          {!hidePageCTA && <PageCTA bookCall={pathname.startsWith("/servicios/")} />}
           <Footer />
           <WhatsAppButton />
           <CookieBanner />

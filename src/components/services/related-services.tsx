@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { receptionist } from "@/data/products";
@@ -96,15 +97,40 @@ function Card({ card, data, current }: { card: RelatedCard; data: RelatedData; c
   );
 }
 
+// Móvil: una fila por servicio (nombre, frase y flecha), como «Lo que hacemos» de la home
+function Row({ card, current }: { card: RelatedCard; current: string }) {
+  const { title, link } = cardInfo(card.href);
+  const className = "flex items-center justify-between gap-4 border-t border-light/13 py-5 last:border-b";
+  const content = (
+    <>
+      <span className="flex flex-col gap-1">
+        <span className="font-heading text-[20px] font-bold leading-[1.1] tracking-[-0.025em] text-light">{title}</span>
+        <span className="text-[14px] leading-[1.45] text-[#a1a1a1]">{card.description}</span>
+      </span>
+      <ArrowRight className="h-4 w-4 shrink-0 text-light" strokeWidth={1.5} />
+    </>
+  );
+  return card.href === current ? (
+    <a href="#incluye" className={className}>
+      {content}
+    </a>
+  ) : (
+    <TransitionLink {...link} className={className}>
+      {content}
+    </TransitionLink>
+  );
+}
+
 export function RelatedServices({ number, data, current, location }: { number: string; data: RelatedData; current: string; location: string }) {
   const cards = [...data.cards].sort((a, b) => a.stage - b.stage);
 
   return (
-    <section id="relacionados" className="scroll-mt-20 border-t border-light/13 py-10 md:py-16">
+    <section id="relacionados" className="scroll-mt-20 border-t border-light/13 py-16">
       {/* Cabecera: el titular a la izquierda; a la derecha, qué estás viendo y la explicación */}
-      <div className="grid gap-6 md:grid-cols-[1.35fr_1fr] md:items-end md:gap-16 mb-10 md:mb-14">
-        <SectionHeading number={number} label={data.label} title={data.title} className="" />
-        <div>
+      <div className="grid gap-6 md:grid-cols-[1.35fr_1fr] md:items-end md:gap-16 mb-6 md:mb-14">
+        <SectionHeading number={number} hideNumberOnMobile label={data.label} title={data.title} className="" />
+        {/* «Estás viendo» y la explicación, solo en ordenador: en móvil hablan las filas */}
+        <div className="hidden md:block">
           <p className={`${mono} flex flex-wrap items-center gap-3 text-light/60`} style={{ letterSpacing: "0.12em" }}>
             Estás viendo
             <span className="rounded-full bg-light px-3 py-1 text-dark">{data.viewing}</span>
@@ -118,11 +144,17 @@ export function RelatedServices({ number, data, current, location }: { number: s
       {/* El recorrido: una columna por etapa, con su punto, su línea y su tarjeta */}
       {/* En móvil, las tarjetas son un carrusel que se desliza (la siguiente asoma por el borde);
           en ordenador, cuatro columnas */}
-      <ol className="hide-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 md:mx-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0">
+      <div className="md:hidden">
+        {cards.map((card) => (
+          <Row key={card.stage} card={card} current={current} />
+        ))}
+      </div>
+
+      <ol className="hidden md:grid md:grid-cols-4 md:gap-6">
         {cards.map((card) => {
           const here = card.stage === data.stage;
           return (
-            <li key={card.stage} className="flex w-[82%] shrink-0 snap-start flex-col sm:w-[60%] md:w-auto">
+            <li key={card.stage} className="flex flex-col">
               <div className="flex items-center">
                 <span
                   className={`block h-[11px] w-[11px] shrink-0 rounded-full bg-light ${here ? "ring-4 ring-light/25" : ""}`}
@@ -150,10 +182,12 @@ export function RelatedServices({ number, data, current, location }: { number: s
       </ol>
 
       {/* ¿No sabes qué servicio necesitas? */}
-      <div className="mt-14 md:mt-16 flex flex-col gap-6 rounded-2xl bg-light p-7 md:flex-row md:items-center md:justify-between md:p-10">
+      {/* En móvil, una tarjeta oscura con borde fino y un enlace; en ordenador, la franja clara */}
+      <div className="mt-10 md:mt-16 flex flex-col gap-3 md:gap-6 rounded-2xl border border-light/13 p-6 md:border-0 md:bg-light md:p-10 md:flex-row md:items-center md:justify-between">
         <div>
-          <p className="normal-case text-[20px] md:text-[24px] font-bold leading-[1.1] tracking-[-0.025em] text-dark">¿No sabes qué servicio necesitas?</p>
-          <p className="mt-2 text-body text-dark/70">
+          <p className="normal-case max-md:font-heading text-[18px] md:text-[24px] font-bold leading-[1.1] tracking-[-0.025em] text-light md:text-dark">¿No sabes qué servicio necesitas?</p>
+          <p className="md:hidden mt-2 text-[14px] leading-[1.5] text-[#a1a1a1]">Analiza tu web gratis y en un minuto tendrás un diagnóstico.</p>
+          <p className="hidden md:block mt-2 text-body text-dark/70">
             Puedes <strong className="font-semibold text-dark">comenzar con tu web</strong>. Si ya tienes una, <strong className="font-semibold text-dark">analízala gratis</strong> y en <strong className="font-semibold text-dark">1 minuto</strong> tendrás un <strong className="font-semibold text-dark">diagnóstico</strong> con lo que necesitas mejorar.
           </p>
         </div>
@@ -161,9 +195,10 @@ export function RelatedServices({ number, data, current, location }: { number: s
           <TransitionLink
             to="/auditor"
             onClick={() => trackEvent("cta_click", { location, label: "auditor" })}
-            className="inline-flex items-center justify-center rounded-full bg-dark px-6 py-4 text-[15px] font-semibold text-light transition-opacity hover:opacity-85"
+            className="self-start py-2 font-mono text-[12px] font-semibold uppercase text-light underline decoration-light/30 underline-offset-[6px] tracking-[0.09em] md:self-auto md:inline-flex md:items-center md:justify-center md:rounded-full md:bg-dark md:px-6 md:py-4 md:font-sans md:text-[15px] md:normal-case md:tracking-normal md:no-underline md:transition-opacity md:hover:opacity-85"
           >
-            Analizar mi web gratis
+            <span className="md:hidden">Analizar mi web</span>
+            <span className="hidden md:inline">Analizar mi web gratis</span>
           </TransitionLink>
         </div>
       </div>

@@ -39,6 +39,8 @@ function DesarrolloAMedidaPage() {
       <SEOHead title={seo.title} description={seo.description} jsonLd={jsonLd} />
 
       <PageHero
+        meta={overview.note}
+        stackActions
         crumbs={[{ label: "Servicios", to: "/servicios" }, { label: "Programación a medida" }]}
         title={hero.title}
         subtitle={hero.subtitle}
@@ -47,12 +49,11 @@ function DesarrolloAMedidaPage() {
             <BookCallButton location="a_medida_hero" hero />
             <a
               href="#incluye"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-[40px] border border-light/30 px-4 py-[15px] md:flex-none md:gap-3 md:px-8 text-[13px] font-semibold uppercase text-light transition-colors hover:border-light font-mono"
+              className="self-center inline-flex items-center justify-center gap-3 py-3 font-mono text-[12px] font-semibold uppercase text-light underline decoration-light/30 underline-offset-[6px] md:self-auto md:no-underline md:rounded-[40px] md:border md:border-light/30 md:px-8 md:py-[15px] md:text-[13px] md:transition-colors md:hover:border-light"
               style={{ letterSpacing: "0.09em" }}
             >
-              <span className="md:hidden">VER MÁS</span>
-              <span className="hidden md:inline">QUÉ INCLUYE</span>
-              <ArrowDown className="h-4 w-4" strokeWidth={1.5} />
+              QUÉ INCLUYE
+              <ArrowDown className="hidden md:block h-4 w-4" strokeWidth={1.5} />
             </a>
           </>
         }

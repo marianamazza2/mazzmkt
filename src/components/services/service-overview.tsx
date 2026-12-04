@@ -34,9 +34,9 @@ const titleLabel = `${monoLabel} flex items-center gap-3 text-light`;
 const labelRule = "pb-4 border-b border-light/13";
 const mark = <Molinillo className="h-[0.95em] w-[0.95em]" />;
 
-// En móvil y tablet, cada bloque del cuadro (Para quién es, Incluye, Qué hacemos) es un acordeón
-// cerrado, para que el cuadro ocupe poco. En ordenador se ven siempre abiertos, como antes.
-// El contenido se queda en el HTML aunque esté cerrado, para que Google lo lea igual.
+// En móvil, todo a la vista: sin caja ni acordeones, cada bloque con su etiqueta en mono.
+// En tablet, cada bloque del cuadro (Para quién es, Incluye, Qué hacemos) es un acordeón cerrado.
+// En ordenador se ven siempre abiertos. El contenido cerrado sigue en el HTML, para que Google lo lea igual.
 function OverviewPanel({
   label,
   labelClassName = "",
@@ -56,7 +56,7 @@ function OverviewPanel({
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="lg:hidden flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+        className="hidden md:flex lg:hidden w-full items-center justify-between gap-4 px-5 py-4 text-left"
       >
         <span className={titleLabel} style={{ letterSpacing: "0.13em" }}>
           {mark}
@@ -64,35 +64,38 @@ function OverviewPanel({
         </span>
         <ChevronDown className={`h-4 w-4 shrink-0 text-light transition-transform duration-300 ${open ? "rotate-180" : ""}`} strokeWidth={1.5} />
       </button>
+      <p className={`md:hidden ${monoLabel} mb-4 text-light/60`} style={{ letterSpacing: "0.13em" }}>
+        {label}
+      </p>
       <p className={`hidden lg:flex ${titleLabel} ${labelRule} ${labelClassName}`} style={{ letterSpacing: "0.13em" }}>
         {mark}
         {label}
       </p>
-      <div className={`${open ? "block" : "hidden"} lg:block px-5 pb-5 lg:p-0`}>{children}</div>
+      <div className={`${open ? "block" : "block md:hidden"} lg:block md:px-5 md:pb-5 lg:p-0`}>{children}</div>
     </div>
   );
 }
 
 export function ServiceOverview({ data, location }: { data: ServiceOverviewData; location: string }) {
   return (
-    <section id="incluye" className="scroll-mt-20 pb-10 md:pb-16">
-      <div className="rounded-sm border border-light/13">
+    <section id="incluye" className="scroll-mt-20 border-t border-light/13 py-16 md:border-t-0 md:pt-0">
+      <div className="md:rounded-sm md:border md:border-light/13">
         {/* En móvil: Para quién es, Incluye y Qué hacemos como acordeones, y al final el botón.
             En ordenador: Qué hacemos a la izquierda; a la derecha, para quién es, incluye y el botón */}
-        <div className="grid lg:grid-cols-[1.15fr_1fr]">
+        <div className="grid gap-12 md:gap-0 lg:grid-cols-[1.15fr_1fr]">
           <OverviewPanel
             label={data.itemsLabel ?? "Qué hacemos"}
-            className="order-3 lg:order-1 border-t border-light/13 lg:border-t-0 lg:border-r lg:p-12"
+            className="order-3 lg:order-1 md:border-t md:border-light/13 lg:border-t-0 lg:border-r lg:p-12"
           >
             <ul>
               {data.items.map((item, i) => (
-                <li key={item.verb} className="grid grid-cols-[2rem_1fr] md:grid-cols-[3.5rem_1fr] gap-x-3 md:gap-x-4 border-b border-light/13 last:border-b-0 py-4 first:pt-1 lg:first:pt-8 md:py-8 last:pb-0">
-                  <span className="pt-1 md:pt-2 font-mono text-[12px] md:text-[13px] text-light/50">{String(i + 1).padStart(2, "0")} /</span>
+                <li key={item.verb} className="grid md:grid-cols-[3.5rem_1fr] gap-x-3 md:gap-x-4 border-t md:border-t-0 md:border-b border-light/13 md:last:border-b-0 py-5 md:first:pt-1 lg:first:pt-8 md:py-8 md:last:pb-0">
+                  <span className="hidden md:block pt-1 md:pt-2 font-mono text-[12px] md:text-[13px] text-light/50">{String(i + 1).padStart(2, "0")} /</span>
                   <div>
                     <h3 className="normal-case font-heading text-[20px] md:text-[24px] font-bold leading-[1.1] tracking-[-0.025em] text-light">
                       {item.verb}
                     </h3>
-                    <p className="mt-2 md:mt-3 font-mono text-[11px] md:text-[13px] font-medium uppercase text-light" style={{ letterSpacing: "0.08em" }}>
+                    <p className="hidden md:block mt-2 md:mt-3 font-mono text-[11px] md:text-[13px] font-medium uppercase text-light" style={{ letterSpacing: "0.08em" }}>
                       {item.tags}
                     </p>
                     <p className="mt-2 md:mt-3 max-w-xl text-body text-[#a1a1a1]">{item.description}</p>
@@ -121,17 +124,17 @@ export function ServiceOverview({ data, location }: { data: ServiceOverviewData;
               <OverviewPanel
                 label="Incluye"
                 labelClassName="mb-1"
-                className="order-2 border-t border-light/13 lg:mt-10 lg:pt-8"
+                className="order-2 md:border-t md:border-light/13 lg:mt-10 lg:pt-8"
               >
                 {/* Sin raya encima de la primera fila: la lista va pegada a su etiqueta, como «Para quién es» */}
-                <ul className="grid gap-x-6 sm:grid-cols-2">
+                <ul className="grid grid-cols-2 gap-x-4 md:gap-x-6 border-b border-light/13 md:border-b-0">
                   {data.includes.map((item) => (
                     <li
                       key={item}
-                      className="flex items-center gap-3 border-t border-light/13 first:border-t-0 sm:[&:nth-child(2)]:border-t-0 py-2.5 md:py-3 font-mono text-[11px] md:text-[13px] uppercase text-light/80"
+                      className="flex items-center gap-3 border-t border-light/13 md:first:border-t-0 md:[&:nth-child(2)]:border-t-0 py-3 md:py-3 font-mono text-[11px] md:text-[13px] uppercase text-light/80"
                       style={{ letterSpacing: "0.08em" }}
                     >
-                      <Check className="h-4 w-4 shrink-0 text-light" strokeWidth={1.5} />
+                      <Check className="hidden md:block h-4 w-4 shrink-0 text-light" strokeWidth={1.5} />
                       {item}
                     </li>
                   ))}
@@ -140,8 +143,8 @@ export function ServiceOverview({ data, location }: { data: ServiceOverviewData;
               </OverviewPanel>
             )}
 
-            {/* Al final, el botón y el alcance */}
-            <div className="order-4 border-t border-light/13 p-5 lg:border-t-0 lg:p-0 lg:mt-10">
+            {/* Al final, el botón y el alcance (en móvil ya están en el hero) */}
+            <div className="hidden md:block order-4 border-t border-light/13 p-5 lg:border-t-0 lg:p-0 lg:mt-10">
               <BookCallButton location={location} />
               <p className={`${monoLabel} mt-4 text-light/60`} style={{ letterSpacing: "0.08em" }}>
                 {data.note}

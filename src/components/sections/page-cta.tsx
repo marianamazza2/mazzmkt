@@ -37,7 +37,9 @@ function AnimatedText({
   );
 }
 
-export function PageCTA() {
+// bookCall: en las páginas de servicio, el botón de móvil dice «Reservar llamada»,
+// el mismo con el que empieza la página
+export function PageCTA({ bookCall = false }: { bookCall?: boolean }) {
   return (
     <section className="relative overflow-hidden bg-dark py-16 border-t border-light/10 md:border-t-0 md:py-20">
       <div className="container mx-auto px-5 md:px-6 relative z-10">
@@ -109,9 +111,9 @@ export function PageCTA() {
               to="/contacto"
               className="flex w-full items-center justify-center gap-3 rounded-[40px] border border-light bg-light px-4 py-[15px] text-[13px] font-semibold uppercase text-dark font-mono"
               style={{ letterSpacing: "0.09em" }}
-              onClick={() => trackEvent("cta_click", { location: "page_cta", label: "comenzar" })}
+              onClick={() => trackEvent("cta_click", { location: "page_cta", label: bookCall ? "reservar_llamada" : "comenzar" })}
             >
-              COMENZAR
+              {bookCall ? "RESERVAR LLAMADA" : "COMENZAR"}
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </TransitionLink>
           </motion.div>

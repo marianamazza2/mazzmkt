@@ -17,10 +17,14 @@ type PageHeroProps = {
   size?: "display" | "cta";
   compact?: boolean;
   glow?: boolean;
+  /** Línea en mono bajo el subtítulo, solo en móvil: alcance y plazo («Hasta 5 páginas · 4 a 6 semanas») */
+  meta?: string;
+  /** En móvil, botones apilados: el principal a todo el ancho y el secundario como enlace debajo */
+  stackActions?: boolean;
 };
 
 // Hero tipográfico común a todas las páginas interiores: ruta en mono, titular y subtítulo
-export function PageHero({ crumbs, title, subtitle, actions, heading = "title", size = "display", compact = false, glow = true }: PageHeroProps) {
+export function PageHero({ crumbs, title, subtitle, actions, heading = "title", size = "display", compact = false, glow = true, meta, stackActions = false }: PageHeroProps) {
   const CrumbsTag = heading === "crumbs" ? "h1" : "p";
   const TitleTag = heading === "title" ? "h1" : "p";
 
@@ -77,10 +81,19 @@ export function PageHero({ crumbs, title, subtitle, actions, heading = "title", 
             </motion.p>
           )}
 
+          {meta && (
+            <p
+              style={{ "--enter-y": "20px", "--enter-delay": "0.4s", letterSpacing: "0.08em" } as React.CSSProperties}
+              className="enter md:hidden mt-4 font-mono text-[11px] font-medium uppercase text-light"
+            >
+              {meta}
+            </p>
+          )}
+
           {actions && (
             <div
               style={{ "--enter-y": "20px", "--enter-delay": "0.5s" } as React.CSSProperties}
-              className={`enter flex flex-wrap gap-[10px] md:gap-3 ${compact ? "mt-4 md:mt-5" : "mt-7 md:mt-10"}`}
+              className={`enter flex ${stackActions ? "flex-col items-stretch gap-2 md:flex-row md:flex-wrap" : "flex-wrap gap-[10px]"} md:gap-3 ${compact ? "mt-4 md:mt-5" : "mt-7 md:mt-10"}`}
             >
               {actions}
             </div>
