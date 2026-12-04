@@ -7,7 +7,7 @@ import { SliderDots, useSliderIndex } from "@/components/ui/slider-dots";
 // Proceso de las páginas de servicio, igual en todas: una barra por paso, de gris oscuro a gris claro,
 // y el último en blanco con un check. Debajo de cada barra, el título y la explicación.
 // En ordenador, las barras van en fila (la primera redondeada a la izquierda y la última a la derecha);
-// en móvil, un slider de un paso por pantalla (línea arriba, como «Lo que hacemos» de la home) con puntos. Al entrar en pantalla aparecen de una en una.
+// en móvil, un slider en el que asoma el paso siguiente (línea arriba, como «Lo que hacemos» de la home) con puntos. Al entrar en pantalla aparecen de una en una.
 // Con «reducir movimiento» activado, aparecen ya todas.
 export type ProcessStep = { title: string; description: string };
 
@@ -54,7 +54,7 @@ export function ProcessTimeline({ steps, label = "Cómo trabajamos" }: { steps: 
               initial={{ opacity: 0, y: 8 }}
               animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
               transition={{ duration: reduceMotion ? 0 : 0.35, delay: reduceMotion ? 0 : i * STEP_SECONDS }}
-              className="w-full shrink-0 snap-start border-t border-light/13 pt-5 md:w-auto md:border-t-0 md:pt-0"
+              className="w-[85%] shrink-0 snap-start border-t border-light/13 pt-5 md:w-auto md:border-t-0 md:pt-0"
             >
               {/* La barra (solo en ordenador): número a la izquierda y, en la última, el check a la derecha.
                   En móvil, el número va delante del título */}
