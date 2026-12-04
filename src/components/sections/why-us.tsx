@@ -21,7 +21,7 @@ export function WhyUs() {
           label="Por qué MAZZMKT"
           title="Todo en un mismo lugar"
           subtitle="[[Crear tu marca]], [[lanzar tu web]] y [[automatizar tu negocio]] suele implicar [[tres equipos]], [[tres propuestas]] y [[contar lo mismo desde cero]] a distintas agencias. En mazzmkt [[conocemos tu marca desde el inicio]] y [[la hacemos crecer contigo]]: desde su creación hasta la automatización de tus procesos."
-          className="mb-8 md:mb-12"
+          className="md:mb-12"
         />
 
         {/* Comparación en un bloque blanco compacto: filas cortas, "lo habitual" en gris y MAZZMKT en negro */}
@@ -30,7 +30,7 @@ export function WhyUs() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="rounded-sm bg-light text-dark px-5 py-6 md:px-10 md:py-8"
+          className="hidden md:block rounded-sm bg-light text-dark px-5 py-6 md:px-10 md:py-8"
         >
           <div className="hidden md:grid grid-cols-2 gap-6 pb-3">
             <p className={`${label} text-[#6b6b6b]`} style={{ letterSpacing: "0.13em" }}>

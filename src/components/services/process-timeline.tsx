@@ -38,7 +38,7 @@ export function ProcessTimeline({ steps, label = "Cómo trabajamos" }: { steps: 
       </div>
       <ol
         ref={ref}
-        className="grid gap-8 md:gap-x-1"
+        className="grid md:gap-x-1"
         style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` } as React.CSSProperties}
       >
         {steps.map((step, i) => {
@@ -50,11 +50,12 @@ export function ProcessTimeline({ steps, label = "Cómo trabajamos" }: { steps: 
               initial={{ opacity: 0, y: 8 }}
               animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
               transition={{ duration: reduceMotion ? 0 : 0.35, delay: reduceMotion ? 0 : i * STEP_SECONDS }}
-              className="col-span-full md:col-span-1"
+              className="col-span-full md:col-span-1 border-t border-light/13 py-5 last:pb-0 md:border-t-0 md:py-0"
             >
-              {/* La barra: número a la izquierda y, en la última, el check a la derecha */}
+              {/* La barra (solo en ordenador): número a la izquierda y, en la última, el check a la derecha.
+                  En móvil, el número va delante del título */}
               <div
-                className={`flex h-12 md:h-14 items-center justify-between px-6 font-mono text-[13px] md:text-[14px] rounded-full ${
+                className={`hidden md:flex h-12 md:h-14 items-center justify-between px-6 font-mono text-[13px] md:text-[14px] rounded-full ${
                   isFirst ? "md:rounded-l-full md:rounded-r-sm" : isLast ? "md:rounded-r-full md:rounded-l-sm" : "md:rounded-sm"
                 } ${isLast ? "bg-light text-dark" : "text-light"}`}
                 style={isLast ? undefined : { backgroundColor: barColor(i, steps.length) }}
@@ -62,8 +63,9 @@ export function ProcessTimeline({ steps, label = "Cómo trabajamos" }: { steps: 
                 <span>{String(i + 1).padStart(2, "0")}</span>
                 {isLast && <Check className="h-5 w-5" strokeWidth={2} aria-hidden />}
               </div>
-              <div className="mt-5 md:mt-8 md:pr-4">
+              <div className="md:mt-8 md:pr-4">
                 <h3 className="normal-case mb-2 text-[17px] md:text-[18px] leading-[1.2] tracking-[-0.02em] font-bold text-light">
+                  <span className="md:hidden mr-2 font-mono text-[13px] font-medium text-light/50">{String(i + 1).padStart(2, "0")}</span>
                   {step.title}
                 </h3>
                 <p className="text-[14px] md:text-[15px] leading-[1.55] text-[#a1a1a1]"><Highlighted text={step.description} /></p>

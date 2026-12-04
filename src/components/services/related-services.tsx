@@ -116,11 +116,13 @@ export function RelatedServices({ number, data, current, location }: { number: s
       </div>
 
       {/* El recorrido: una columna por etapa, con su punto, su línea y su tarjeta */}
-      <ol className="grid gap-10 md:grid-cols-4 md:gap-6">
+      {/* En móvil, las tarjetas son un carrusel que se desliza (la siguiente asoma por el borde);
+          en ordenador, cuatro columnas */}
+      <ol className="hide-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 md:mx-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0">
         {cards.map((card) => {
           const here = card.stage === data.stage;
           return (
-            <li key={card.stage} className="flex flex-col">
+            <li key={card.stage} className="flex w-[82%] shrink-0 snap-start flex-col sm:w-[60%] md:w-auto">
               <div className="flex items-center">
                 <span
                   className={`block h-[11px] w-[11px] shrink-0 rounded-full bg-light ${here ? "ring-4 ring-light/25" : ""}`}
@@ -150,7 +152,7 @@ export function RelatedServices({ number, data, current, location }: { number: s
       {/* ¿No sabes qué servicio necesitas? */}
       <div className="mt-14 md:mt-16 flex flex-col gap-6 rounded-2xl bg-light p-7 md:flex-row md:items-center md:justify-between md:p-10">
         <div>
-          <p className="normal-case text-[28px] md:text-[36px] font-bold leading-[1.05] tracking-[-0.045em] text-dark">¿No sabes qué servicio necesitas?</p>
+          <p className="normal-case text-[22px] md:text-[36px] font-bold leading-[1.1] tracking-[-0.04em] text-dark">¿No sabes qué servicio necesitas?</p>
           <p className="mt-2 text-body text-dark/70">
             Puedes <strong className="font-semibold text-dark">comenzar con tu web</strong>. Si ya tienes una, <strong className="font-semibold text-dark">analízala gratis</strong> y en <strong className="font-semibold text-dark">1 minuto</strong> tendrás un <strong className="font-semibold text-dark">diagnóstico</strong> con lo que necesitas mejorar.
           </p>

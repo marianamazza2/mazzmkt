@@ -45,13 +45,14 @@ function DesarrolloWebPage() {
         subtitle={hero.subtitle}
         actions={
           <>
-            <BookCallButton location="web_hero" />
+            <BookCallButton location="web_hero" hero />
             <a
               href="#incluye"
-              className="inline-flex items-center justify-center gap-3 rounded-[40px] border border-light/30 px-6 md:px-8 py-[15px] text-[13px] font-semibold uppercase text-light transition-colors hover:border-light font-mono"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-[40px] border border-light/30 px-4 py-[15px] md:flex-none md:gap-3 md:px-8 text-[13px] font-semibold uppercase text-light transition-colors hover:border-light font-mono"
               style={{ letterSpacing: "0.09em" }}
             >
-              QUÉ INCLUYE
+              <span className="md:hidden">VER MÁS</span>
+              <span className="hidden md:inline">QUÉ INCLUYE</span>
               <ArrowDown className="h-4 w-4" strokeWidth={1.5} />
             </a>
           </>
