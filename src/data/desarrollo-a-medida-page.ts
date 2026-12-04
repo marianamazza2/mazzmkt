@@ -18,7 +18,8 @@ export const seo = {
 };
 
 export const hero = {
-  title: "Programación a medida",
+  // «a medida» siempre junto: que la «a» no quede sola al final de la línea
+  title: "Programación a\u00a0medida",
   subtitle:
     "Si tu negocio funciona con [[Excel]] y a mano, programamos [[la herramienta que te falta]], hecha a la medida de [[cómo trabajas]].",
 };

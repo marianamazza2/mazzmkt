@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown } from "lucide-react";
+import { firstMark } from "@/lib/first-mark";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { PageHero } from "@/components/sections/page-hero";
 import { ServiceOverview } from "@/components/services/service-overview";
@@ -43,7 +44,7 @@ function AutomatizacionPage() {
         stackActions
         crumbs={[{ label: "Servicios", to: "/servicios" }, { label: "Automatización" }]}
         title={hero.title}
-        subtitle={hero.subtitle}
+        subtitle={firstMark(hero.subtitle)}
         actions={
           <>
             <BookCallButton location="automatizacion_hero" hero />
