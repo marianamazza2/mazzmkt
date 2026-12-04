@@ -38,7 +38,7 @@ export function ProcessTimeline({ steps, label = "Cómo trabajamos" }: { steps: 
       </div>
       <ol
         ref={ref}
-        className="hide-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 md:mx-0 md:grid md:gap-x-1 md:gap-y-0 md:overflow-visible md:px-0"
+        className="hide-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 md:mx-0 md:grid md:gap-x-1 md:gap-y-0 md:overflow-visible md:px-0"
         style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` } as React.CSSProperties}
       >
         {steps.map((step, i) => {
@@ -50,7 +50,7 @@ export function ProcessTimeline({ steps, label = "Cómo trabajamos" }: { steps: 
               initial={{ opacity: 0, y: 8 }}
               animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
               transition={{ duration: reduceMotion ? 0 : 0.35, delay: reduceMotion ? 0 : i * STEP_SECONDS }}
-              className="w-[78%] shrink-0 snap-start rounded-sm border border-light/13 p-5 sm:w-[55%] md:w-auto md:rounded-none md:border-0 md:p-0"
+              className="w-[82%] shrink-0 snap-start rounded-2xl border border-light/10 bg-[#141414] p-6 sm:w-[60%] md:w-auto md:rounded-none md:border-0 md:bg-transparent md:p-0"
             >
               {/* La barra (solo en ordenador): número a la izquierda y, en la última, el check a la derecha.
                   En móvil, el número va delante del título */}
@@ -64,7 +64,7 @@ export function ProcessTimeline({ steps, label = "Cómo trabajamos" }: { steps: 
                 {isLast && <Check className="h-5 w-5" strokeWidth={2} aria-hidden />}
               </div>
               <div className="md:mt-8 md:pr-4">
-                <h3 className="normal-case mb-2 text-[20px] md:text-[24px] leading-[1.1] tracking-[-0.025em] font-bold text-light">
+                <h3 className="normal-case mb-3 text-[20px] md:text-[24px] leading-[1.1] tracking-[-0.025em] font-bold text-light">
                   <span className="md:hidden mr-2 font-mono text-[14px] font-medium text-light/50">{String(i + 1).padStart(2, "0")}</span>
                   {step.title}
                 </h3>
