@@ -44,13 +44,13 @@ function ServiciosPage() {
   return (
     <>
       <SEOHead
-        title="Servicios | MAZZMKT"
+        title="Servicios de diseño web, branding y automatización | MAZZMKT"
         description="Branding, webs, web apps, e-commerce, automatización e IA. Diseñamos, programamos y automatizamos tu negocio digital con código real."
       />
 
       <PageHero
         crumbs={[{ label: "Servicios" }]}
-        title="Lo que hacemos"
+        title="Servicios digitales"
         subtitle={
           <>
             Diseñamos, programamos y automatizamos tu negocio digital. Te acompañamos de punta a punta:{" "}

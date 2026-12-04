@@ -42,9 +42,12 @@ function OverviewPanel({
   label,
   labelClassName = "",
   className = "",
+  heading = false,
   children,
 }: {
   label: string;
+  /** La etiqueta es el titular (h2) de la lista que va debajo */
+  heading?: boolean;
   /** Espacio bajo la etiqueta en ordenador */
   labelClassName?: string;
   className?: string;
@@ -65,13 +68,26 @@ function OverviewPanel({
         </span>
         <ChevronDown className={`h-4 w-4 shrink-0 text-light transition-transform duration-300 ${open ? "rotate-180" : ""}`} strokeWidth={1.5} />
       </button>
-      <p className={`md:hidden ${monoLabel} mb-4 text-light/60`} style={{ letterSpacing: "0.13em" }}>
-        {label}
-      </p>
-      <p className={`hidden lg:flex ${titleLabel} ${labelRule} ${labelClassName}`} style={{ letterSpacing: "0.13em" }}>
-        {mark}
-        {label}
-      </p>
+      {heading ? (
+        // Una sola etiqueta para móvil y ordenador, para que el h2 no se repita en el HTML
+        <h2
+          className={`${monoLabel} mb-4 text-light/60 md:hidden lg:mb-0 lg:flex lg:items-center lg:gap-3 lg:text-light lg:pb-4 lg:border-b lg:border-light/13 ${labelClassName}`}
+          style={{ letterSpacing: "0.13em" }}
+        >
+          <span className="hidden lg:contents">{mark}</span>
+          {label}
+        </h2>
+      ) : (
+        <>
+          <p className={`md:hidden ${monoLabel} mb-4 text-light/60`} style={{ letterSpacing: "0.13em" }}>
+            {label}
+          </p>
+          <p className={`hidden lg:flex ${titleLabel} ${labelRule} ${labelClassName}`} style={{ letterSpacing: "0.13em" }}>
+            {mark}
+            {label}
+          </p>
+        </>
+      )}
       <div className={`${open ? "block" : "block md:hidden"} lg:block md:px-5 md:pb-5 lg:p-0`}>{children}</div>
     </div>
   );
@@ -86,6 +102,7 @@ export function ServiceOverview({ data, location }: { data: ServiceOverviewData;
         <div className="grid gap-12 md:gap-0 lg:grid-cols-[1.15fr_1fr]">
           <OverviewPanel
             label={data.itemsLabel ?? "Qué hacemos"}
+            heading
             className="order-3 lg:order-1 md:border-t md:border-light/13 lg:border-t-0 lg:border-r lg:p-12"
           >
             <ul>

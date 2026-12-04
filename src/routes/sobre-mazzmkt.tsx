@@ -90,7 +90,6 @@ function SobreMiPage() {
       />
 
       <PageHero
-        heading="crumbs"
         crumbs={[{ label: "Sobre MAZZMKT" }]}
         title={<>Humano<br />y digital</>}
         subtitle="Llegas sin marca y te vas con una identidad que te representa, una web que no se parece a ninguna otra y un negocio que funciona solo."

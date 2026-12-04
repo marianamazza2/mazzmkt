@@ -50,12 +50,11 @@ function ContactoPage() {
   return (
     <>
       <SEOHead
-        title="Contacto | MAZZMKT"
+        title="Contacto: pide presupuesto para tu web o marca | MAZZMKT"
         description="Hablemos de tu proyecto. Webs, marcas, apps o automatización. Cuéntanos qué necesitas y te proponemos una solución a medida."
       />
 
       <PageHero
-        heading="crumbs"
         crumbs={[{ label: "Contacto" }]}
         title={<>Hablemos<br />de tu proyecto</>}
         subtitle="Cuéntanos dónde está tu marca, qué necesitas mover y qué resultado quieres conseguir."

@@ -15,6 +15,7 @@ export function ProjectTile({
   revealOnScroll = true,
   aspectClassName,
   eager = false,
+  headingLevel = 3,
 }: {
   project: Project;
   index: number;
@@ -26,7 +27,10 @@ export function ProjectTile({
   aspectClassName?: string;
   /** Imagen visible al cargar la página: se pide enseguida y con prioridad; las demás, al acercarse */
   eager?: boolean;
+  /** h2 donde la tarjeta cuelga directamente del h1 (/proyectos); h3 bajo una sección (home) */
+  headingLevel?: 2 | 3;
 }) {
+  const Name = headingLevel === 2 ? "h2" : "h3";
   const isOwnProject = project.client.toLowerCase().startsWith("proyecto propio");
   const imageRef = useRef<HTMLDivElement>(null);
   // La tarjeta flotante aparece cuando el proyecto llega al centro de la pantalla
@@ -120,9 +124,9 @@ export function ProjectTile({
           <Isotipo className="absolute bottom-4 right-4 h-[26px] w-[28px] text-light/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]" />
         </div>
         <div className="flex flex-col gap-1 pt-3 md:flex-row md:items-baseline md:justify-between md:gap-4 md:pt-4">
-          <h3 className="normal-case text-[18px] md:text-[20px] font-bold tracking-[-0.025em] text-light">
+          <Name className="normal-case text-[18px] md:text-[20px] font-bold tracking-[-0.025em] text-light">
             {project.title}
-          </h3>
+          </Name>
           <span className="font-mono text-[11px] md:text-[12px] uppercase tracking-[0.1em] text-left text-light/50 transition-colors group-hover:text-light md:text-right">
             {project.category}
             {!isOwnProject && ` · ${project.client}`}

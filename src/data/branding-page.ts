@@ -15,7 +15,7 @@ export const seo = {
 };
 
 export const hero = {
-  title: "Branding",
+  title: "Branding e identidad de marca",
   subtitle:
     "Captamos la [[esencia de tu marca]], creamos su [[estrategia]] y le damos una [[identidad propia]]: una personalidad que se reconoce y se recuerda, mucho más que un logo.",
 };

@@ -15,7 +15,7 @@ export const seo = {
 };
 
 export const hero = {
-  title: "Automatización",
+  title: "Automatización de procesos",
   subtitle:
     "Que tus herramientas [[hablen entre sí]] y lo que hoy haces a mano [[suceda solo]]: menos copiar y pegar, y más [[tiempo para tu negocio]].",
 };

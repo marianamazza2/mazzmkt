@@ -16,7 +16,7 @@ export const seo = {
 };
 
 export const hero = {
-  title: "Landing pages",
+  title: "Landing pages a\u00a0medida",
   subtitle:
     "Una sola página, con [[un mensaje claro]] y [[un solo botón]]: pensada para que quien llega desde tus anuncios [[te escriba]] o [[reserve]].",
 };

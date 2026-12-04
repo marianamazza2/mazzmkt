@@ -18,6 +18,10 @@ export interface Project {
   client: string;
   category: string;
   description: string;
+  /** Título para Google y redes (sin « | MAZZMKT»): nombre + trabajo + sector */
+  seoTitle?: string;
+  /** Descripción para Google si la visible pasa de 160 caracteres */
+  seoDescription?: string;
   about?: string;
   work?: string[];
   image: string;

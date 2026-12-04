@@ -13,6 +13,7 @@ export function SectionHeading({
   titleSize = "text-section-title",
   subtitleClassName = "",
   hideNumberOnMobile = false,
+  duplicate = false,
 }: {
   number?: string;
   label: string;
@@ -29,7 +30,10 @@ export function SectionHeading({
   subtitleClassName?: string;
   /** Oculta el «01 /» en móvil (la home lo quita para reducir ruido) */
   hideNumberOnMobile?: boolean;
+  /** Copia del mismo bloque para otra pantalla (móvil/escritorio): el titular no se repite como h2 en el HTML */
+  duplicate?: boolean;
 }) {
+  const Title = duplicate ? "p" : "h2";
   const muted = onLight ? "text-[#6b6b6b]" : "text-light/60";
 
   return (
@@ -51,9 +55,11 @@ export function SectionHeading({
         )}
         {label}
       </p>
-      <h2 className={`normal-case font-heading ${titleSize} font-bold leading-[1] md:leading-[0.92] tracking-[-0.04em] md:tracking-[-0.045em] ${onLight ? "text-dark" : "text-light"}`}>
+      <Title
+        {...(duplicate && { role: "heading", "aria-level": 2 })}
+        className={`normal-case font-heading ${titleSize} font-bold leading-[1] md:leading-[0.92] tracking-[-0.04em] md:tracking-[-0.045em] ${onLight ? "text-dark" : "text-light"}`}>
         {title}
-      </h2>
+      </Title>
       {subtitle &&
         (typeof subtitle === "string" && subtitle.includes("[[") ? (
           // Las [[frases]] se subrayan solas al entrar en pantalla

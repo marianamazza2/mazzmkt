@@ -386,7 +386,7 @@ function FAQsPage() {
   return (
     <>
       <SEOHead
-        title="FAQs - Preguntas Frecuentes | MAZZMKT"
+        title="Preguntas frecuentes sobre webs, branding y Tiqsi | MAZZMKT"
         description="Preguntas frecuentes sobre desarrollo web con código real, branding, web apps, automatización, IA y marketing digital en Barcelona."
         jsonLd={faqSchema}
       />

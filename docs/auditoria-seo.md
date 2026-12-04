@@ -227,7 +227,22 @@ Resultado: FAQs pasa de 292 a 2.671 palabras visibles para Google; cada ficha de
 Prompt:
 > Aplica las fases críticas de `docs/auditoria-seo.md`: puntos 1, 2 y 3. Acordeones de FAQs y proyectos con el contenido siempre en el HTML; título y descripción de la home con «Soluciones digitales»; imágenes con lazy, fetchPriority en la primera y width/height reales. Compila y comprueba con grep que se cumplen los criterios de «Cuándo está hecho».
 
-### Fase 2: jerarquía y fichas (unas 3 horas)
+### Fase 2: jerarquía y fichas ✅ Hecha el 4 de diciembre (sin publicar)
+
+Hecho:
+- Las migas ya no son H1 en ninguna página; el H1 es siempre el titular grande.
+- H1 nuevos: Servicios digitales · Branding e identidad de marca · Landing pages a medida · Publicidad en Google y Meta · Aplicaciones web a medida · Automatización de procesos · Nuestros proyectos. Contacto, Sobre MAZZMKT, Desarrollo web, FAQs, Tiqsi y auditor se quedan como estaban.
+- Home: el bloque de Tiqsi ya no repite H2 y H3. El cierre «Hagamos crecer tus ideas» deja de ser H2 en todas las páginas.
+- Servicios: la lista «Qué hacemos» tiene su H2 (antes sus H3 colgaban de «¿Qué es…?»).
+- /proyectos: los nombres de los proyectos pasan a H2.
+- Fichas: título con trabajo y sector, descripción para El Calambrito, Encuentra tu libro y TrainX ajustadas a 160, imagen social = portada, schema con la URL de la ficha, y etiquetas de servicio que enlazan a su página.
+
+Te toca a ti:
+- Revisar la descripción nueva de El Calambrito en `src/data/projects.ts` (la escribí sin datos del proyecto).
+- Decidir si los servicios enlazan a proyectos de ejemplo (sería una sección nueva en cada página de servicio).
+
+Pendiente para la fase 4: agrupar las FAQs por categoría (depende de qué categorías se queden).
+
 
 Prompt:
 > Aplica los puntos 5, 6 y 7 de `docs/auditoria-seo.md`: H1 propuestos, migas fuera del H1, jerarquía de H corregida, títulos y descripciones de proyectos, imagen social por proyecto y enlaces entre proyectos y servicios. Enséñame los H1 nuevos antes de publicar.

@@ -7,6 +7,20 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { PageHero } from "@/components/sections/page-hero";
 import { Molinillo } from "@/components/brand/molinillo";
 import { imageSize } from "@/lib/image-size";
+import { TransitionLink } from "@/components/transition/transition-link";
+
+// Cada etiqueta de servicio del proyecto enlaza a la página del servicio que la cubre
+const serviceLinks: Record<string, string> = {
+  "Diseño Web": "/servicios/desarrollo-web",
+  "Desarrollo Web": "/servicios/desarrollo-web",
+  "UX/UI": "/servicios/desarrollo-web",
+  "Copywriting": "/servicios/desarrollo-web",
+  "Estrategia de Marca": "/servicios/branding",
+  "Identidad Visual": "/servicios/branding",
+  "Branding Digital": "/servicios/branding",
+  "Dirección Creativa": "/servicios/branding",
+  "Inteligencia Artificial": "/servicios/automatizacion",
+};
 
 export const Route = createFileRoute("/proyectos/$slug")({
   loader: ({ params }) => {
@@ -68,15 +82,18 @@ function ProjectPage() {
       url: "https://www.mazzmkt.com",
     },
     ...(project.image && { image: `https://www.mazzmkt.com${project.image}` }),
-    ...(project.url && { url: project.url }),
+    // La ficha es la página de esta obra; la web del cliente va aparte
+    url: `https://www.mazzmkt.com/proyectos/${project.slug}`,
+    ...(project.url && !project.urlDisabled && { sameAs: project.url }),
     keywords: project.services.join(", "),
   };
 
   return (
     <>
       <SEOHead
-        title={`${project.title} | MAZZMKT`}
-        description={project.description}
+        title={`${project.seoTitle ?? project.title} | MAZZMKT`}
+        description={project.seoDescription ?? project.description}
+        image={project.image ? `https://www.mazzmkt.com${project.image}` : undefined}
         jsonLd={projectSchema}
       />
 
@@ -105,11 +122,20 @@ function ProjectPage() {
                     <Molinillo className="ml-2 inline-block h-[0.7em] w-[0.7em] align-baseline" />
                   </p>
                   <div className="flex flex-wrap gap-2">
-                    {project.services.map((service) => (
-                      <span key={service} className="rounded-full border border-light px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.09em] text-light">
-                        {service}
-                      </span>
-                    ))}
+                    {project.services.map((service) => {
+                      const tag = "rounded-full border border-light px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.09em] text-light";
+                      // Una web app es programación a medida, no una web
+                      const href = project.category === "WebApp" && service === "Desarrollo Web" ? "/servicios/desarrollo-a-medida" : serviceLinks[service];
+                      return href ? (
+                        <TransitionLink key={service} to={href} className={`${tag} transition-colors hover:bg-light hover:text-dark`}>
+                          {service}
+                        </TransitionLink>
+                      ) : (
+                        <span key={service} className={tag}>
+                          {service}
+                        </span>
+                      );
+                    })}
                   </div>
                 </div>
                 {project.url && !project.urlDisabled && (
