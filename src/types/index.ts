@@ -26,6 +26,8 @@ export interface Project {
   work?: string[];
   image: string;
   images?: string[];
+  /** Texto alternativo de cada imagen de la galería, por nombre de archivo (qué se ve + proyecto) */
+  imageAlts?: Record<string, string>;
   results: {
     metric: string;
     value: string;

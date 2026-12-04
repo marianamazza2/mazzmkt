@@ -39,6 +39,9 @@ function ProjectPage() {
   const [openDetail, setOpenDetail] = useState<string | null>(null);
   const touchStartX = useRef(0);
   const images = project.images ?? [];
+  // Texto alternativo propio de cada imagen (data/projects.ts); si falta, nombre del proyecto y número
+  const altFor = (src: string, index: number) =>
+    project.imageAlts?.[src.split("/").pop() ?? ""] ?? `${project.title}, imagen ${index + 1}`;
 
   const openSlider = (index: number) => {
     setSliderIndex(index);
@@ -204,7 +207,7 @@ function ProjectPage() {
                 >
                   <img
                     src={src}
-                    alt={`${project.title}, imagen ${index + 1}`}
+                    alt={altFor(src, index)}
                     {...imageSize(src)}
                     // Las dos primeras se ven al entrar; las demás se piden al acercarse
                     loading={index < 2 ? "eager" : "lazy"}
@@ -279,7 +282,7 @@ function ProjectPage() {
                   <motion.img
                     key={sliderIndex}
                     src={images[sliderIndex]}
-                    alt={`${project.title}, imagen ${sliderIndex + 1}`}
+                    alt={altFor(images[sliderIndex], sliderIndex)}
                     className="block max-h-[80vh] max-w-[calc(100vw-8rem)] w-auto h-auto rounded-sm"
                     initial={{ opacity: 0, x: 40 }}
                     animate={{ opacity: 1, x: 0 }}

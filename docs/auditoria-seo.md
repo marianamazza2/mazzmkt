@@ -247,7 +247,17 @@ Pendiente para la fase 4: agrupar las FAQs por categoría (depende de qué categ
 Prompt:
 > Aplica los puntos 5, 6 y 7 de `docs/auditoria-seo.md`: H1 propuestos, migas fuera del H1, jerarquía de H corregida, títulos y descripciones de proyectos, imagen social por proyecto y enlaces entre proyectos y servicios. Enséñame los H1 nuevos antes de publicar.
 
-### Fase 3: imágenes (necesita tu revisión)
+### Fase 3: imágenes ✅ Hecha el 4 de diciembre (sin publicar)
+
+Hecho:
+- 167 textos alternativos propios, uno por imagen de las galerías, escritos mirando cada imagen (`imageAlts` en `src/data/projects.ts`).
+- 20 archivos renombrados sin espacios, «·», tildes ni «@3x» (Group Casas y Laura Serafini).
+- Gallego Prada: `010.webp` pasa a `10.webp` (antes salía la segunda de la galería; ahora la última) y baja de 2,9 MB a 100 KB; `06`, `07` y `09` también reducidas.
+- Borradas cuatro imágenes que no usaba ninguna página. La carpeta de imágenes pasa de 24 MB a 19 MB.
+- El Calambrito: descripción y título corregidos tras ver las imágenes (cantina mexicana, redes sociales).
+
+Te toca a ti: repasar los textos alternativos en `src/data/projects.ts` y cambiar los que no describan bien la imagen.
+
 
 Prompt:
 > Aplica los puntos 4 y 8 de `docs/auditoria-seo.md`: renombra las imágenes con espacios, comprime gallego-prada/010.webp y propón un alt para cada imagen de las galerías en `src/data/projects.ts`. Mira cada imagen antes de escribir su alt.
