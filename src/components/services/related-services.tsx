@@ -145,9 +145,12 @@ export function RelatedServices({ number, data, current, location }: { number: s
       {/* En móvil, las tarjetas son un carrusel que se desliza (la siguiente asoma por el borde);
           en ordenador, cuatro columnas */}
       <div className="md:hidden">
-        {cards.map((card) => (
-          <Row key={card.stage} card={card} current={current} />
-        ))}
+        {/* Sin la propia página: en Tiqsi no tiene sentido sugerir Tiqsi */}
+        {cards
+          .filter((card) => card.href !== current)
+          .map((card) => (
+            <Row key={card.stage} card={card} current={current} />
+          ))}
       </div>
 
       <ol className="hidden md:grid md:grid-cols-4 md:gap-6">

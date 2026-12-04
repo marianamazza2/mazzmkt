@@ -54,18 +54,21 @@ export const overview: ServiceOverviewData = {
     {
       verb: "Responde",
       tags: "Precios | Horarios | Tratamientos | Cuidados",
+      short: "Precios, horarios, tratamientos y cuidados, a partir de tus documentos.",
       description:
         "Precios, servicios, horarios, dirección o cómo cancelar. También cómo es un tratamiento y sus cuidados, a partir de tus documentos: tu carta en PDF o la foto de un folleto.",
     },
     {
       verb: "Da cita",
       tags: "Huecos reales | Email | Cambios",
+      short: "Solo en huecos reales, y confirma por email.",
       description:
         "Solo en huecos reales, con el horario de cada profesional, festivos y márgenes entre citas. Confirma por email y cambia o cancela con un código que llega al email de quien reservó.",
     },
     {
       verb: "Pasa al equipo",
       tags: "Salud | Hablar con una persona",
+      short: "Preguntas de salud o quien quiera hablar con una persona.",
       description:
         "Las preguntas de salud, o cuando alguien quiere hablar con una persona, van a tu equipo. No da consejo médico ni promete resultados.",
     },

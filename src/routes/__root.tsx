@@ -45,7 +45,10 @@ const organizationSchema = {
 
 function RootComponent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const hidePageCTA = pathname === "/productos/recepcionista-ia" || pathname === "/auditor";
+  const hidePageCTA = pathname === "/auditor";
+  // En Tiqsi, el cierre solo en móvil (en ordenador la página se queda como estaba, sin cierre)
+  const pageCTAMobileOnly = pathname === "/productos/recepcionista-ia";
+  const bookCallCTA = pathname.startsWith("/servicios/") || pathname.startsWith("/productos/");
 
   return (
     <>
@@ -60,7 +63,11 @@ function RootComponent() {
           <main>
             <Outlet />
           </main>
-          {!hidePageCTA && <PageCTA bookCall={pathname.startsWith("/servicios/")} />}
+          {!hidePageCTA && <PageCTA
+              bookCall={bookCallCTA}
+              mobileOnly={pageCTAMobileOnly}
+              lines={pageCTAMobileOnly ? ["¿Lo vemos", "funcionando en", "tu negocio?"] : undefined}
+            />}
           <Footer />
           <WhatsAppButton />
           <CookieBanner />

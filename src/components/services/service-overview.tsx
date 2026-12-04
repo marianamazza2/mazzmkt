@@ -12,7 +12,8 @@ export type ServiceOverviewData = {
   audience: string;
   /** Línea en mono bajo el botón: alcance y plazo (sin precio) */
   note: string;
-  items: { verb: string; tags: string; description: string }[];
+  /** `short`: versión de una línea para móvil (si no hay, se ve la descripción entera) */
+  items: { verb: string; tags: string; description: string; short?: string }[];
   /** Lo que incluye, a la derecha bajo «Para quién es» */
   includes?: string[];
   /** Una línea bajo lo que incluye: extras que van aparte en la propuesta */
@@ -98,7 +99,8 @@ export function ServiceOverview({ data, location }: { data: ServiceOverviewData;
                     <p className="hidden md:block mt-2 md:mt-3 font-mono text-[11px] md:text-[13px] font-medium uppercase text-light" style={{ letterSpacing: "0.08em" }}>
                       {item.tags}
                     </p>
-                    <p className="mt-2 md:mt-3 max-w-xl text-body text-[#a1a1a1]">{item.description}</p>
+                    {item.short && <p className="md:hidden mt-1.5 text-[14px] leading-[1.5] text-[#a1a1a1]">{item.short}</p>}
+                    <p className={`${item.short ? "hidden md:block" : ""} mt-2 md:mt-3 max-w-xl text-body text-[#a1a1a1]`}>{item.description}</p>
                   </div>
                 </li>
               ))}
@@ -127,7 +129,8 @@ export function ServiceOverview({ data, location }: { data: ServiceOverviewData;
                 className="order-2 md:border-t md:border-light/13 lg:mt-10 lg:pt-8"
               >
                 {/* Sin raya encima de la primera fila: la lista va pegada a su etiqueta, como «Para quién es» */}
-                <ul className="grid grid-cols-2 gap-x-4 md:gap-x-6 border-b border-light/13 md:border-b-0">
+                {/* En móvil, una sola columna: en dos, las etiquetas largas se parten y quedan descuadradas */}
+                <ul className="grid gap-x-6 sm:grid-cols-2 border-b border-light/13 md:border-b-0">
                   {data.includes.map((item) => (
                     <li
                       key={item}
