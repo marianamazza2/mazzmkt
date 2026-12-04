@@ -11,6 +11,7 @@ export function SectionHeading({
   onLight = false,
   brightLabel = false,
   titleSize = "text-section-title",
+  subtitleClassName = "",
 }: {
   number?: string;
   label: string;
@@ -23,6 +24,8 @@ export function SectionHeading({
   brightLabel?: boolean;
   /** Tamaño del titular, por si la sección necesita uno distinto */
   titleSize?: string;
+  /** Clases extra del subtítulo (p. ej. el desvanecido del «Ver más» en móvil) */
+  subtitleClassName?: string;
 }) {
   const muted = onLight ? "text-[#6b6b6b]" : "text-light/60";
 
@@ -55,12 +58,12 @@ export function SectionHeading({
             initial="hidden"
             whileInView="shown"
             viewport={{ once: true, amount: 0.8 }}
-            className={`text-body ${muted} mt-3 md:mt-6 max-w-2xl lg:max-w-[60rem]`}
+            className={`text-body ${muted} mt-3 md:mt-6 max-w-2xl lg:max-w-[60rem] ${subtitleClassName}`}
           >
             <Marks text={subtitle} />
           </motion.p>
         ) : (
-          <p className={`text-body ${muted} mt-3 md:mt-6 max-w-2xl lg:max-w-[60rem]`}>{subtitle}</p>
+          <p className={`text-body ${muted} mt-3 md:mt-6 max-w-2xl lg:max-w-[60rem] ${subtitleClassName}`}>{subtitle}</p>
         ))}
     </motion.div>
   );

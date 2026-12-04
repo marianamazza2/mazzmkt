@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
+import { ReadMoreButton } from "@/components/ui/read-more-button";
 import { SectionHeading } from "@/components/sections/section-heading";
 
 // Home · 02 Por qué MAZZMKT: el diferencial, todo el recorrido con un solo estudio.
@@ -13,6 +15,8 @@ const comparison = [
 const label = "font-mono text-[11px] md:text-[13px] font-medium uppercase";
 
 export function WhyUs() {
+  // En móvil el texto se recorta a sus primeras líneas (desvanecidas) con un «Ver más»
+  const [expanded, setExpanded] = useState(false);
   return (
     <section className="bg-dark pt-12 pb-10 md:pt-30 md:pb-18">
       <div className="container mx-auto px-5 md:px-6">
@@ -22,7 +26,9 @@ export function WhyUs() {
           title="Todo en un mismo lugar"
           subtitle="[[Crear tu marca]], [[lanzar tu web]] y [[automatizar tu negocio]] suele implicar [[tres equipos]], [[tres propuestas]] y [[contar lo mismo desde cero]] a distintas agencias. En mazzmkt [[conocemos tu marca desde el inicio]] y [[la hacemos crecer contigo]]: desde su creación hasta la automatización de tus procesos."
           className="md:mb-12"
+          subtitleClassName={expanded ? "" : "fade-clamp"}
         />
+        <ReadMoreButton expanded={expanded} onToggle={() => setExpanded((v) => !v)} />
 
         {/* Comparación en un bloque blanco compacto: filas cortas, "lo habitual" en gris y MAZZMKT en negro */}
         <motion.div

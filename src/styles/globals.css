@@ -191,6 +191,21 @@
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  /* «Ver más» en móvil: el final del párrafo se desvanece (las últimas líneas) */
+  @media (max-width: 767px) {
+    .fade-tail {
+      -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 4.8em), rgba(0, 0, 0, 0.12));
+      mask-image: linear-gradient(to bottom, #000 calc(100% - 4.8em), rgba(0, 0, 0, 0.12));
+    }
+    /* Igual, pero recortando un párrafo largo a sus primeras líneas */
+    .fade-clamp {
+      max-height: 8em;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.08));
+      mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.08));
+    }
+  }
 }
 
 @layer utilities {
