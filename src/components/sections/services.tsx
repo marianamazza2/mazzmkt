@@ -7,7 +7,7 @@ import { serviceGroups } from "@/data/services";
 import type { ServiceGroup } from "@/types";
 
 // Home · 01 Lo que hacemos: el recorrido de punta a punta en tres pasos (marca → web → automatización).
-// Tres pasos en columnas.
+// Tres pasos en columnas (en móvil, un slider horizontal).
 // Los títulos son los mismos que en /servicios (group.title), para que las dos páginas hablen igual.
 const journey: Record<ServiceGroup["id"], { text: string }> = {
   disenamos: {
@@ -32,8 +32,14 @@ function JourneyStep({ group, index }: { group: ServiceGroup; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
+      className="w-[82%] shrink-0 snap-start sm:w-[60%] md:w-auto"
     >
-      <TransitionLink to="/servicios" hash={group.id} className="group block border-t border-light/13 pt-5 md:pt-6">
+      {/* En móvil, tarjeta de un slider (como las de los servicios); en ordenador, columna con línea arriba */}
+      <TransitionLink
+        to="/servicios"
+        hash={group.id}
+        className="group block h-full rounded-2xl border border-light/10 bg-[#141414] p-6 md:rounded-none md:border-x-0 md:border-b-0 md:border-t md:border-light/13 md:bg-transparent md:p-0 md:pt-6"
+      >
         <span className="block font-mono text-[13px] text-light">
           {String(index + 1).padStart(2, "0")} /{" "}
           <span className="uppercase" style={{ letterSpacing: "0.08em" }}>
@@ -75,7 +81,7 @@ export function Services() {
 
         </div>
 
-        <div className="grid gap-8 md:grid-cols-3 md:gap-6">
+        <div className="hide-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
           {serviceGroups.map((group, index) => (
             <JourneyStep key={group.id} group={group} index={index} />
           ))}

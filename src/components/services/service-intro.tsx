@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
 import { SectionHeading } from "@/components/sections/section-heading";
+import { ReadMoreButton } from "@/components/ui/read-more-button";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { Marks } from "@/components/ui/underline-mark";
 import { getServicePage, linkProps } from "@/data/service-pages";
@@ -37,15 +37,16 @@ export function ServiceIntro({
   const hasMore = Boolean(note || parts);
   return (
     <section id={id} className="scroll-mt-20 border-t border-light/13 py-10 md:py-16">
-      <SectionHeading number={number} label={label} title={title} subtitle={subtitle} className="" />
-      {/* Cerrado (solo móvil): se ve el comienzo del texto, que se desvanece hacia el «Ver más» */}
-      <div
-        className={
-          hasMore && !expanded
-            ? "max-md:max-h-[7rem] max-md:overflow-hidden max-md:[mask-image:linear-gradient(to_bottom,black_15%,transparent_95%)]"
-            : undefined
-        }
-      >
+      <SectionHeading
+        number={number}
+        label={label}
+        title={title}
+        subtitle={subtitle}
+        className=""
+        subtitleClassName={hasMore && !expanded ? "fade-tail" : ""}
+      />
+      {/* Cerrado (solo móvil): el primer párrafo se desvanece al final y el resto espera tras «Ver más» */}
+      <div className={`${expanded ? "block" : "hidden"} md:block`}>
       {note && (
         <motion.p
           initial="hidden"
@@ -93,18 +94,7 @@ export function ServiceIntro({
         </ol>
       )}
       </div>
-      {hasMore && (
-        <button
-          type="button"
-          onClick={() => setExpanded((v) => !v)}
-          aria-expanded={expanded}
-          className="md:hidden mt-3 inline-flex items-center gap-2 rounded-full border border-light/30 px-4 py-2.5 font-mono text-[12px] font-medium uppercase text-light"
-          style={{ letterSpacing: "0.09em" }}
-        >
-          {expanded ? "Ver menos" : "Ver más"}
-          <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} strokeWidth={1.5} />
-        </button>
-      )}
+      {hasMore && <ReadMoreButton expanded={expanded} onToggle={() => setExpanded((v) => !v)} />}
     </section>
   );
 }

@@ -98,7 +98,7 @@ export function Projects() {
         >
           {slides.map((project, index) => (
             <div key={project.id} className="snap-start shrink-0 w-[80%] sm:w-[58%] lg:w-[46%]">
-              <ProjectTile project={project} index={index} revealOnScroll={false} aspectClassName="aspect-[3/2] md:aspect-[3/2]" />
+              <ProjectTile project={project} index={index} revealOnScroll={false} aspectClassName="aspect-[5/4] md:aspect-[3/2]" />
             </div>
           ))}
           {/* Hueco final para que la última tarjeta pueda quedar alineada a la izquierda */}
