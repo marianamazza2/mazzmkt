@@ -1,14 +1,14 @@
-import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { SectionHeading } from "@/components/sections/section-heading";
+import { SliderDots, useSliderIndex } from "@/components/ui/slider-dots";
 import { Mark } from "@/components/ui/underline-mark";
 import { serviceGroups } from "@/data/services";
 import type { ServiceGroup } from "@/types";
 
 // Home · 01 Lo que hacemos: el recorrido de punta a punta en tres pasos (marca → web → automatización).
-// Tres pasos en columnas (en móvil, un slider horizontal con puntos).
+// Tres pasos en columnas (en móvil, un slider de un paso por pantalla con puntos).
 // Los títulos son los mismos que en /servicios (group.title), para que las dos páginas hablen igual.
 const journey: Record<ServiceGroup["id"], { text: string }> = {
   disenamos: {
@@ -29,7 +29,7 @@ function JourneyStep({ group, index }: { group: ServiceGroup; index: number }) {
 
   return (
     // Sin animación propia: si cada columna entrara al verse, en el slider de móvil subirían y bajarían al deslizar
-    <div className="w-[82%] shrink-0 snap-start sm:w-[60%] md:w-auto">
+    <div data-slide className="w-full shrink-0 snap-start md:w-auto">
       <TransitionLink to="/servicios" hash={group.id} className="group block border-t border-light/13 pt-5 md:pt-6">
         <span className="block font-mono text-[13px] text-light">
           {String(index + 1).padStart(2, "0")} /{" "}
@@ -52,16 +52,7 @@ function JourneyStep({ group, index }: { group: ServiceGroup; index: number }) {
 }
 
 export function Services() {
-  const sliderRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  // Paso visible según cuánto se ha deslizado (cada tarjeta mide lo mismo)
-  const onScroll = () => {
-    const el = sliderRef.current;
-    const first = el?.firstElementChild as HTMLElement | null;
-    if (!el || !first) return;
-    const step = first.offsetWidth + parseFloat(getComputedStyle(el).columnGap || "0");
-    setActive(Math.min(serviceGroups.length - 1, Math.round(el.scrollLeft / step)));
-  };
+  const { ref: sliderRef, active, onScroll } = useSliderIndex<HTMLDivElement>(serviceGroups.length);
   return (
     // Va después de "Por qué MAZZMKT": arriba, el mismo aire que hay entre las demás secciones de la home
     <section className="bg-dark pt-7 pb-10 md:pt-20 md:pb-18">
@@ -98,15 +89,7 @@ export function Services() {
               <JourneyStep key={group.id} group={group} index={index} />
             ))}
           </div>
-          {/* Indicador (no botones): qué paso se ve; se avanza deslizando */}
-          <div className="mt-6 flex items-center gap-2 md:hidden" aria-hidden>
-            {serviceGroups.map((group, index) => (
-              <span
-                key={group.id}
-                className={`h-1.5 rounded-full transition-all duration-300 ${index === active ? "w-5 bg-light" : "w-1.5 bg-light/30"}`}
-              />
-            ))}
-          </div>
+          <SliderDots count={serviceGroups.length} active={active} />
         </motion.div>
 
         <motion.div

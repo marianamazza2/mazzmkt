@@ -6,7 +6,7 @@ import { Highlighted } from "@/components/ui/underline-mark";
 
 // «Así trabajamos» de las páginas de servicio, igual en todas: siempre abierto (no es desplegable),
 // con la línea de tiempo y, debajo, una aclaración opcional (`note`, con [[frases]] destacadas)
-// y el enlace a las preguntas frecuentes.
+// y el enlace a las preguntas frecuentes (solo en ordenador; en móvil se quita para aligerar).
 export function ServiceProcess({ number, steps, label, note }: { number: string; steps: ProcessStep[]; label: string; note?: string }) {
   return (
     <section id="proceso" className="scroll-mt-20 py-10 md:py-16">
@@ -19,7 +19,7 @@ export function ServiceProcess({ number, steps, label, note }: { number: string;
       )}
       <TransitionLink
         to="/faqs"
-        className="mt-10 md:mt-14 inline-flex items-center gap-2 border-b border-light/40 pb-1 text-body text-light/80 transition-colors hover:border-light hover:text-light"
+        className="mt-10 md:mt-14 hidden md:inline-flex items-center gap-2 border-b border-light/40 pb-1 text-body text-light/80 transition-colors hover:border-light hover:text-light"
       >
         ¿Tienes dudas? Mira las preguntas frecuentes
         <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
