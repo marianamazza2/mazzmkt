@@ -13,7 +13,7 @@ function ProyectosPage() {
     <>
       <SEOHead
         title="Proyectos de diseño web y branding | MAZZMKT"
-        description="Webs, marcas, web apps y automatizaciones creadas desde cero con código real e IA. Proyectos reales con tiempos de entrega en días."
+        description="Webs, marcas, web apps y automatizaciones creadas desde cero con código real e IA. Proyectos reales para negocios reales."
       />
 
       <PageHero

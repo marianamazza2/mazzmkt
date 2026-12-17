@@ -1,6 +1,6 @@
 // Contenido de la página de Tiqsi, la recepcionista con IA (/productos/recepcionista-ia).
-// Ficha del servicio (03/12): para negocios que viven de las citas (clínicas de estética, medicina
-// estética, dentales). Atiende por chat 24 h, contesta y da cita en la agenda real con las reglas del
+// Ficha del servicio (03/12), público ajustado el 17/12: para centros de estética y otros negocios
+// que viven de las citas. Atiende por chat 24 h, contesta y da cita en la agenda real con las reglas del
 // negocio. Se presenta siempre como asistente virtual. Implantación + cuota mensual, permanencia mínima
 // de 3 meses (sin piloto gratis ni ajustes gratis el primer mes en la web, 03/12). Plazo: 1 a 2 semanas desde el alta y la firma.
 // Incluye agenda propia; la conexión con otras agendas (Google Calendar…) NO se promete.
@@ -17,12 +17,12 @@ export const bookingUrl = "";
 
 // Demo del chat: el caso de las 23:00 (se presenta como asistente virtual y confirma por email)
 export const demo = {
-  businessName: "Clínica Lúa · Estética",
+  businessName: "Centro Lúa · Estética",
   conversation: [
     { from: "user" as const, text: "Hola, ¿tenéis hueco para una limpieza facial el sábado?" },
     {
       from: "agent" as const,
-      text: "¡Hola! Soy la asistente virtual de Clínica Lúa 😊 El sábado tengo libre a las 10:00, a las 11:30 o a las 13:00. ¿Cuál te va mejor?",
+      text: "¡Hola! Soy la asistente virtual de Centro Lúa 😊 El sábado tengo libre a las 10:00, a las 11:30 o a las 13:00. ¿Cuál te va mejor?",
     },
     { from: "user" as const, text: "A las 11:30, perfecto" },
     {
@@ -37,7 +37,7 @@ export const demo = {
 // Sin precio: se da en la llamada.
 export const overview: ServiceOverviewData = {
   statement: "Una recepcionista con IA en tu web, que contesta a tus clientes y les da cita en tu agenda, las 24 horas.",
-  audience: "Para negocios que viven de las citas: clínicas de estética, de medicina estética y dentales.",
+  audience: "Para centros de estética y otros negocios que viven de las citas.",
   note: "En marcha en 1 a 2 semanas · implantación y cuota mensual",
   itemsLabel: "Qué hace",
   includes: [
@@ -108,7 +108,7 @@ export const related: RelatedData = {
   title: "Servicios que puedes sumar a Tiqsi",
   viewing: "Tiqsi",
   intro:
-    "Tiqsi se encarga de que te reserven. Para que tenga a quién atender, puedes sumarle: [[branding]], para que hable con el tono de tu marca; [[desarrollo web]], si necesitas una web nueva con Tiqsi ya dentro; y [[publicidad]], para que lleguen más visitas a tu web.",
+    "Tiqsi se encarga de que te reserven. Para que tenga a quién atender, puedes sumarle: [[branding]], para que hable con el tono de tu marca; [[diseño web]], si necesitas una web nueva con Tiqsi ya dentro; y [[publicidad]], para que lleguen más visitas a tu web.",
   yours: "Tiqsi",
   stage: 4,
   cards: [
@@ -126,7 +126,7 @@ export const related: RelatedData = {
     },
     {
       stage: 2,
-      href: "/servicios/desarrollo-web",
+      href: "/servicios/diseno-web",
       description: "Una web pensada para reservar, con Tiqsi ya dentro.",
       more: "Si no tienes web o la tuya no te trae clientes, la hacemos nueva con Tiqsi integrada desde el primer día.",
     },

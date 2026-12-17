@@ -1,4 +1,4 @@
-// Web frente a landing page: la misma comparación en /servicios/desarrollo-web y en
+// Web frente a landing page: la misma comparación en /servicios/diseno-web y en
 // /servicios/landing-pages. Cada página pone primero (y en blanco) su columna.
 // Los precios salen de data/precios.ts.
 import { formatPrecio, precios } from "@/data/precios";

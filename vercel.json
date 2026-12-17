@@ -5,6 +5,11 @@
   "installCommand": "npm install --legacy-peer-deps",
   "redirects": [
     {
+      "source": "/servicios/desarrollo-web",
+      "destination": "/servicios/diseno-web",
+      "statusCode": 301
+    },
+    {
       "source": "/sobre-mi",
       "destination": "/sobre-mazzmkt",
       "statusCode": 301

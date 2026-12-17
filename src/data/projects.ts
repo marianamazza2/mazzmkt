@@ -467,7 +467,7 @@ export const projects: Project[] = [
     results: [],
     services: ["Gestión de Redes Sociales"],
     slug: "el-calambrito",
-    seoTitle: "El Calambrito: redes sociales para cantina mexicana",
+    seoTitle: "El Calambrito: redes sociales de cantina mexicana",
     featured: false,
   },
   {

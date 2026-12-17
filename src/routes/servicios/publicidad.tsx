@@ -14,7 +14,7 @@ export const Route = createFileRoute("/servicios/publicidad")({
   component: PublicidadPage,
 });
 
-// Página de servicio 4 de 5. Mismo esquema que /servicios/desarrollo-web: hero, 01 qué es (siempre a la vista),
+// Página de servicio 4 de 5. Mismo esquema que /servicios/diseno-web: hero, 01 qué es (siempre a la vista),
 // resumen en un cuadro, 02 así trabajamos (siempre abierto) y 03 servicios que lo complementan.
 // Los textos están en data/publicidad-page.ts.
 
@@ -25,8 +25,8 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Service",
-      name: "Gestión de publicidad en Google y Meta",
-      serviceType: "Gestión de Google Ads y Meta Ads",
+      name: "Publicidad en Google e Instagram",
+      serviceType: "Gestión de publicidad en Google, Instagram y Facebook",
       url: `${SITE_URL}/servicios/publicidad`,
       provider: { "@type": "ProfessionalService", "@id": `${SITE_URL}/#empresa`, name: "MAZZMKT", url: SITE_URL },
       description: seo.description,

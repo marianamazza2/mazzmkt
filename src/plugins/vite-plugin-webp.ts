@@ -7,8 +7,13 @@ const SOURCE_EXTS = [".jpg", ".jpeg", ".png", ".tif", ".tiff", ".avif"];
 const MAX_WIDTH = 2400;
 const QUALITY = 80;
 
+// Imágenes que se quedan como están: la imagen para compartir (og:image) tiene que ser JPG,
+// porque WhatsApp, LinkedIn y otras redes no siempre leen WebP. Sin esta excepción, cada build la borraba (17/12).
+const KEEP = ["og-image.jpg"];
+
 function isSource(file: string) {
-  return SOURCE_EXTS.includes(extname(file).toLowerCase());
+  const name = file.split(/[\\/]/).pop() ?? file;
+  return SOURCE_EXTS.includes(extname(file).toLowerCase()) && !KEEP.includes(name);
 }
 
 function findSources(dir: string): string[] {

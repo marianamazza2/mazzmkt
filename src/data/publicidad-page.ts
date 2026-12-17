@@ -1,4 +1,6 @@
 // Contenido de la página /servicios/publicidad.
+// Palabras clave del 17/12: «publicidad en Google» y «publicidad en Instagram». «Meta» casi no se busca:
+// en el texto visible se dice «Instagram y Facebook».
 // Qué incluye: nota «Oferta» (Research Desk, 21/11). Los precios salen de data/precios.ts.
 // Criterios de la estrategia: en Google, búsquedas concretas por sector y zona; en Meta, sobre todo
 // volver a llegar a quien ya visitó la web; y nada de anuncios sin una web o landing que convierta.
@@ -13,13 +15,13 @@ import { receptionist } from "@/data/products";
 const puestaEnMarcha = formatPrecio(precios.publicidadPuestaEnMarcha);
 
 export const seo = {
-  title: "Gestión de Google Ads y Meta Ads | MAZZMKT",
+  title: "Publicidad en Google e Instagram | MAZZMKT",
   description:
-    "Gestionamos tus anuncios en Google e Instagram, con informe claro cada mes. Para negocios con web o landing que quieren más contactos.",
+    "Publicidad en Google e Instagram para tu negocio: gestionamos tus anuncios y te damos un informe claro cada mes. Para negocios que quieren más contactos.",
 };
 
 export const hero = {
-  title: "Publicidad en Google y Meta",
+  title: "Publicidad en Google e Instagram",
   subtitle:
     "Gestionamos tus anuncios en [[Google]] e [[Instagram]] para que te lleguen [[clientes]], no solo clics. Con un [[informe claro]] cada mes.",
 };
@@ -27,7 +29,7 @@ export const hero = {
 // Resumen (bajo el hero): qué hacemos, para quién, alcance y la lista «Qué hacemos».
 // Misma pieza en todas las páginas de servicio (components/services/service-overview.tsx).
 export const overview: ServiceOverviewData = {
-  statement: "Montamos y gestionamos tus anuncios en Google y Meta, y medimos cuáles te traen clientes.",
+  statement: "Montamos y gestionamos tus anuncios en Google, Instagram y Facebook, y medimos cuáles te traen clientes.",
   audience: "Para negocios que ya tienen una web o una landing que convierte y quieren que les lleguen más contactos.",
   note: "Campañas de 1 mes o de 3 meses en adelante",
   includes: [
@@ -35,10 +37,10 @@ export const overview: ServiceOverviewData = {
     "Medición de conversiones",
     "Gestión cada mes",
     "Informe mensual claro",
-    "Google, Meta o los dos",
+    "En Google, en Instagram y Facebook, o en ambos",
     "Campañas de 1 mes o más",
   ],
-  extras: `La puesta en marcha, ${puestaEnMarcha} + IVA, se paga una sola vez. Lo que inviertes en anuncios lo pagas tú directamente a Google o a Meta. Si aún no tienes una web o una landing que convierta, comenzamos por ahí.`,
+  extras: `La puesta en marcha, ${puestaEnMarcha} + IVA, se paga una sola vez. Lo que inviertes en anuncios lo pagas tú directamente a Google o a Instagram y Facebook. Si aún no tienes una web o una landing que convierta, comenzamos por ahí.`,
   // Las tres cosas que hacemos, por nombre
   items: [
     {
@@ -47,7 +49,7 @@ export const overview: ServiceOverviewData = {
       description: "Tus anuncios salen cuando alguien busca lo que ofreces, con búsquedas concretas de tu sector y tu zona, no con términos genéricos que gastan sin traer clientes.",
     },
     {
-      verb: "Meta Ads",
+      verb: "Instagram y Facebook",
       tags: "Instagram | Facebook | Visitas de tu web",
       description: "Anuncios en Instagram y Facebook, sobre todo para volver a llegar a quien ya visitó tu web y no te escribió.",
     },
@@ -120,7 +122,7 @@ export const related: RelatedData = {
     {
       stage: 3,
       href: "/servicios/publicidad",
-      description: "Google y Meta, con medición e informe cada mes.",
+      description: "Google, Instagram y Facebook, con medición e informe cada mes.",
       more: "Medimos formularios, llamadas y reservas antes de encender, y ajustamos o apagamos lo que no funciona.",
     },
     {

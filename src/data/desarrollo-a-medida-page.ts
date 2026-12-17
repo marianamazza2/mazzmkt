@@ -12,14 +12,14 @@ import type { RelatedData } from "@/components/services/related-services";
 const diagnostico = formatPrecio(precios.diagnosticoAMedida);
 
 export const seo = {
-  title: "Aplicaciones web y programación a medida | MAZZMKT",
+  title: "Software a medida para empresas | MAZZMKT",
   description:
-    "Si tu negocio funciona con Excel y a mano, programamos la herramienta: área de clientes, buscador, gestión de clientes o de pedidos. A medida.",
+    "Software a medida para tu empresa: si trabajas con Excel y a mano, programamos la herramienta que te falta, como un área de clientes o tus pedidos.",
 };
 
 export const hero = {
   // «a medida» siempre junto: que la «a» no quede sola al final de la línea
-  title: "Aplicaciones web a\u00a0medida",
+  title: "Software a\u00a0medida para empresas",
   subtitle:
     "Si tu negocio funciona con [[Excel]] y a mano, programamos [[la herramienta que te falta]], hecha a la medida de [[cómo trabajas]].",
 };
@@ -109,7 +109,7 @@ export const related: RelatedData = {
     },
     {
       stage: 2,
-      href: "/servicios/desarrollo-web",
+      href: "/servicios/diseno-web",
       description: "La web donde vive tu sistema, preparada para Google.",
       more: "Muchos sistemas viven dentro de una web, como un buscador de productos o un área de clientes. Diseñamos los dos juntos.",
     },

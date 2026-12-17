@@ -45,7 +45,7 @@ function ServiciosPage() {
     <>
       <SEOHead
         title="Servicios de diseño web, branding y automatización | MAZZMKT"
-        description="Branding, webs, web apps, e-commerce, automatización e IA. Diseñamos, programamos y automatizamos tu negocio digital con código real."
+        description="Diseño web, landing pages, branding, publicidad en Google e Instagram, software a medida y automatización, desde Barcelona."
       />
 
       <PageHero

@@ -9,7 +9,7 @@ import type { ProcessStep } from "@/components/services/process-timeline";
 import type { RelatedData } from "@/components/services/related-services";
 
 export const seo = {
-  title: "Automatización de procesos e integraciones | MAZZMKT",
+  title: "Automatización de procesos para empresas | MAZZMKT",
   description:
     "Conectamos tus herramientas y automatizamos lo que hoy haces a mano: copiar datos, avisos o informes. Menos errores y más tiempo para tu negocio.",
 };
@@ -45,8 +45,8 @@ export const overview: ServiceOverviewData = {
     },
     {
       verb: "Tareas automáticas",
-      tags: "Avisos | Emails | Altas | Informes",
-      description: "Lo que se repite cada semana, que suceda solo: mandar avisos y recordatorios, dar de alta a un cliente o preparar el informe del viernes.",
+      tags: "Avisos | WhatsApp | Altas | Informes",
+      description: "Lo que se repite cada semana, que suceda solo: mandar avisos y recordatorios, las respuestas automáticas de WhatsApp Business, dar de alta a un cliente o preparar el informe del viernes.",
     },
     {
       verb: "IA en tus procesos",
@@ -101,7 +101,7 @@ export const related: RelatedData = {
     },
     {
       stage: 2,
-      href: "/servicios/desarrollo-web",
+      href: "/servicios/diseno-web",
       description: "Una web que se actualiza sola desde tus datos.",
       more: "Si tu web enseña productos, horarios o disponibilidad, la conectamos con donde ya los llevas para que esté siempre al día.",
     },

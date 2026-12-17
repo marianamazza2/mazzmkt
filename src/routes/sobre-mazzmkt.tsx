@@ -104,7 +104,7 @@ function SobreMiPage() {
     <>
       <SEOHead
         title="Sobre MAZZMKT | Soluciones digitales"
-        description="MAZZMKT, soluciones digitales a medida en Barcelona: creamos tu marca, la llevamos al mundo digital y automatizamos tu negocio, con diseño y código propios."
+        description="MAZZMKT, soluciones digitales a medida en Barcelona: creamos tu marca, la llevamos al mundo digital y automatizamos tu negocio, con diseño y código propio."
         jsonLd={aboutSchema}
       />
 

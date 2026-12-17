@@ -8,16 +8,16 @@ import { ServiceProcess } from "@/components/services/service-process";
 import { ServiceIntro } from "@/components/services/service-intro";
 import { BookCallButton } from "@/components/product/book-call-button";
 import { RelatedServices } from "@/components/services/related-services";
-import { hero, overview, related, seo, steps, whatIs } from "@/data/desarrollo-web-page";
+import { hero, overview, related, seo, steps, whatIs } from "@/data/diseno-web-page";
 
-export const Route = createFileRoute("/servicios/desarrollo-web")({
-  component: DesarrolloWebPage,
+export const Route = createFileRoute("/servicios/diseno-web")({
+  component: DisenoWebPage,
 });
 
 // Primera página de servicio. Misma gramática que /servicios y el Recepcionista: hero tipográfico,
 // secciones numeradas separadas por líneas y un único CTA («Reservar llamada»).
 // «¿Qué es una web?» va siempre a la vista, sin desplegable, con la diferencia con una landing por escrito.
-// Los textos están en data/desarrollo-web-page.ts y los precios en data/precios.ts.
+// Los textos están en data/diseno-web-page.ts y los precios en data/precios.ts.
 
 const SITE_URL = "https://www.mazzmkt.com";
 
@@ -26,16 +26,16 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Service",
-      name: "Desarrollo web a medida",
-      serviceType: "Diseño y desarrollo web a medida",
-      url: `${SITE_URL}/servicios/desarrollo-web`,
+      name: "Diseño web a medida",
+      serviceType: "Diseño web a medida",
+      url: `${SITE_URL}/servicios/diseno-web`,
       provider: { "@type": "ProfessionalService", "@id": `${SITE_URL}/#empresa`, name: "MAZZMKT", url: SITE_URL },
       description: seo.description,
     },
   ],
 };
 
-function DesarrolloWebPage() {
+function DisenoWebPage() {
   return (
     <>
       <SEOHead title={seo.title} description={seo.description} jsonLd={jsonLd} />
@@ -43,7 +43,7 @@ function DesarrolloWebPage() {
       <PageHero
         meta={overview.note}
         stackActions
-        crumbs={[{ label: "Servicios", to: "/servicios" }, { label: "Desarrollo web" }]}
+        crumbs={[{ label: "Servicios", to: "/servicios" }, { label: "Diseño web" }]}
         title={hero.title}
         subtitle={firstMark(hero.subtitle)}
         actions={
@@ -73,7 +73,7 @@ function DesarrolloWebPage() {
           <ServiceProcess number="02" steps={steps} label="Del primer mensaje a la web publicada: 4 a 6 semanas" />
 
           {/* 03 · Servicios que lo complementan: el recorrido en 4 etapas y «¿No sabes qué servicio necesitas?» */}
-          <RelatedServices number="03" data={related} current="/servicios/desarrollo-web" location="web_relacionados" />
+          <RelatedServices number="03" data={related} current="/servicios/diseno-web" location="web_relacionados" />
         </div>
       </div>
     </>
