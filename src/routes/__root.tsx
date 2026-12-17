@@ -8,6 +8,8 @@ import { Footer } from "@/components/layout/footer";
 import { PageCTA } from "@/components/sections/page-cta";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { CookieBanner } from "@/components/ui/cookie-banner";
+import { installWhatsappTracking } from "@/lib/analytics";
+import { useEffect } from "react";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -57,6 +59,8 @@ const organizationSchema = {
 
 function RootComponent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // whatsapp_click en todos los enlaces a WhatsApp de la web (solo sale si se aceptaron las cookies)
+  useEffect(() => installWhatsappTracking(), []);
   const hidePageCTA = pathname === "/auditor";
   // En Tiqsi, el cierre solo en móvil (en ordenador la página se queda como estaba, sin cierre)
   const pageCTAMobileOnly = pathname === "/productos/recepcionista-ia";

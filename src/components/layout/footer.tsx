@@ -1,6 +1,5 @@
 import { Instagram, Linkedin, Phone } from "lucide-react";
 import { TransitionLink } from "@/components/transition/transition-link";
-import { trackEvent } from "@/lib/analytics";
 import { LogotipoReducido } from "@/components/brand/logotipo";
 
 const socials = [
@@ -32,7 +31,7 @@ export function Footer() {
               rel="noopener noreferrer"
               aria-label={name}
               className="flex h-11 w-11 items-center justify-center rounded-sm border border-light/13 text-[#a1a1a1] transition-colors hover:border-light hover:text-light lg:h-8 lg:w-8"
-              onClick={name === "WhatsApp" ? () => trackEvent("whatsapp_click", { location: "footer" }) : undefined}
+              data-ubicacion="pie"
             >
               <Icon size={14} />
             </a>

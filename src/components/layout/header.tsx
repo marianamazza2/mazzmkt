@@ -379,7 +379,7 @@ export function Header() {
                     rel="noopener noreferrer"
                     aria-label={label}
                     className="flex h-11 w-11 items-center justify-center rounded-sm border border-light/13 text-[#a1a1a1] transition-colors hover:border-light hover:text-light"
-                    onClick={label === "WhatsApp" ? () => trackEvent("whatsapp_click", { location: "header" }) : undefined}
+                    data-ubicacion="cabecera"
                   >
                     <SocialIcon size={16} />
                   </a>

@@ -33,12 +33,15 @@ function ContactoPage() {
     setIsSubmitting(true);
 
     try {
-      await fetch("https://formspree.io/f/mbdblpjq", {
+      const res = await fetch("https://formspree.io/f/mbdblpjq", {
         method: "POST",
         body: JSON.stringify(formData),
         headers: { Accept: "application/json", "Content-Type": "application/json" },
       });
-      trackEvent("form_submit", { location: "contacto" });
+      // Antes se daba por enviado aunque Formspree respondiera con error
+      if (!res.ok) throw new Error(`Formspree ${res.status}`);
+      // Evento clave en GA4: solo cuando el envío sale bien, y sin ningún dato del formulario
+      trackEvent("formulario_enviado");
       setSubmitted(true);
     } catch {
       alert("Error al enviar el formulario");
@@ -66,7 +69,7 @@ function ContactoPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-3 rounded-[40px] border border-light/30 px-4 md:px-8 py-[15px] text-[13px] font-semibold uppercase text-light transition-colors hover:border-light font-mono"
                 style={{ letterSpacing: "0.09em" }}
-                onClick={() => trackEvent("whatsapp_click", { location: "contacto" })}
+                data-ubicacion="contacto"
               >
                 <MessageCircle className="h-4 w-4" strokeWidth={1.8} />
                 WHATSAPP
