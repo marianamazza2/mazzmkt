@@ -23,7 +23,7 @@ function CookiesPage() {
 
             {/* Intro */}
             <div>
-              <p className="text-sm text-light mb-4">Última actualización: mayo de 2026</p>
+              <p className="text-sm text-light mb-4">Última actualización: diciembre de 2026</p>
               <p className="text-body">
                 Esta política explica qué cookies y tecnologías similares utiliza el sitio web <strong>mazzmkt.com</strong> (en adelante, «el Sitio»), operado por Mariana Mazzariello bajo la marca MAZZMKT, para qué sirven y cómo puedes controlarlas.
               </p>
@@ -79,6 +79,9 @@ function CookiesPage() {
               <div className="mb-8">
                 <h3 className="font-semibold mb-1">Google Analytics 4</h3>
                 <p className="text-body text-light/67 mb-3">Solo se activa si aceptas las cookies de analítica.</p>
+                <p className="text-body text-light/67 mb-3">
+                  Además de las visitas, medimos dos acciones para saber qué páginas nos traen contactos: cuando envías el formulario de contacto y cuando pulsas un enlace a WhatsApp. Solo guardamos la página y la zona donde ocurre (por ejemplo, el pie de página), nunca tu nombre, tu email, tu teléfono ni lo que escribes. Usamos el modo de consentimiento de Google: sin tu permiso no se envía nada, y no usamos estos datos para publicidad.
+                </p>
                 <div className="overflow-x-auto mb-3">
                   <table className="w-full text-sm border-collapse">
                     <thead>

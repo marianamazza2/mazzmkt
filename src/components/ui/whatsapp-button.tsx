@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { trackEvent } from "@/lib/analytics";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -33,7 +32,8 @@ export function WhatsAppButton() {
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.95 }}
       aria-label="Contactar por WhatsApp"
-      onClick={() => trackEvent("whatsapp_click", { location: "floating_button" })}
+      // whatsapp_click lo envía lib/analytics.ts (installWhatsappTracking) para todos los enlaces a WhatsApp
+      data-ubicacion="boton_flotante"
     >
       <WhatsAppIcon className="h-5 w-5 md:h-6 md:w-6" />
     </motion.a>
