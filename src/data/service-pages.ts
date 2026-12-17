@@ -16,7 +16,7 @@ export type ServicePageLink = {
 };
 
 export const servicePages: ServicePageLink[] = [
-  { title: "Desarrollo web", href: "/servicios/desarrollo-web", summary: "Webs a medida, con diseño y código propios.", ready: true, fallback: "/servicios#programamos" },
+  { title: "Diseño web", href: "/servicios/diseno-web", summary: "Webs a medida, con diseño y código propios.", ready: true, fallback: "/servicios#programamos" },
   { title: "Landing pages", href: "/servicios/landing-pages", summary: "Una página clara para cada campaña.", ready: true, fallback: "/servicios#programamos" },
   { title: "Branding", href: "/servicios/branding", summary: "Estrategia e identidad para tu marca.", ready: true, fallback: "/servicios#disenamos" },
   { title: "Publicidad", href: "/servicios/publicidad", summary: "Anuncios en Google e Instagram que traen clientes.", ready: true, fallback: "/servicios#automatizamos" },

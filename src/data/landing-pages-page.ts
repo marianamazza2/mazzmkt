@@ -10,7 +10,7 @@ import { receptionist } from "@/data/products";
 const ampliada = formatPrecio(precios.landingAmpliada);
 
 export const seo = {
-  title: "Landing pages a medida para tus campañas | MAZZMKT",
+  title: "Landing page a medida para tus anuncios | MAZZMKT",
   description:
     "Landing pages para tus campañas de Google e Instagram: claras, rápidas y pensadas para que te escriban. Listas en 2 a 3 semanas, desde Barcelona.",
 };
@@ -61,7 +61,7 @@ export const whatIs = {
 };
 
 // 02 · El proceso
-// Los mismos pasos que la web (data/desarrollo-web-page.ts)
+// Los mismos pasos que la web (data/diseno-web-page.ts)
 export const steps: ProcessStep[] = [
   {
     title: "Reunión inicial",
@@ -104,7 +104,7 @@ export const related: RelatedData = {
     },
     {
       stage: 2,
-      href: "/servicios/desarrollo-web",
+      href: "/servicios/diseno-web",
       chip: "Cuando crezcas",
       description: "Cuando tengas dos servicios o más, el siguiente paso.",
       more: "Tu landing puede convertirse en la portada de tu web: el diseño ya está hecho, y cada servicio suma su propia página para salir en Google.",

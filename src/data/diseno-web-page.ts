@@ -1,4 +1,5 @@
-// Contenido de la página /servicios/desarrollo-web.
+// Contenido de la página /servicios/diseno-web (antes /servicios/desarrollo-web; redirección 301 en vercel.json).
+// Palabras clave del 17/12 (entregables/2026-12-17-palabras-clave-por-pagina.md): «diseño web» y «diseño web a medida».
 // Los precios salen de data/precios.ts: aquí no se escribe ninguno a mano.
 // En los subtítulos, [[corchetes dobles]] marcan las frases que se subrayan solas.
 import { formatPrecio, precios } from "@/data/precios";
@@ -10,16 +11,16 @@ import { receptionist } from "@/data/products";
 const mantenimiento = formatPrecio(precios.mantenimientoWeb);
 
 export const seo = {
-  title: "Desarrollo y diseño web a medida | MAZZMKT",
+  title: "Diseño web a medida en Barcelona | MAZZMKT",
   description:
-    "Diseñamos y programamos la web de tu negocio con código propio, sin plantillas, lista en 4 a 6 semanas. Desde Barcelona, para cualquier sitio.",
+    "Diseño web a medida para tu negocio: diseñamos y programamos tu web con código propio, sin plantillas, lista en 4 a 6 semanas. Desde Barcelona.",
 };
 
 export const hero = {
   // «a medida» siempre junto: que la «a» no quede sola al final de la línea
-  title: "Desarrollo web a\u00a0medida",
+  title: "Diseño web a\u00a0medida",
   subtitle:
-    "Diseñamos y programamos la web de tu negocio con [[código propio]], sin plantillas: [[clara]], [[rápida]] y pensada para que tus clientes [[te escriban]].",
+    "Diseño web a medida: diseñamos y programamos la web de tu negocio con [[código propio]], sin plantillas. [[Clara]], [[rápida]] y pensada para que tus clientes [[te escriban]].",
 };
 
 // Resumen (bajo el hero): qué hacemos, para quién, precio y la lista «Qué hacemos».

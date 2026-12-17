@@ -71,10 +71,10 @@ const faqs: FAQ[] = [
   {
     id: 1,
     category: "WEB",
-    question: "¿Código o No-Code? ¿Cuál es mejor para mi proyecto?",
-    answer:
-      "Depende de tus objetivos. El No-Code (Webflow, Framer, Wix) es ideal si necesitas una web rápida, con bajo presupuesto y quieres editarla por tu cuenta. El código a medida es para proyectos que buscan diferenciarse, necesitan funcionalidades específicas, máxima velocidad de carga, o escalar sin limitaciones. Si buscas hacer una página web sin templates en Barcelona, con una experiencia realmente propia y preparada para crecer, el código es el camino.",
-    highlight: "Si quieres que tu web grite 'esto es premium', necesitas código.",
+    // 17/12: antes «¿Código o No-Code?». Palabra clave «diseño web WordPress» (entregables/2026-12-17-palabras-clave-por-pagina.md)
+    question: "¿Web a medida o WordPress?",
+    answer: `Depende de lo que necesites. WordPress con una plantilla sirve si buscas algo rápido y quieres tocarlo todo por tu cuenta, pero suele cargar más lento, depende de plugins y pide actualizaciones constantes. Una web a medida, con código propio, se diseña para tu negocio: carga rápido, no se parece a las demás y crece sin los límites de una plantilla. Es lo que hacemos en MAZZMKT, desde ${formatPrecio(precios.desarrolloWeb)} + IVA.`,
+    highlight: "¿Algo rápido para tocar tú? WordPress. ¿Una web que se diferencie y cargue rápido? A medida.",
   },
   {
     id: 26,
@@ -95,9 +95,9 @@ const faqs: FAQ[] = [
   {
     id: 28,
     category: "WEB",
-    question: "¿Cuánto cuesta una página web en España?",
-    answer: `Nuestras webs a medida comienzan en ${formatPrecio(precios.desarrolloWeb)} + IVA, con hasta 5 páginas, y las landing pages en ${formatPrecio(precios.landing)} + IVA. El precio final depende del alcance: número de páginas, funciones especiales o integraciones. Te damos el precio cerrado después de una llamada de 20 minutos.`,
-    highlight: `Webs a medida desde ${formatPrecio(precios.desarrolloWeb)} + IVA. El precio cerrado, tras una llamada.`,
+    question: "¿Cuánto cuesta una página web?",
+    answer: `Nuestras webs a medida comienzan en ${formatPrecio(precios.desarrolloWeb)} + IVA, con hasta 5 páginas, y las landing pages en ${formatPrecio(precios.landing)} + IVA. El precio final depende del alcance: número de páginas, funciones especiales o integraciones. Te damos la propuesta económica cerrada después de una llamada de 20 minutos.`,
+    highlight: `Webs a medida desde ${formatPrecio(precios.desarrolloWeb)} + IVA. La propuesta cerrada, tras una llamada.`,
   },
   {
     id: 29,
@@ -106,6 +106,13 @@ const faqs: FAQ[] = [
     answer:
       "Sí. Una landing page de alta conversión no es solo una página bonita: necesita una promesa clara, jerarquía visual, copy directo, pruebas de confianza, velocidad de carga y una llamada a la acción bien ubicada. La diseñamos y desarrollamos para campañas, lanzamientos, captación de leads, reservas, ventas o validación de una oferta concreta.",
     highlight: "Una landing debe guiar al usuario hacia una acción concreta.",
+  },
+  {
+    id: 47,
+    category: "WEB",
+    question: "¿Cuánto cuesta una landing page?",
+    answer: `Nuestras landing pages a medida comienzan en ${formatPrecio(precios.landing)} + IVA: una página con diseño y código propios y 5 imágenes con IA, lista en 2 a 3 semanas. Si quieres contar 2 o 3 servicios, la landing ampliada, con 8 imágenes, sale desde ${formatPrecio(precios.landingAmpliada)} + IVA. Te damos la propuesta económica cerrada después de una llamada de 20 minutos.`,
+    highlight: `Landing pages desde ${formatPrecio(precios.landing)} + IVA, listas en 2 a 3 semanas.`,
   },
   {
     id: 30,
@@ -212,6 +219,29 @@ const faqs: FAQ[] = [
       "Antes de encender una campaña configuramos la medición: Google Analytics 4 y Google Tag Manager para saber de dónde llega cada visita y qué hace en tu web, y el píxel de Meta para que Instagram y Facebook optimicen con datos reales. Medimos lo que importa a tu negocio: formularios, llamadas, mensajes de WhatsApp y reservas.\n\nCada mes te enviamos un informe claro con lo que ha traído cada euro invertido, y ajustamos o apagamos lo que no funciona.",
     highlight: "Sin medición no hay campaña: medimos contactos reales, no clics.",
   },
+  {
+    id: 48,
+    category: "PUBLICIDAD",
+    question: "¿Cuánto cuesta anunciarse en Google?",
+    answer: `Tiene dos partes. Por un lado, nuestro trabajo: la puesta en marcha, ${formatPrecio(precios.publicidadPuestaEnMarcha)} + IVA una sola vez, y la gestión, desde ${formatPrecio(precios.publicidad)} + IVA si te anuncias en una plataforma, o desde ${formatPrecio(precios.publicidadDosPlataformas)} + IVA si es en Google y también en Instagram y Facebook. Por otro, lo que inviertes en anuncios, que pagas tú directamente a Google. Esa cantidad la decides tú y depende de tu sector y tu zona: en la llamada vemos con cuánto tiene sentido comenzar.`,
+    highlight: `Gestión desde ${formatPrecio(precios.publicidad)} + IVA. Lo que inviertes en anuncios lo decides tú.`,
+  },
+  {
+    id: 49,
+    category: "PUBLICIDAD",
+    question: "¿Cuánto cuesta anunciarse en Instagram?",
+    answer: `Funciona igual que en Google. Nuestro trabajo: la puesta en marcha, ${formatPrecio(precios.publicidadPuestaEnMarcha)} + IVA una sola vez, y la gestión, desde ${formatPrecio(precios.publicidad)} + IVA. Los anuncios salen en Instagram y también en Facebook, y lo que inviertes en ellos lo pagas tú directamente a Meta, la empresa de las dos. Esa cantidad la decides tú: en la llamada vemos con cuánto tiene sentido comenzar.`,
+    highlight: "Anuncios en Instagram y Facebook, con la inversión que tú decidas.",
+  },
+  // AUTOMATIZACIÓN (17/12): palabra clave «automatizar WhatsApp Business»
+  {
+    id: 50,
+    category: "AUTOMATIZACIÓN",
+    question: "¿Se puede automatizar WhatsApp Business?",
+    answer:
+      "Sí. Configuramos los mensajes automáticos de WhatsApp Business: el saludo, el mensaje de ausencia fuera de horario y las respuestas rápidas a lo que más te preguntan. Y si necesitas más, en la auditoría vemos cómo conectarlo con tus herramientas, por ejemplo para que cada contacto nuevo quede guardado en tu lista de clientes.",
+    highlight: "Saludo, ausencia y respuestas rápidas, listos. Y conectado con tus herramientas si hace falta.",
+  },
   // IA
   {
     id: 13,
@@ -252,8 +282,8 @@ const faqs: FAQ[] = [
     category: "IA",
     question: "¿Y si mi negocio no trabaja con citas? ¿Me sirve Tiqsi?",
     answer:
-      "Tiqsi está pensada para negocios que viven de las citas, como clínicas de estética, de medicina estética o dentales: su punto fuerte es dar cita en tu agenda. Si tu negocio no trabaja con citas, escríbenos y vemos qué te conviene; quizá una web o una automatización encajen mejor.",
-    highlight: "Pensada para negocios que viven de las citas.",
+      "Tiqsi está pensada para centros de estética y otros negocios que viven de las citas: su punto fuerte es dar cita en tu agenda. Si tu negocio no trabaja con citas, escríbenos y vemos qué te conviene; quizá una web o una automatización encajen mejor.",
+    highlight: "Pensada para centros de estética y otros negocios que viven de las citas.",
   },
   {
     id: 40,
@@ -291,6 +321,7 @@ const faqs: FAQ[] = [
 
 const categories = [
   "TODOS",
+  "AUTOMATIZACIÓN",
   "BRANDING",
   "GENERAL",
   "IA",

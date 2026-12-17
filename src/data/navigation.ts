@@ -12,7 +12,7 @@ export const navigation: NavItem[] = [
 export const footerNavigation = {
   servicios: [
     { title: "Marketing con IA", href: "/servicios/marketing-ia" },
-    { title: "Desarrollo Web", href: "/servicios/desarrollo-web" },
+    { title: "Diseño Web", href: "/servicios/diseno-web" },
     { title: "Growth Marketing", href: "/servicios/growth-marketing" },
     { title: "Branding Digital", href: "/servicios/branding-digital" },
   ],

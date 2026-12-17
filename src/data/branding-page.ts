@@ -9,15 +9,15 @@ import type { IntroPart } from "@/components/services/service-intro";
 import { receptionist } from "@/data/products";
 
 export const seo = {
-  title: "Branding e identidad de marca a medida | MAZZMKT",
+  title: "Branding e imagen corporativa en Barcelona | MAZZMKT",
   description:
-    "Captamos la esencia de tu marca, creamos su estrategia y le damos una identidad propia. Branding a medida, de la estrategia al manual. Desde Barcelona.",
+    "Branding e imagen corporativa a medida: estrategia de marca, logo e identidad visual, hasta el manual. Una marca que se reconoce. Desde Barcelona.",
 };
 
 export const hero = {
-  title: "Branding e identidad de marca",
+  title: "Branding e imagen corporativa",
   subtitle:
-    "Captamos la [[esencia de tu marca]], creamos su [[estrategia]] y le damos una [[identidad propia]]: una personalidad que se reconoce y se recuerda, mucho más que un logo.",
+    "Captamos la [[esencia de tu marca]] y creamos su estrategia, su logo y su identidad: una imagen corporativa que se reconoce y se recuerda, mucho más que un logo.",
 };
 
 // Resumen (bajo el hero): qué hacemos, para quién, alcance y la lista «Qué hacemos».
@@ -138,7 +138,7 @@ export const related: RelatedData = {
     },
     {
       stage: 2,
-      href: "/servicios/desarrollo-web",
+      href: "/servicios/diseno-web",
       description: "El siguiente paso: tu marca, convertida en una web que trabaja por ti.",
       more: "Llevamos tus colores, tipografías y tono a una web a medida. Si tienes un solo servicio o una campaña, comenzamos por una landing.",
     },

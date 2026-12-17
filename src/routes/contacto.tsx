@@ -50,7 +50,7 @@ function ContactoPage() {
   return (
     <>
       <SEOHead
-        title="Contacto: pide presupuesto para tu web o marca | MAZZMKT"
+        title="Contacto: pide tu propuesta para tu web o marca | MAZZMKT"
         description="Hablemos de tu proyecto. Webs, marcas, apps o automatización. Cuéntanos qué necesitas y te proponemos una solución a medida."
       />
 

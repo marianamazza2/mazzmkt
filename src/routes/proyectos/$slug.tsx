@@ -11,10 +11,10 @@ import { TransitionLink } from "@/components/transition/transition-link";
 
 // Cada etiqueta de servicio del proyecto enlaza a la página del servicio que la cubre
 const serviceLinks: Record<string, string> = {
-  "Diseño Web": "/servicios/desarrollo-web",
-  "Desarrollo Web": "/servicios/desarrollo-web",
-  "UX/UI": "/servicios/desarrollo-web",
-  "Copywriting": "/servicios/desarrollo-web",
+  "Diseño Web": "/servicios/diseno-web",
+  "Desarrollo Web": "/servicios/diseno-web",
+  "UX/UI": "/servicios/diseno-web",
+  "Copywriting": "/servicios/diseno-web",
   "Estrategia de Marca": "/servicios/branding",
   "Identidad Visual": "/servicios/branding",
   "Branding Digital": "/servicios/branding",

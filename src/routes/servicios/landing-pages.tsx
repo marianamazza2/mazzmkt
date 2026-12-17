@@ -14,7 +14,7 @@ export const Route = createFileRoute("/servicios/landing-pages")({
   component: LandingPagesPage,
 });
 
-// Página de servicio 2 de 5. Mismo esquema que /servicios/desarrollo-web: hero, 01 qué es (siempre a la vista),
+// Página de servicio 2 de 5. Mismo esquema que /servicios/diseno-web: hero, 01 qué es (siempre a la vista),
 // resumen en un cuadro, 02 así trabajamos (siempre abierto) y 03 servicios que lo complementan.
 // Los textos están en data/landing-pages-page.ts y los precios en data/precios.ts.
 
@@ -63,7 +63,7 @@ function LandingPagesPage() {
       <div className="bg-dark">
         <div className="container mx-auto px-5 md:px-6">
           {/* 01 · Qué es: siempre a la vista, sin desplegable */}
-          <ServiceIntro label="Qué es una landing" title={whatIs.title} subtitle={whatIs.subtitle} note={whatIs.vsWeb} link={{ href: "/servicios/desarrollo-web", label: "Ver desarrollo web" }} />
+          <ServiceIntro label="Qué es una landing" title={whatIs.title} subtitle={whatIs.subtitle} note={whatIs.vsWeb} link={{ href: "/servicios/diseno-web", label: "Ver diseño web" }} />
 
           {/* Resumen: qué hacemos, para quién y qué incluye; igual en todas las páginas de servicio */}
           <ServiceOverview data={overview} location="landing_resumen" />

@@ -14,7 +14,7 @@ export const Route = createFileRoute("/servicios/branding")({
   component: BrandingPage,
 });
 
-// Página de servicio 3 de 5. Mismo esquema que /servicios/desarrollo-web: hero, 01 qué es (siempre a la vista),
+// Página de servicio 3 de 5. Mismo esquema que /servicios/diseno-web: hero, 01 qué es (siempre a la vista),
 // resumen en un cuadro, 02 así trabajamos (siempre abierto) y 03 servicios que lo complementan.
 // Los textos están en data/branding-page.ts.
 
@@ -25,8 +25,8 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Service",
-      name: "Branding a medida",
-      serviceType: "Branding e identidad de marca",
+      name: "Branding e imagen corporativa",
+      serviceType: "Branding, logo e identidad corporativa",
       url: `${SITE_URL}/servicios/branding`,
       provider: { "@type": "ProfessionalService", "@id": `${SITE_URL}/#empresa`, name: "MAZZMKT", url: SITE_URL },
       description: seo.description,

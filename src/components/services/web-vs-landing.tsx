@@ -10,7 +10,7 @@ const mono = { letterSpacing: "0.08em" };
 
 const otherPage: Record<WebOrLanding, { href: string; label: string }> = {
   web: { href: "/servicios/landing-pages", label: "VER LANDING PAGES" },
-  landing: { href: "/servicios/desarrollo-web", label: "VER DESARROLLO WEB" },
+  landing: { href: "/servicios/diseno-web", label: "VER DISEÑO WEB" },
 };
 
 export function WebVsLanding({ first }: { first: WebOrLanding }) {

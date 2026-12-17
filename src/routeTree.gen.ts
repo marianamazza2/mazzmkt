@@ -21,7 +21,7 @@ import { Route as ServiciosIndexRouteImport } from './routes/servicios/index'
 import { Route as ProyectosIndexRouteImport } from './routes/proyectos/index'
 import { Route as ServiciosPublicidadRouteImport } from './routes/servicios/publicidad'
 import { Route as ServiciosLandingPagesRouteImport } from './routes/servicios/landing-pages'
-import { Route as ServiciosDesarrolloWebRouteImport } from './routes/servicios/desarrollo-web'
+import { Route as ServiciosDisenoWebRouteImport } from './routes/servicios/diseno-web'
 import { Route as ServiciosDesarrolloAMedidaRouteImport } from './routes/servicios/desarrollo-a-medida'
 import { Route as ServiciosBrandingRouteImport } from './routes/servicios/branding'
 import { Route as ServiciosAutomatizacionRouteImport } from './routes/servicios/automatizacion'
@@ -88,9 +88,9 @@ const ServiciosLandingPagesRoute = ServiciosLandingPagesRouteImport.update({
   path: '/servicios/landing-pages',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServiciosDesarrolloWebRoute = ServiciosDesarrolloWebRouteImport.update({
-  id: '/servicios/desarrollo-web',
-  path: '/servicios/desarrollo-web',
+const ServiciosDisenoWebRoute = ServiciosDisenoWebRouteImport.update({
+  id: '/servicios/diseno-web',
+  path: '/servicios/diseno-web',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServiciosDesarrolloAMedidaRoute =
@@ -135,7 +135,7 @@ export interface FileRoutesByFullPath {
   '/servicios/automatizacion': typeof ServiciosAutomatizacionRoute
   '/servicios/branding': typeof ServiciosBrandingRoute
   '/servicios/desarrollo-a-medida': typeof ServiciosDesarrolloAMedidaRoute
-  '/servicios/desarrollo-web': typeof ServiciosDesarrolloWebRoute
+  '/servicios/diseno-web': typeof ServiciosDisenoWebRoute
   '/servicios/landing-pages': typeof ServiciosLandingPagesRoute
   '/servicios/publicidad': typeof ServiciosPublicidadRoute
   '/proyectos/': typeof ProyectosIndexRoute
@@ -155,7 +155,7 @@ export interface FileRoutesByTo {
   '/servicios/automatizacion': typeof ServiciosAutomatizacionRoute
   '/servicios/branding': typeof ServiciosBrandingRoute
   '/servicios/desarrollo-a-medida': typeof ServiciosDesarrolloAMedidaRoute
-  '/servicios/desarrollo-web': typeof ServiciosDesarrolloWebRoute
+  '/servicios/diseno-web': typeof ServiciosDisenoWebRoute
   '/servicios/landing-pages': typeof ServiciosLandingPagesRoute
   '/servicios/publicidad': typeof ServiciosPublicidadRoute
   '/proyectos': typeof ProyectosIndexRoute
@@ -176,7 +176,7 @@ export interface FileRoutesById {
   '/servicios/automatizacion': typeof ServiciosAutomatizacionRoute
   '/servicios/branding': typeof ServiciosBrandingRoute
   '/servicios/desarrollo-a-medida': typeof ServiciosDesarrolloAMedidaRoute
-  '/servicios/desarrollo-web': typeof ServiciosDesarrolloWebRoute
+  '/servicios/diseno-web': typeof ServiciosDisenoWebRoute
   '/servicios/landing-pages': typeof ServiciosLandingPagesRoute
   '/servicios/publicidad': typeof ServiciosPublicidadRoute
   '/proyectos/': typeof ProyectosIndexRoute
@@ -198,7 +198,7 @@ export interface FileRouteTypes {
     | '/servicios/automatizacion'
     | '/servicios/branding'
     | '/servicios/desarrollo-a-medida'
-    | '/servicios/desarrollo-web'
+    | '/servicios/diseno-web'
     | '/servicios/landing-pages'
     | '/servicios/publicidad'
     | '/proyectos/'
@@ -218,7 +218,7 @@ export interface FileRouteTypes {
     | '/servicios/automatizacion'
     | '/servicios/branding'
     | '/servicios/desarrollo-a-medida'
-    | '/servicios/desarrollo-web'
+    | '/servicios/diseno-web'
     | '/servicios/landing-pages'
     | '/servicios/publicidad'
     | '/proyectos'
@@ -238,7 +238,7 @@ export interface FileRouteTypes {
     | '/servicios/automatizacion'
     | '/servicios/branding'
     | '/servicios/desarrollo-a-medida'
-    | '/servicios/desarrollo-web'
+    | '/servicios/diseno-web'
     | '/servicios/landing-pages'
     | '/servicios/publicidad'
     | '/proyectos/'
@@ -259,7 +259,7 @@ export interface RootRouteChildren {
   ServiciosAutomatizacionRoute: typeof ServiciosAutomatizacionRoute
   ServiciosBrandingRoute: typeof ServiciosBrandingRoute
   ServiciosDesarrolloAMedidaRoute: typeof ServiciosDesarrolloAMedidaRoute
-  ServiciosDesarrolloWebRoute: typeof ServiciosDesarrolloWebRoute
+  ServiciosDisenoWebRoute: typeof ServiciosDisenoWebRoute
   ServiciosLandingPagesRoute: typeof ServiciosLandingPagesRoute
   ServiciosPublicidadRoute: typeof ServiciosPublicidadRoute
   ProyectosIndexRoute: typeof ProyectosIndexRoute
@@ -352,11 +352,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServiciosLandingPagesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/servicios/desarrollo-web': {
-      id: '/servicios/desarrollo-web'
-      path: '/servicios/desarrollo-web'
-      fullPath: '/servicios/desarrollo-web'
-      preLoaderRoute: typeof ServiciosDesarrolloWebRouteImport
+    '/servicios/diseno-web': {
+      id: '/servicios/diseno-web'
+      path: '/servicios/diseno-web'
+      fullPath: '/servicios/diseno-web'
+      preLoaderRoute: typeof ServiciosDisenoWebRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/servicios/desarrollo-a-medida': {
@@ -411,7 +411,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServiciosAutomatizacionRoute: ServiciosAutomatizacionRoute,
   ServiciosBrandingRoute: ServiciosBrandingRoute,
   ServiciosDesarrolloAMedidaRoute: ServiciosDesarrolloAMedidaRoute,
-  ServiciosDesarrolloWebRoute: ServiciosDesarrolloWebRoute,
+  ServiciosDisenoWebRoute: ServiciosDisenoWebRoute,
   ServiciosLandingPagesRoute: ServiciosLandingPagesRoute,
   ServiciosPublicidadRoute: ServiciosPublicidadRoute,
   ProyectosIndexRoute: ProyectosIndexRoute,

@@ -8,7 +8,7 @@ import { projects } from "./data/projects";
 export const routes = [
   "/",
   "/servicios",
-  "/servicios/desarrollo-web",
+  "/servicios/diseno-web",
   "/servicios/landing-pages",
   "/servicios/branding",
   "/servicios/publicidad",

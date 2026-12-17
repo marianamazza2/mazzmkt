@@ -14,7 +14,7 @@ export const Route = createFileRoute("/servicios/desarrollo-a-medida")({
   component: DesarrolloAMedidaPage,
 });
 
-// Página de servicio 5 de 5 («Programación a medida» en el menú). Mismo esquema que /servicios/desarrollo-web: hero, 01 qué es (siempre a la vista),
+// Página de servicio 5 de 5 («Programación a medida» en el menú). Mismo esquema que /servicios/diseno-web: hero, 01 qué es (siempre a la vista),
 // resumen en un cuadro, 02 así trabajamos (siempre abierto) y 03 servicios que lo complementan.
 // Los textos están en data/desarrollo-a-medida-page.ts. Sin precio: solo el diagnóstico.
 
@@ -25,8 +25,8 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Service",
-      name: "Programación a medida",
-      serviceType: "Aplicaciones web y software a medida",
+      name: "Software a medida para empresas",
+      serviceType: "Desarrollo de software y aplicaciones web a medida",
       url: `${SITE_URL}/servicios/desarrollo-a-medida`,
       provider: { "@type": "ProfessionalService", "@id": `${SITE_URL}/#empresa`, name: "MAZZMKT", url: SITE_URL },
       description: seo.description,

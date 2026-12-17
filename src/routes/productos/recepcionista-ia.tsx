@@ -27,7 +27,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "Tiqsi, recepcionista con IA",
-  serviceType: "Recepcionista virtual con inteligencia artificial para webs de negocios",
+  serviceType: "Recepcionista con inteligencia artificial para centros de estética y negocios con citas",
   url: "https://www.mazzmkt.com/productos/recepcionista-ia",
   provider: {
     "@type": "ProfessionalService",
@@ -56,8 +56,8 @@ function TiqsiPage() {
   return (
     <>
       <SEOHead
-        title="Tiqsi, recepcionista con IA para tu web | MAZZMKT"
-        description="Tiqsi es la recepcionista con IA para clínicas: contesta a tus clientes por chat y les da cita en tu agenda, las 24 horas y con las reglas de tu negocio."
+        title="Tiqsi, recepcionista con IA para centros de estética"
+        description="Recepcionista con IA para centros de estética: contesta a tus clientes por chat y les da cita en tu agenda, las 24 horas."
         jsonLd={jsonLd}
       />
 
