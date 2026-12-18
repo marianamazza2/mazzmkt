@@ -31,7 +31,7 @@ function Estrellas({ nota }: { nota: number }) {
 function Tarjeta({ r, copia, ejemplo }: { r: Resena; copia?: boolean; ejemplo: boolean }) {
   const enlace = copia ? { tabIndex: -1 } : {};
   return (
-    <article className="flex h-full w-[82vw] max-w-[380px] shrink-0 flex-col rounded-sm border border-light/13 bg-[#0d0d0d] p-6 md:p-8">
+    <article className="flex w-[82vw] max-w-[380px] shrink-0 flex-col rounded-sm border border-light/13 bg-[#0d0d0d] p-6 md:p-8">
       <div className="flex items-center justify-between gap-4">
         <span className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase text-light/60" style={{ letterSpacing: "0.12em" }}>
           <span className="h-1.5 w-1.5 rounded-full bg-light" aria-hidden />
