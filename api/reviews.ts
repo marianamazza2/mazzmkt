@@ -1,7 +1,8 @@
 // Reseñas de Google en la home: GET /api/reviews
 // Pide a Google Places API (New) la nota media, el número de reseñas y hasta 5 reseñas de la ficha de MAZZMKT.
-// La clave y el ID de la ficha viven en las variables de entorno de Vercel (GOOGLE_PLACES_API_KEY y
-// GOOGLE_PLACE_ID), nunca en el código.
+// La clave vive en las variables de entorno de Vercel (GOOGLE_PLACES_API_KEY), nunca en el código.
+// El ID de la ficha no es secreto: va por defecto aquí y GOOGLE_PLACE_ID, si existe, lo sustituye.
+// Mientras la ficha esté sin verificar, Google podría no devolverla: entonces la sección no aparece.
 //
 // Sin caché a propósito (18/12): las condiciones de Google Maps Platform no permiten guardar reseñas ni
 // notas, solo el Place ID. Para no gastar, la home solo llama cuando la sección está a punto de verse, y
@@ -30,6 +31,9 @@ export type DatosResenas = {
   url: string;
   resenas: Resena[];
 };
+
+/** Ficha de Google de MAZZMKT («MazzMkt | Soluciones digitales») */
+const PLACE_ID_MAZZMKT = "ChIJ3c37nMxLto0RfObvqioWMag";
 
 const CAMPOS = "rating,userRatingCount,googleMapsUri,reviews";
 
@@ -69,9 +73,9 @@ type ReviewGoogle = {
 
 export async function GET() {
   const clave = process.env.GOOGLE_PLACES_API_KEY;
-  const lugar = process.env.GOOGLE_PLACE_ID;
+  const lugar = process.env.GOOGLE_PLACE_ID || PLACE_ID_MAZZMKT;
 
-  if (!clave || !lugar) {
+  if (!clave) {
     // VERCEL_ENV: "production", "preview" o, en local, sin definir
     return process.env.VERCEL_ENV === "production" ? json(null, 204) : json(EJEMPLO);
   }
