@@ -65,6 +65,7 @@ const EJEMPLO: DatosResenas = {
 type ReviewGoogle = {
   rating?: number;
   relativePublishTimeDescription?: string;
+  publishTime?: string; // fecha ISO de publicación
   text?: { text?: string; languageCode?: string };
   originalText?: { text?: string; languageCode?: string };
   authorAttribution?: { displayName?: string; uri?: string; photoUri?: string };
@@ -93,8 +94,11 @@ export async function GET() {
       reviews?: ReviewGoogle[];
     };
 
+    // Google las da por relevancia; se muestran de la más reciente (izquierda) a la más antigua (derecha)
+    const fecha = (r: ReviewGoogle) => Date.parse(r.publishTime ?? "") || 0;
     const resenas: Resena[] = (lugarGoogle.reviews ?? [])
       .filter((r) => r.text?.text && r.authorAttribution?.displayName)
+      .sort((a, b) => fecha(b) - fecha(a))
       .map((r) => ({
         autor: r.authorAttribution!.displayName!,
         autorUrl: r.authorAttribution?.uri ?? null,
