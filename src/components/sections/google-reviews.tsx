@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Star } from "lucide-react";
 import { SectionHeading } from "@/components/sections/section-heading";
+import { mobileTextLink } from "@/components/ui/mobile-text-link";
 import type { DatosResenas, Resena } from "../../../api/reviews";
 
 // Home · Reseñas de Google (18/12). Fila de tarjetas oscuras que se desplaza sola en horizontal.
@@ -8,7 +9,7 @@ import type { DatosResenas, Resena } from "../../../api/reviews";
 // verse. Si no hay datos o algo falla, la sección no aparece: nunca enseña un error.
 //
 // Normas de Google Maps Platform que se cumplen aquí:
-// - Atribución «Google Maps» como texto (Roboto, sin traducir, en una línea), dentro del mismo bloque.
+// - Atribución «Google Maps» como texto (Roboto, sin traducir, en una línea), dentro del enlace «Ver todas las reseñas en Google Maps» (18/12).
 // - En cada reseña, el nombre, la foto y el enlace del autor, y el enlace a la reseña en Google Maps.
 // - El texto no se cambia: solo se recorta a la vista, con «Leer más» hacia Google Maps.
 // - Aviso cuando Google ha traducido la reseña.
@@ -31,7 +32,7 @@ function Estrellas({ nota }: { nota: number }) {
 function Tarjeta({ r, copia, ejemplo }: { r: Resena; copia?: boolean; ejemplo: boolean }) {
   const enlace = copia ? { tabIndex: -1 } : {};
   return (
-    <article className="flex h-full w-[82vw] max-w-[380px] shrink-0 flex-col rounded-sm border border-light/13 bg-[#0d0d0d] p-6 md:p-8">
+    <article className="flex w-[82vw] max-w-[380px] shrink-0 flex-col rounded-sm border border-light/13 bg-[#0d0d0d] p-6 md:p-8">
       <div className="flex items-center justify-between gap-4">
         <span className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase text-light/60" style={{ letterSpacing: "0.12em" }}>
           <span className="h-1.5 w-1.5 rounded-full bg-light" aria-hidden />
@@ -136,16 +137,9 @@ export function GoogleReviews() {
     <section ref={seccion} id="resenas" className="bg-dark py-16 md:py-24">
       <div className="container mx-auto px-5 md:px-6">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <SectionHeading number="05" hideNumberOnMobile label="Reseñas" title="Lo que dicen de trabajar con nosotros" className="mb-0" />
+          <SectionHeading number="05" hideNumberOnMobile label="Reseñas" title="Comentan que…" className="mb-0" />
           <div className="shrink-0 md:text-right">
             <p className="font-heading text-[56px] md:text-[72px] font-bold leading-none tracking-[-0.04em] text-light">{nota}</p>
-            <p className="mt-2 font-mono text-[12px] uppercase text-light/60" style={{ letterSpacing: "0.1em" }}>
-              de 5 · {datos.total} {datos.total === 1 ? "reseña" : "reseñas"}
-            </p>
-            <a href={datos.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 border-b border-light/40 pb-1 text-[14px] text-light/80 transition-colors hover:border-light hover:text-light">
-              Ver todas las reseñas
-              <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-            </a>
           </div>
         </div>
       </div>
@@ -174,12 +168,16 @@ export function GoogleReviews() {
           ))}
       </div>
 
-      <div className="container mx-auto mt-6 flex items-center justify-between gap-4 px-5 md:px-6">
-        {/* Atribución obligatoria de Google: «Google Maps», sin traducir, en una línea y en Roboto */}
-        <span translate="no" className="whitespace-nowrap text-[13px] text-light" style={{ fontFamily: "Roboto, Arial, sans-serif", fontWeight: 400 }}>
-          Google Maps
-        </span>
-        {datos.ejemplo && <span className="font-mono text-[11px] uppercase text-light/60">Reseñas de ejemplo · solo en preview</span>}
+      <div className="container mx-auto mt-6 md:mt-10 flex flex-col-reverse gap-4 px-5 md:px-6 md:flex-row md:items-center md:justify-between">
+        {datos.ejemplo ? <span className="font-mono text-[11px] uppercase text-light/60">Reseñas de ejemplo · solo en preview</span> : <span />}
+        <a href={datos.url} target="_blank" rel="noopener noreferrer" className={`self-start md:self-auto ${mobileTextLink}`} style={{ letterSpacing: "0.09em" }}>
+          VER TODAS LAS RESEÑAS EN{" "}
+          {/* Atribución obligatoria de Google: «Google Maps», sin traducir, sin mayúsculas forzadas, en una línea y en Roboto */}
+          <span translate="no" className="whitespace-nowrap normal-case" style={{ fontFamily: "Roboto, Arial, sans-serif", fontWeight: 400, letterSpacing: 0 }}>
+            Google Maps
+          </span>
+          <ArrowUpRight className="hidden md:block h-4 w-4" strokeWidth={1.5} />
+        </a>
       </div>
     </section>
   );
