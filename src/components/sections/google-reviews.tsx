@@ -8,7 +8,7 @@ import type { DatosResenas, Resena } from "../../../api/reviews";
 // verse. Si no hay datos o algo falla, la sección no aparece: nunca enseña un error.
 //
 // Normas de Google Maps Platform que se cumplen aquí:
-// - Atribución «Google Maps» como texto (Roboto, sin traducir, en una línea), dentro del mismo bloque.
+// - Atribución «Google Maps» como texto (Roboto, sin traducir, en una línea), en la línea de la nota (18/12).
 // - En cada reseña, el nombre, la foto y el enlace del autor, y el enlace a la reseña en Google Maps.
 // - El texto no se cambia: solo se recorta a la vista, con «Leer más» hacia Google Maps.
 // - Aviso cuando Google ha traducido la reseña.
@@ -136,11 +136,15 @@ export function GoogleReviews() {
     <section ref={seccion} id="resenas" className="bg-dark py-16 md:py-24">
       <div className="container mx-auto px-5 md:px-6">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <SectionHeading number="05" hideNumberOnMobile label="Reseñas" title="Lo que dicen de trabajar con nosotros" className="mb-0" />
+          <SectionHeading number="05" hideNumberOnMobile label="Reseñas" title="Comentan que…" className="mb-0" />
           <div className="shrink-0 md:text-right">
             <p className="font-heading text-[56px] md:text-[72px] font-bold leading-none tracking-[-0.04em] text-light">{nota}</p>
             <p className="mt-2 font-mono text-[12px] uppercase text-light/60" style={{ letterSpacing: "0.1em" }}>
-              de 5 · {datos.total} {datos.total === 1 ? "reseña" : "reseñas"}
+              de 5 · {datos.total} {datos.total === 1 ? "reseña" : "reseñas"} en{" "}
+              {/* Atribución obligatoria de Google: «Google Maps», sin traducir, sin mayúsculas forzadas, en una línea y en Roboto */}
+              <span translate="no" className="whitespace-nowrap normal-case text-light" style={{ fontFamily: "Roboto, Arial, sans-serif", fontWeight: 400, letterSpacing: 0 }}>
+                Google Maps
+              </span>
             </p>
             <a href={datos.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 border-b border-light/40 pb-1 text-[14px] text-light/80 transition-colors hover:border-light hover:text-light">
               Ver todas las reseñas
@@ -174,13 +178,11 @@ export function GoogleReviews() {
           ))}
       </div>
 
-      <div className="container mx-auto mt-6 flex items-center justify-between gap-4 px-5 md:px-6">
-        {/* Atribución obligatoria de Google: «Google Maps», sin traducir, en una línea y en Roboto */}
-        <span translate="no" className="whitespace-nowrap text-[13px] text-light" style={{ fontFamily: "Roboto, Arial, sans-serif", fontWeight: 400 }}>
-          Google Maps
-        </span>
-        {datos.ejemplo && <span className="font-mono text-[11px] uppercase text-light/60">Reseñas de ejemplo · solo en preview</span>}
-      </div>
+      {datos.ejemplo && (
+        <div className="container mx-auto mt-6 px-5 md:px-6">
+          <span className="font-mono text-[11px] uppercase text-light/60">Reseñas de ejemplo · solo en preview</span>
+        </div>
+      )}
     </section>
   );
 }
