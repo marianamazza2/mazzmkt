@@ -14,13 +14,14 @@ import type { DatosResenas, Resena } from "../../../api/reviews";
 // - El texto no se cambia: solo se recorta a la vista, con «Leer más» hacia Google Maps.
 // - Aviso cuando Google ha traducido la reseña.
 //
-// Movimiento (18/12): cada reseña sale una sola vez. La fila va de ida y vuelta: avanza hasta el final,
-// espera y vuelve. Se para al pasar el ratón, al tocarla o al enfocar una tarjeta; en móvil se puede
-// arrastrar. Si todas caben en pantalla o con «reducir movimiento», no se mueve sola.
+// Movimiento (18/12): bucle continuo hacia la izquierda; después de la última vuelve a salir la primera.
+// Para el bucle la fila va duplicada, y las tarjetas se ensanchan lo justo para que una reseña haya
+// salido de la pantalla antes de que entre su copia: nunca se ve la misma dos veces a la vez.
+// Se para al pasar el ratón, al tocarla o al enfocar una tarjeta; en móvil se puede arrastrar.
+// Con una sola reseña o con «reducir movimiento», no se mueve sola.
 // Debajo, la misma barra de recorrido y el mismo botón que en proyectos.
 
 const VELOCIDAD = 0.35; // píxeles por fotograma
-const ESPERA = 1800; // milisegundos parada en cada extremo
 const TRAMO = 0.08; // ancho del tramo blanco de la barra de recorrido
 
 function Estrellas({ nota }: { nota: number }) {
@@ -33,10 +34,13 @@ function Estrellas({ nota }: { nota: number }) {
   );
 }
 
-function Tarjeta({ r, ejemplo }: { r: Resena; ejemplo: boolean }) {
-  const enlace = {};
+function Tarjeta({ r, copia, ejemplo, ancho }: { r: Resena; copia?: boolean; ejemplo: boolean; ancho: number | null }) {
+  const enlace = copia ? { tabIndex: -1 } : {};
   return (
-    <article className="flex w-[82vw] max-w-[380px] shrink-0 flex-col rounded-sm border border-light/13 bg-[#0d0d0d] p-6 md:p-8">
+    <article
+      className="flex w-[82vw] max-w-[380px] shrink-0 flex-col rounded-sm border border-light/13 bg-[#0d0d0d] p-6 md:p-8"
+      style={ancho ? { width: ancho, maxWidth: "none" } : undefined}
+    >
       <div className="flex items-center justify-between gap-4">
         <span className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase text-light/60" style={{ letterSpacing: "0.12em" }}>
           <span className="h-1.5 w-1.5 rounded-full bg-light" aria-hidden />
@@ -83,9 +87,10 @@ export function GoogleReviews() {
   const seccion = useRef<HTMLElement>(null);
   const fila = useRef<HTMLDivElement>(null);
   const [datos, setDatos] = useState<DatosResenas | null>(null);
-  const [sobra, setSobra] = useState(false); // ¿hay más tarjetas que pantalla?
+  const [ancho, setAncho] = useState<number | null>(null); // ancho de tarjeta para que el bucle no repita a la vista
   const [progreso, setProgreso] = useState(0);
   const pausa = useRef(false);
+  const vuelta = useRef(0); // ancho de una tanda completa de tarjetas (distancia entre una tarjeta y su copia)
 
   // Pide las reseñas solo cuando la sección está cerca de verse (cada llamada a Google cuenta)
   useEffect(() => {
@@ -106,53 +111,62 @@ export function GoogleReviews() {
     return () => obs.disconnect();
   }, []);
 
-  // ¿Caben todas? Y la barra de recorrido, que sigue al scroll (también al arrastrar)
+  const enBucle = !!datos && datos.resenas.length > 1;
+
+  // Ancho de tarjeta: el de siempre, o más si hace falta para que una tanda sea más ancha que la pantalla
+  // más una tarjeta (así una reseña sale del todo antes de que entre su copia)
+  useEffect(() => {
+    const el = fila.current;
+    if (!el || !datos || !enBucle) return;
+    const n = datos.resenas.length;
+    const medir = () => {
+      const hueco = parseFloat(getComputedStyle(el).columnGap) || 0;
+      const base = Math.min(window.innerWidth * 0.82, 380);
+      const necesario = (el.clientWidth - n * hueco) / (n - 1);
+      const w = Math.ceil(Math.max(base, necesario));
+      setAncho(w);
+      vuelta.current = n * (w + hueco);
+    };
+    medir();
+    window.addEventListener("resize", medir);
+    return () => window.removeEventListener("resize", medir);
+  }, [datos, enBucle]);
+
+  // Barra de recorrido: sigue al scroll, también al arrastrar
   useEffect(() => {
     const el = fila.current;
     if (!el || !datos) return;
-    const medir = () => {
-      const max = el.scrollWidth - el.clientWidth;
-      setSobra(max > 8);
-      setProgreso(max > 8 ? el.scrollLeft / max : 0);
+    const leer = () => {
+      const v = vuelta.current;
+      setProgreso(v > 0 ? (el.scrollLeft % v) / v : 0);
     };
-    medir();
-    el.addEventListener("scroll", medir, { passive: true });
-    window.addEventListener("resize", medir);
-    return () => {
-      el.removeEventListener("scroll", medir);
-      window.removeEventListener("resize", medir);
-    };
-  }, [datos]);
+    leer();
+    el.addEventListener("scroll", leer, { passive: true });
+    return () => el.removeEventListener("scroll", leer);
+  }, [datos, ancho]);
 
-  // Ida y vuelta automática, con el scroll nativo: así en móvil se puede arrastrar
+  // Bucle continuo hacia la izquierda, con el scroll nativo: así en móvil se puede arrastrar
   useEffect(() => {
     const el = fila.current;
-    if (!el || !sobra || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || !enBucle || !ancho || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     let pos = el.scrollLeft;
-    let sentido = 1;
-    let esperaHasta = 0;
-    const paso = (ahora: number) => {
-      const max = el.scrollWidth - el.clientWidth;
-      if (pausa.current) pos = el.scrollLeft;
-      else if (ahora >= esperaHasta) {
-        pos += VELOCIDAD * sentido;
-        if (pos >= max) {
-          pos = max;
-          sentido = -1;
-          esperaHasta = ahora + ESPERA;
-        } else if (pos <= 0) {
-          pos = 0;
-          sentido = 1;
-          esperaHasta = ahora + ESPERA;
-        }
+    const paso = () => {
+      const v = vuelta.current;
+      if (pausa.current) {
+        // Al arrastrar, si se pasa de una tanda se recoloca sin que se note
+        if (v > 0 && el.scrollLeft >= v) el.scrollLeft -= v;
+        pos = el.scrollLeft;
+      } else {
+        pos += VELOCIDAD;
+        if (v > 0 && pos >= v) pos -= v;
         el.scrollLeft = pos;
       }
       raf = requestAnimationFrame(paso);
     };
     raf = requestAnimationFrame(paso);
     return () => cancelAnimationFrame(raf);
-  }, [sobra]);
+  }, [enBucle, ancho]);
 
   const parar = () => (pausa.current = true);
   const seguir = () => (pausa.current = false);
@@ -186,8 +200,14 @@ export function GoogleReviews() {
         tabIndex={0}
       >
         {datos.resenas.map((r, i) => (
-          <Tarjeta key={i} r={r} ejemplo={datos.ejemplo} />
+          <Tarjeta key={`a${i}`} r={r} ejemplo={datos.ejemplo} ancho={ancho} />
         ))}
+        {enBucle &&
+          datos.resenas.map((r, i) => (
+            <div key={`b${i}`} aria-hidden className="flex">
+              <Tarjeta r={r} copia ejemplo={datos.ejemplo} ancho={ancho} />
+            </div>
+          ))}
       </div>
 
       {/* Barra de recorrido y enlace a todas las reseñas, como en proyectos */}
