@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Star } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { mobileTextLink } from "@/components/ui/mobile-text-link";
 import type { DatosResenas, Resena } from "../../../api/reviews";
@@ -9,15 +9,19 @@ import type { DatosResenas, Resena } from "../../../api/reviews";
 // verse. Si no hay datos o algo falla, la sección no aparece: nunca enseña un error.
 //
 // Normas de Google Maps Platform que se cumplen aquí:
-// - Atribución «Google Maps» como texto (Roboto, sin traducir, en una línea), dentro del enlace «Ver todas las reseñas en Google Maps» (18/12).
+// - Atribución «Google Maps» como texto (Roboto, sin traducir, en una línea), al pie de cada tarjeta (18/12).
 // - En cada reseña, el nombre, la foto y el enlace del autor, y el enlace a la reseña en Google Maps.
 // - El texto no se cambia: solo se recorta a la vista, con «Leer más» hacia Google Maps.
 // - Aviso cuando Google ha traducido la reseña.
 //
-// Movimiento: avanza solo; se para al pasar el ratón, al tocarla o al enfocar una tarjeta; en móvil
-// se puede arrastrar. Con «reducir movimiento» activado no se mueve sola.
+// Movimiento (18/12): cada reseña sale una sola vez. La fila va de ida y vuelta: avanza hasta el final,
+// espera y vuelve. Se para al pasar el ratón, al tocarla o al enfocar una tarjeta; en móvil se puede
+// arrastrar. Si todas caben en pantalla o con «reducir movimiento», no se mueve sola.
+// Debajo, la misma barra de recorrido y el mismo botón que en proyectos.
 
 const VELOCIDAD = 0.35; // píxeles por fotograma
+const ESPERA = 1800; // milisegundos parada en cada extremo
+const TRAMO = 0.08; // ancho del tramo blanco de la barra de recorrido
 
 function Estrellas({ nota }: { nota: number }) {
   return (
@@ -29,8 +33,8 @@ function Estrellas({ nota }: { nota: number }) {
   );
 }
 
-function Tarjeta({ r, copia, ejemplo }: { r: Resena; copia?: boolean; ejemplo: boolean }) {
-  const enlace = copia ? { tabIndex: -1 } : {};
+function Tarjeta({ r, ejemplo }: { r: Resena; ejemplo: boolean }) {
+  const enlace = {};
   return (
     <article className="flex w-[82vw] max-w-[380px] shrink-0 flex-col rounded-sm border border-light/13 bg-[#0d0d0d] p-6 md:p-8">
       <div className="flex items-center justify-between gap-4">
@@ -62,8 +66,13 @@ function Tarjeta({ r, copia, ejemplo }: { r: Resena; copia?: boolean; ejemplo: b
         ) : (
           <span className="font-mono text-[11px] font-medium uppercase text-light" style={{ letterSpacing: "0.12em" }}>{r.autor}</span>
         )}
-        {ejemplo && (
+        {ejemplo ? (
           <span className="ml-auto rounded-full border border-light/40 px-2 py-0.5 font-mono text-[10px] uppercase text-light">Ejemplo</span>
+        ) : (
+          // Atribución obligatoria de Google: «Google Maps», sin traducir, sin mayúsculas, en una línea y en Roboto
+          <span translate="no" className="ml-auto whitespace-nowrap text-[12px] text-light/60" style={{ fontFamily: "Roboto, Arial, sans-serif", fontWeight: 400 }}>
+            Google Maps
+          </span>
         )}
       </div>
     </article>
@@ -74,7 +83,8 @@ export function GoogleReviews() {
   const seccion = useRef<HTMLElement>(null);
   const fila = useRef<HTMLDivElement>(null);
   const [datos, setDatos] = useState<DatosResenas | null>(null);
-  const [bucle, setBucle] = useState(false);
+  const [sobra, setSobra] = useState(false); // ¿hay más tarjetas que pantalla?
+  const [progreso, setProgreso] = useState(0);
   const pausa = useRef(false);
 
   // Pide las reseñas solo cuando la sección está cerca de verse (cada llamada a Google cuenta)
@@ -96,35 +106,53 @@ export function GoogleReviews() {
     return () => obs.disconnect();
   }, []);
 
-  // ¿Cabe todo en pantalla? Si no, se duplica la fila para el bucle sin saltos
+  // ¿Caben todas? Y la barra de recorrido, que sigue al scroll (también al arrastrar)
   useEffect(() => {
     const el = fila.current;
     if (!el || !datos) return;
-    const medir = () => setBucle((b) => (b ? el.scrollWidth / 2 : el.scrollWidth) > el.clientWidth + 8);
+    const medir = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      setSobra(max > 8);
+      setProgreso(max > 8 ? el.scrollLeft / max : 0);
+    };
     medir();
+    el.addEventListener("scroll", medir, { passive: true });
     window.addEventListener("resize", medir);
-    return () => window.removeEventListener("resize", medir);
+    return () => {
+      el.removeEventListener("scroll", medir);
+      window.removeEventListener("resize", medir);
+    };
   }, [datos]);
 
-  // Avance automático, con el scroll nativo: así en móvil se puede arrastrar
+  // Ida y vuelta automática, con el scroll nativo: así en móvil se puede arrastrar
   useEffect(() => {
     const el = fila.current;
-    if (!el || !bucle || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || !sobra || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     let pos = el.scrollLeft;
-    const paso = () => {
+    let sentido = 1;
+    let esperaHasta = 0;
+    const paso = (ahora: number) => {
+      const max = el.scrollWidth - el.clientWidth;
       if (pausa.current) pos = el.scrollLeft;
-      else {
-        pos += VELOCIDAD;
-        const mitad = el.scrollWidth / 2;
-        if (pos >= mitad) pos -= mitad;
+      else if (ahora >= esperaHasta) {
+        pos += VELOCIDAD * sentido;
+        if (pos >= max) {
+          pos = max;
+          sentido = -1;
+          esperaHasta = ahora + ESPERA;
+        } else if (pos <= 0) {
+          pos = 0;
+          sentido = 1;
+          esperaHasta = ahora + ESPERA;
+        }
         el.scrollLeft = pos;
       }
       raf = requestAnimationFrame(paso);
     };
     raf = requestAnimationFrame(paso);
     return () => cancelAnimationFrame(raf);
-  }, [bucle]);
+  }, [sobra]);
 
   const parar = () => (pausa.current = true);
   const seguir = () => (pausa.current = false);
@@ -158,26 +186,35 @@ export function GoogleReviews() {
         tabIndex={0}
       >
         {datos.resenas.map((r, i) => (
-          <Tarjeta key={`a${i}`} r={r} ejemplo={datos.ejemplo} />
+          <Tarjeta key={i} r={r} ejemplo={datos.ejemplo} />
         ))}
-        {bucle &&
-          datos.resenas.map((r, i) => (
-            <div key={`b${i}`} aria-hidden className="flex">
-              <Tarjeta r={r} copia ejemplo={datos.ejemplo} />
-            </div>
-          ))}
       </div>
 
-      <div className="container mx-auto mt-6 md:mt-10 flex flex-col-reverse gap-4 px-5 md:px-6 md:flex-row md:items-center md:justify-between">
-        {datos.ejemplo ? <span className="font-mono text-[11px] uppercase text-light/60">Reseñas de ejemplo · solo en preview</span> : <span />}
-        <a href={datos.url} target="_blank" rel="noopener noreferrer" className={`self-start md:self-auto ${mobileTextLink}`} style={{ letterSpacing: "0.09em" }}>
-          VER TODAS LAS RESEÑAS EN{" "}
-          {/* Atribución obligatoria de Google: «Google Maps», sin traducir, sin mayúsculas forzadas, en una línea y en Roboto */}
-          <span translate="no" className="whitespace-nowrap normal-case" style={{ fontFamily: "Roboto, Arial, sans-serif", fontWeight: 400, letterSpacing: 0 }}>
-            Google Maps
-          </span>
-          <ArrowUpRight className="hidden md:block h-4 w-4" strokeWidth={1.5} />
-        </a>
+      {/* Barra de recorrido y enlace a todas las reseñas, como en proyectos */}
+      <div className="container mx-auto px-5 md:px-6">
+        <div className="mt-6 md:mt-10 flex items-center gap-6 md:gap-10">
+          <div className="flex flex-1 items-center gap-3">
+            <div
+              role="progressbar"
+              aria-label="Recorrido de reseñas"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(progreso * 100)}
+              className="h-px flex-1 overflow-hidden bg-light/15"
+            >
+              {/* Un tramo blanco fijo que se desplaza con la fila; el resto queda gris */}
+              <div
+                className="h-full bg-light"
+                style={{ width: `${TRAMO * 100}%`, transform: `translateX(${(progreso * (1 - TRAMO)) / TRAMO * 100}%)` }}
+              />
+            </div>
+          </div>
+          <a href={datos.url} target="_blank" rel="noopener noreferrer" className={`shrink-0 ${mobileTextLink}`} style={{ letterSpacing: "0.09em" }}>
+            <span className="md:hidden">VER TODAS</span>
+            <span className="hidden md:inline">VER TODAS LAS RESEÑAS</span>
+            <ArrowRight className="hidden md:block h-4 w-4" strokeWidth={1.5} />
+          </a>
+        </div>
       </div>
     </section>
   );
