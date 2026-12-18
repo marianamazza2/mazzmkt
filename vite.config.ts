@@ -19,6 +19,14 @@ function apiAuditorDev(): Plugin {
         res.setHeader('Content-Type', 'application/json')
         res.end(await response.text())
       })
+      // Reseñas de Google: misma función que en Vercel (api/reviews.ts); sin clave, devuelve las de ejemplo
+      server.middlewares.use('/api/reviews', async (_req, res) => {
+        const { GET } = await server.ssrLoadModule('/api/reviews.ts')
+        const response: Response = await GET()
+        res.statusCode = response.status
+        res.setHeader('Content-Type', 'application/json')
+        res.end(await response.text())
+      })
     },
   }
 }

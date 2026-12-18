@@ -5,6 +5,7 @@ import { Services } from "@/components/sections/services";
 import { WhyUs } from "@/components/sections/why-us";
 import { AiAgents } from "@/components/sections/ai-agents";
 import { Projects } from "@/components/sections/projects";
+import { GoogleReviews } from "@/components/sections/google-reviews";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -34,6 +35,7 @@ function HomePage() {
       <WhyUs />
       <Projects />
       <AiAgents />
+      <GoogleReviews />
     </>
   );
 }
