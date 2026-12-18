@@ -57,7 +57,7 @@ Repo de www.mazzmkt.com: Vite + React + TanStack Router, prerenderizado y public
 - `api/reviews.ts` llama a Google Places API (New), Place Details. El Place ID de MAZZMKT (`ChIJ3c37nMxLto0RfObvqioWMag`) va por defecto en el código y la variable `GOOGLE_PLACE_ID` lo sustituye si existe. La clave va en `GOOGLE_PLACES_API_KEY`.
 - Las normas de Google no permiten guardar en caché el contenido de las reseñas. Muestra el autor con su enlace y el texto sin cambios (recortarlo con «Leer más» está bien). Google da como máximo 5 reseñas.
 - El texto de atribución «Google Maps» se quitó por decisión de Mariana (18/12/2026), sabiendo que las normas de Google lo piden y que pueden retirar el acceso a la API. No lo vuelvas a poner sin consultarle; si Google lo reclama, avísale.
-- Diseño acordado: bucle continuo hacia la izquierda sin ver la misma reseña dos veces a la vez, 5 líneas de texto por tarjeta con la última desvanecida, «Leer más» a la misma altura en todas, título «Comentan que…» y, debajo, la misma barra y el mismo botón que en proyectos.
+- Diseño acordado: bucle continuo hacia la izquierda sin ver la misma reseña dos veces a la vez, 5 líneas de texto por tarjeta con la última desvanecida, «Leer más» a la misma altura en todas, título «Lo que comentan» y, debajo, la misma barra y el mismo botón que en proyectos.
 - Si falla o no hay clave, en producción la sección no aparece y nunca muestra un error.
 - Google Cloud (proyecto `mazzmkt-web`) está en prueba gratuita hasta mediados de marzo de 2027. Antes hay que pasar a la cuenta completa y poner el tope de peticiones diarias.
 

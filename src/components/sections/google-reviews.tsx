@@ -187,7 +187,7 @@ export function GoogleReviews() {
       <div className="container mx-auto px-5 md:px-6">
         {/* En móvil, la nota va en la línea del título, a la derecha y con su mismo tamaño */}
         <div className="flex flex-row items-end justify-between gap-4 md:gap-8">
-          <SectionHeading number="05" hideNumberOnMobile label="Reseñas" title="Comentan que…" className="mb-0" />
+          <SectionHeading number="05" hideNumberOnMobile label="Reseñas" title="Lo que comentan..." className="mb-0" />
           <div className="shrink-0 text-right">
             <p className="font-heading text-section-title md:text-[72px] font-bold leading-[1] md:leading-none tracking-[-0.04em] text-light">{nota}</p>
           </div>
