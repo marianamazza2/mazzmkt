@@ -185,10 +185,11 @@ export function GoogleReviews() {
   return (
     <section ref={seccion} id="resenas" className="bg-dark py-16 md:py-24">
       <div className="container mx-auto px-5 md:px-6">
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        {/* En móvil, la nota va en la línea del título, a la derecha y con su mismo tamaño */}
+        <div className="flex flex-row items-end justify-between gap-4 md:gap-8">
           <SectionHeading number="05" hideNumberOnMobile label="Reseñas" title="Comentan que…" className="mb-0" />
-          <div className="shrink-0 md:text-right">
-            <p className="font-heading text-[56px] md:text-[72px] font-bold leading-none tracking-[-0.04em] text-light">{nota}</p>
+          <div className="shrink-0 text-right">
+            <p className="font-heading text-section-title md:text-[72px] font-bold leading-[1] md:leading-none tracking-[-0.04em] text-light">{nota}</p>
           </div>
         </div>
       </div>
