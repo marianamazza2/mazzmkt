@@ -21,6 +21,7 @@ import type { DatosResenas, Resena } from "../../../api/reviews";
 
 const VELOCIDAD = 0.35; // píxeles por fotograma
 const ESPERA = 1800; // milisegundos parada en cada extremo
+const TRAMO = 0.08; // ancho del tramo blanco de la barra de recorrido
 
 function Estrellas({ nota }: { nota: number }) {
   return (
@@ -112,7 +113,7 @@ export function GoogleReviews() {
     const medir = () => {
       const max = el.scrollWidth - el.clientWidth;
       setSobra(max > 8);
-      setProgreso(max > 8 ? el.scrollLeft / max : 1);
+      setProgreso(max > 8 ? el.scrollLeft / max : 0);
     };
     medir();
     el.addEventListener("scroll", medir, { passive: true });
@@ -193,7 +194,6 @@ export function GoogleReviews() {
       <div className="container mx-auto px-5 md:px-6">
         <div className="mt-6 md:mt-10 flex items-center gap-6 md:gap-10">
           <div className="flex flex-1 items-center gap-3">
-            {datos.ejemplo && <span className="font-mono text-[11px] uppercase text-light/60">Ejemplo</span>}
             <div
               role="progressbar"
               aria-label="Recorrido de reseñas"
@@ -202,7 +202,11 @@ export function GoogleReviews() {
               aria-valuenow={Math.round(progreso * 100)}
               className="h-px flex-1 overflow-hidden bg-light/15"
             >
-              <div className="h-full bg-light" style={{ width: `${Math.max(progreso, 0.08) * 100}%` }} />
+              {/* Un tramo blanco fijo que se desplaza con la fila; el resto queda gris */}
+              <div
+                className="h-full bg-light"
+                style={{ width: `${TRAMO * 100}%`, transform: `translateX(${(progreso * (1 - TRAMO)) / TRAMO * 100}%)` }}
+              />
             </div>
           </div>
           <a href={datos.url} target="_blank" rel="noopener noreferrer" className={`shrink-0 ${mobileTextLink}`} style={{ letterSpacing: "0.09em" }}>
