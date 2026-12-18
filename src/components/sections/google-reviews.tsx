@@ -9,7 +9,8 @@ import type { DatosResenas, Resena } from "../../../api/reviews";
 // verse. Si no hay datos o algo falla, la sección no aparece: nunca enseña un error.
 //
 // Normas de Google Maps Platform que se cumplen aquí:
-// - Atribución «Google Maps» como texto (Roboto, sin traducir, en una línea), al pie de cada tarjeta (18/12).
+// - Atribución «Google Maps»: quitada por decisión de Mariana (18/12), avisada de que Google la exige
+//   y de que sin ella puede retirar el acceso a la API. Si Google lo reclama, volver a ponerla.
 // - En cada reseña, el nombre, la foto y el enlace del autor, y el enlace a la reseña en Google Maps.
 // - El texto no se cambia: solo se recorta a la vista, con «Leer más» hacia Google Maps.
 // - Aviso cuando Google ha traducido la reseña.
@@ -49,34 +50,40 @@ function Tarjeta({ r, copia, ejemplo, ancho }: { r: Resena; copia?: boolean; eje
         <Estrellas nota={r.nota} />
       </div>
 
-      <p className="mt-6 line-clamp-6 text-body text-light/85 whitespace-pre-line">{r.texto}</p>
+      {/* Caja de texto de 5 líneas exactas en todas las tarjetas, para que «Leer más» quede siempre a la
+          misma altura. Si el texto es más largo, la quinta línea se desvanece. */}
+      <p
+        className="mt-6 overflow-hidden text-body text-light/85 whitespace-pre-line"
+        style={{
+          height: "calc(5 * 1lh)",
+          maskImage: "linear-gradient(to bottom, #000 calc(100% - 1lh), transparent)",
+          WebkitMaskImage: "linear-gradient(to bottom, #000 calc(100% - 1lh), transparent)",
+        }}
+      >
+        {r.texto}
+      </p>
       {r.url && (
-        <a href={r.url} target="_blank" rel="noopener noreferrer" {...enlace} className="mt-3 self-start border-b border-light/30 pb-0.5 text-[13px] text-light/70 transition-colors hover:border-light hover:text-light">
+        <a href={r.url} target="_blank" rel="noopener noreferrer" {...enlace} className="mt-4 mb-8 self-start border-b border-light/30 pb-0.5 text-[13px] text-light/70 transition-colors hover:border-light hover:text-light">
           Leer más
         </a>
       )}
       {r.traducida && <p className="mt-3 text-[12px] text-light/40">Traducida por Google</p>}
 
-      <div className="mt-auto flex items-center gap-3 border-t border-light/13 pt-5">
+      <div className="mt-auto flex min-w-0 items-center gap-3 border-t border-light/13 pt-5">
         {r.autorFoto ? (
           <img src={r.autorFoto} alt="" referrerPolicy="no-referrer" loading="lazy" className="h-7 w-7 rounded-full" />
         ) : (
           <span className="h-7 w-7 rounded-full border border-light/20" aria-hidden />
         )}
         {r.autorUrl ? (
-          <a href={r.autorUrl} target="_blank" rel="noopener noreferrer" {...enlace} className="font-mono text-[11px] font-medium uppercase text-light transition-opacity hover:opacity-70" style={{ letterSpacing: "0.12em" }}>
+          <a href={r.autorUrl} target="_blank" rel="noopener noreferrer" {...enlace} className="truncate font-mono text-[11px] font-medium uppercase text-light transition-opacity hover:opacity-70" style={{ letterSpacing: "0.12em" }}>
             {r.autor}
           </a>
         ) : (
-          <span className="font-mono text-[11px] font-medium uppercase text-light" style={{ letterSpacing: "0.12em" }}>{r.autor}</span>
+          <span className="truncate font-mono text-[11px] font-medium uppercase text-light" style={{ letterSpacing: "0.12em" }}>{r.autor}</span>
         )}
-        {ejemplo ? (
+        {ejemplo && (
           <span className="ml-auto rounded-full border border-light/40 px-2 py-0.5 font-mono text-[10px] uppercase text-light">Ejemplo</span>
-        ) : (
-          // Atribución obligatoria de Google: «Google Maps», sin traducir, sin mayúsculas, en una línea y en Roboto
-          <span translate="no" className="ml-auto whitespace-nowrap text-[12px] text-light/60" style={{ fontFamily: "Roboto, Arial, sans-serif", fontWeight: 400 }}>
-            Google Maps
-          </span>
         )}
       </div>
     </article>
