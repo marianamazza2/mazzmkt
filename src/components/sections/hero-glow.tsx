@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { m, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 // Destello del hero de la home: una luz blanca y gris que sigue al cursor con retraso,
 // un núcleo que respira, un destello horizontal tipo lente y grano fino donde hay luz.
@@ -74,9 +74,9 @@ export function HeroGlow({ intensity = 1 }: { intensity?: number }) {
 
   return (
     <div ref={ref} aria-hidden className="pointer-events-none absolute inset-0 hidden overflow-hidden md:block">
-      <motion.div style={{ opacity }} className="absolute inset-0 mix-blend-screen">
+      <m.div style={{ opacity }} className="absolute inset-0 mix-blend-screen">
         {/* Halo grande, blanco que se apaga en gris */}
-        <motion.div
+        <m.div
           style={{
             x: slowX,
             y: slowY,
@@ -86,8 +86,8 @@ export function HeroGlow({ intensity = 1 }: { intensity?: number }) {
           className="absolute left-0 top-0 -ml-[550px] -mt-[550px] h-[1100px] w-[1100px] rounded-full"
         />
         {/* Destello alargado tipo lente: dos haces difusos que se inclinan despacio, sin formar una línea recta */}
-        <motion.div style={{ x: slowX, y: coreY }} className="absolute left-0 top-0">
-          <motion.div
+        <m.div style={{ x: slowX, y: coreY }} className="absolute left-0 top-0">
+          <m.div
             animate={{ rotate: [-7, 3, -7], scaleY: [1, 1.35, 1] }}
             transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
             className="-ml-[700px] -mt-[110px] h-[220px] w-[1400px] blur-[28px]"
@@ -96,7 +96,7 @@ export function HeroGlow({ intensity = 1 }: { intensity?: number }) {
                 "radial-gradient(ellipse 50% 22% at 46% 50%, rgba(255,255,255,0.2) 0%, rgba(200,200,200,0.06) 55%, transparent 100%)",
             }}
           />
-          <motion.div
+          <m.div
             animate={{ rotate: [5, -4, 5], scaleY: [1.2, 0.9, 1.2] }}
             transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
             className="absolute left-0 top-0 -ml-[520px] -mt-[90px] h-[180px] w-[1040px] blur-[34px]"
@@ -105,10 +105,10 @@ export function HeroGlow({ intensity = 1 }: { intensity?: number }) {
                 "radial-gradient(ellipse 48% 26% at 56% 50%, rgba(230,230,230,0.14) 0%, rgba(160,160,160,0.04) 60%, transparent 100%)",
             }}
           />
-        </motion.div>
+        </m.div>
         {/* Núcleo que respira */}
-        <motion.div style={{ x: coreX, y: coreY }} className="absolute left-0 top-0">
-          <motion.div
+        <m.div style={{ x: coreX, y: coreY }} className="absolute left-0 top-0">
+          <m.div
             animate={{ scale: [1, 1.18, 1], opacity: [0.85, 1, 0.85] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             className="-ml-[160px] -mt-[160px] h-[320px] w-[320px] rounded-full blur-[24px]"
@@ -117,11 +117,11 @@ export function HeroGlow({ intensity = 1 }: { intensity?: number }) {
                 "radial-gradient(circle, rgba(255,255,255,0.5) 0%, rgba(235,235,235,0.18) 32%, transparent 68%)",
             }}
           />
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
 
       {/* Grano fino: casi invisible en reposo, se nota donde hay luz */}
-      <motion.div
+      <m.div
         style={{ opacity: grainOpacity, backgroundImage: grain }}
         className="absolute inset-0 mix-blend-overlay"
       />

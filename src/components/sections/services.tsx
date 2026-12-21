@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { SectionHeading } from "@/components/sections/section-heading";
@@ -75,7 +75,7 @@ export function Services() {
         <div className="mb-6 md:mb-20 grid gap-6 md:grid-cols-[1fr_auto] md:gap-x-10 md:gap-y-0">
           <SectionHeading number="01" hideNumberOnMobile label="Soluciones digitales en Barcelona" title="Lo que hacemos" className="" />
 
-          <motion.p
+          <m.p
             initial="hidden"
             whileInView="shown"
             viewport={{ once: true, amount: 0.8 }}
@@ -84,11 +84,11 @@ export function Services() {
             Creamos <Mark step={0}>tu marca</Mark>, desarrollamos <Mark step={1}>tu web o plataforma</Mark> y{" "}
             <Mark step={2}>automatizamos procesos</Mark> para que tu negocio funcione mejor. Un solo equipo, de la
             estrategia al código.
-          </motion.p>
+          </m.p>
 
         </div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -104,9 +104,9 @@ export function Services() {
               <JourneyStep key={group.id} group={group} index={index} />
             ))}
           </div>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -121,7 +121,7 @@ export function Services() {
             VER TODOS LOS SERVICIOS
             <ArrowRight className="hidden md:block h-4 w-4" strokeWidth={1.5} />
           </TransitionLink>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

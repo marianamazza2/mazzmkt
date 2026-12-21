@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { m, AnimatePresence, useInView } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { Isotipo } from "@/components/brand/isotipo";
@@ -40,7 +40,7 @@ export function ProjectTile({
   const soon = Boolean(project.comingSoon);
 
   return (
-    <motion.div
+    <m.div
       initial={revealOnScroll ? { opacity: 0, y: 40 } : { opacity: 1, y: 0 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
@@ -67,7 +67,7 @@ export function ProjectTile({
               con un velo oscuro sobre el fondo para que destaque */}
           <AnimatePresence>
             {wide && isCentered && project.image && (
-              <motion.div
+              <m.div
                 key="velo"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -79,7 +79,7 @@ export function ProjectTile({
           </AnimatePresence>
           <AnimatePresence>
             {wide && isCentered && project.image && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, scale: 0.88, rotate: -2 }}
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
                 exit={{ opacity: 0, scale: 0.88, rotate: 2 }}
@@ -87,7 +87,7 @@ export function ProjectTile({
                 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-[65%] h-[65%] shadow-xl overflow-hidden rounded-sm pointer-events-none hidden md:block"
               >
                 <img src={project.image} alt="" aria-hidden="true" className="w-full h-full object-cover" />
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
           {/* En proceso: etiqueta fija y, al pulsar, aviso sobre la imagen */}
@@ -101,7 +101,7 @@ export function ProjectTile({
           )}
           <AnimatePresence>
             {soon && soonShown && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -118,7 +118,7 @@ export function ProjectTile({
                 <span className="max-w-[30ch] text-[13px] md:text-[15px] leading-[1.5] text-light/70">
                   Estamos trabajando en este proyecto. Muy pronto podrás verlo completo.
                 </span>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
           <Isotipo className="absolute bottom-4 right-4 h-[26px] w-[28px] text-light/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]" />
@@ -133,7 +133,7 @@ export function ProjectTile({
           </span>
         </div>
       </TileWrapper>
-    </motion.div>
+    </m.div>
   );
 }
 

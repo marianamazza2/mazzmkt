@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from "react";
-import { motion, AnimatePresence, LayoutGroup, useMotionValue, useSpring } from "framer-motion";
+import { m, AnimatePresence, LayoutGroup, useMotionValue, useSpring } from "framer-motion";
 import { ArrowDown, Check, ChevronDown, Grid3X3, List, Search, X } from "lucide-react";
 import { FilterToggle } from "@/components/ui/filter-toggle";
 import { ProjectTile } from "./project-tile";
@@ -123,7 +123,7 @@ export function ProjectsGrid({ projects }: ProjectsGridProps) {
             >
               <Search className="h-4 w-4" />
             </button>
-            <motion.div
+            <m.div
               initial={false}
               animate={{ width: isSearchOpen ? 200 : 0 }}
               transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
@@ -159,7 +159,7 @@ export function ProjectsGrid({ projects }: ProjectsGridProps) {
                   <X className="h-4 w-4" />
                 </button>
               )}
-            </motion.div>
+            </m.div>
           </div>
 
           {/* View Mode Toggle — hidden on mobile */}
@@ -228,7 +228,7 @@ export function ProjectsGrid({ projects }: ProjectsGridProps) {
 
         <AnimatePresence>
           {isMobileFilterOpen && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: -6, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -6, scale: 0.98 }}
@@ -270,7 +270,7 @@ export function ProjectsGrid({ projects }: ProjectsGridProps) {
                   </button>
                 );
               })}
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>
@@ -278,7 +278,7 @@ export function ProjectsGrid({ projects }: ProjectsGridProps) {
       {/* Active Filters Indicator */}
       <AnimatePresence>
         {hasActiveFilters && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
@@ -293,7 +293,7 @@ export function ProjectsGrid({ projects }: ProjectsGridProps) {
             >
               Limpiar filtros
             </button>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
@@ -302,7 +302,7 @@ export function ProjectsGrid({ projects }: ProjectsGridProps) {
         <LayoutGroup>
           <AnimatePresence mode="popLayout">
             {filteredProjects.length > 0 ? (
-              <motion.div
+              <m.div
                 layout
                 className={
                   viewMode === "list"
@@ -313,7 +313,7 @@ export function ProjectsGrid({ projects }: ProjectsGridProps) {
                 }
               >
                 {filteredProjects.map((project, index) => (
-                  <motion.div
+                  <m.div
                     key={project.id}
                     layout
                     initial={{ opacity: 0, scale: 0.97 }}
@@ -332,11 +332,11 @@ export function ProjectsGrid({ projects }: ProjectsGridProps) {
                     ) : (
                       <ProjectTile project={project} index={index} wide={viewMode === "showcase"} eager={index === 0} headingLevel={2} />
                     )}
-                  </motion.div>
+                  </m.div>
                 ))}
-              </motion.div>
+              </m.div>
             ) : (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 className="py-20 text-center"
@@ -345,14 +345,14 @@ export function ProjectsGrid({ projects }: ProjectsGridProps) {
                 <button onClick={clearFilters} className="text-light underline hover:no-underline">
                   Limpiar filtros
                 </button>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </LayoutGroup>
 
         {/* Load More - for future pagination */}
         {filteredProjects.length >= 12 && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
@@ -362,7 +362,7 @@ export function ProjectsGrid({ projects }: ProjectsGridProps) {
               Cargar más proyectos
               <ArrowDown className="h-4 w-4" strokeWidth={1.5} />
             </button>
-          </motion.div>
+          </m.div>
         )}
       </div>
 
@@ -387,7 +387,7 @@ function ProjectListItem({
   onMouseLeave: () => void;
 }) {
   return (
-    <motion.a
+    <m.a
       href={`/proyectos/${project.slug}`}
       className="group flex items-center gap-6 p-6 border border-light/30 hover:border-light transition-all duration-300 rounded-sm"
       whileHover={{ x: 8 }}
@@ -427,7 +427,7 @@ function ProjectListItem({
       </div>
 
       <Molinillo className="h-[18px] w-[18px] text-light" />
-    </motion.a>
+    </m.a>
   );
 }
 
@@ -451,7 +451,7 @@ function FloatingPreview({ project }: { project: Project | null }) {
   return (
     <AnimatePresence>
       {project?.image && (
-        <motion.div
+        <m.div
           key={project.id}
           className="fixed pointer-events-none z-[9999]"
           style={{
@@ -472,7 +472,7 @@ function FloatingPreview({ project }: { project: Project | null }) {
               className="w-full h-full object-cover"
             />
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

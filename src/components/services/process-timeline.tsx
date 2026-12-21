@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { m, useInView, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
 import { Highlighted } from "@/components/ui/underline-mark";
 
@@ -51,7 +51,7 @@ export function ProcessTimeline({ steps, label = "Cómo trabajamos", mobileNote 
           const isLast = i === steps.length - 1;
           const isFirst = i === 0;
           return (
-            <motion.li
+            <m.li
               key={step.title}
               initial={{ opacity: 0, y: 8 }}
               animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
@@ -77,7 +77,7 @@ export function ProcessTimeline({ steps, label = "Cómo trabajamos", mobileNote 
                 </h3>
                 <p className="text-[14px] leading-[1.5] md:text-[16px] md:leading-[1.6] text-[#a1a1a1]"><Highlighted text={step.description} /></p>
               </div>
-            </motion.li>
+            </m.li>
           );
         })}
       </ol>

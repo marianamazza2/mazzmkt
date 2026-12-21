@@ -11,6 +11,9 @@
     "images": "node -e \"import('./src/plugins/vite-plugin-webp.ts').then(m => m.optimizeImages('public/images'))\""
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/inter-tight": "^5.3.1",
     "@tanstack/react-router": "^1.159.5",
     "@vercel/functions": "^3.10.6",
     "class-variance-authority": "^0.7.1",

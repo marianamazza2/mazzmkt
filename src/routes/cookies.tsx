@@ -151,17 +151,6 @@ function CookiesPage() {
                 </p>
               </div>
 
-              {/* Google Fonts */}
-              <div className="mb-8">
-                <h3 className="font-semibold mb-1">Google Fonts</h3>
-                <p className="text-body text-light/67 mb-3">Se carga siempre, sin necesidad de consentimiento previo, ya que es técnicamente necesario para mostrar la tipografía del Sitio.</p>
-                <p className="text-body text-light/67">
-                  <strong className="text-light">Empresa:</strong> Google LLC, EE. UU.{" "}
-                  <strong className="text-light ml-2">Datos recogidos:</strong> dirección IP y user-agent para servir la tipografía DM Sans. No instala cookies, pero realiza solicitudes a <em>fonts.googleapis.com</em>.{" "}
-                  <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline ml-1">Política de privacidad</a>
-                </p>
-              </div>
-
               {/* Formspree */}
               <div className="mb-8">
                 <h3 className="font-semibold mb-1">Formspree</h3>

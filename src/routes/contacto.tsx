@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useState } from "react";
@@ -93,7 +93,7 @@ function ContactoPage() {
         <div className="container mx-auto px-5 md:px-6">
           <div className="grid lg:grid-cols-[1.08fr_0.92fr] gap-8 lg:gap-20 items-start">
             {/* Form */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -154,10 +154,10 @@ function ContactoPage() {
                   </button>
                 </form>
               )}
-            </motion.div>
+            </m.div>
 
             {/* Contact Info */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -228,7 +228,7 @@ function ContactoPage() {
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 export function Cursor() {
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -32,7 +32,7 @@ export function Cursor() {
   }
 
   return (
-    <motion.div
+    <m.div
       className="pointer-events-none fixed z-50 hidden lg:block mix-blend-difference"
       animate={{
         x: position.x - 8,
@@ -47,6 +47,6 @@ export function Cursor() {
       }}
     >
       <div className="h-4 w-4 rounded-full bg-light" />
-    </motion.div>
+    </m.div>
   );
 }

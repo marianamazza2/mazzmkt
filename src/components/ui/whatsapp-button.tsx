@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -21,7 +21,7 @@ export function WhatsAppButton() {
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
   return (
-    <motion.a
+    <m.a
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
@@ -36,6 +36,6 @@ export function WhatsAppButton() {
       data-ubicacion="boton_flotante"
     >
       <WhatsAppIcon className="h-5 w-5 md:h-6 md:w-6" />
-    </motion.a>
+    </m.a>
   );
 }

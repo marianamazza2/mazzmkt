@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { ProductSpotlight } from "@/components/product/product-spotlight";
 
@@ -16,14 +16,14 @@ export function AiAgents() {
           title="Un recepcionista que no duerme."
           className="mb-6"
         />
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
           <ProductSpotlight onLight className="border border-light/13" />
-        </motion.div>
+        </m.div>
       </div>
 
       <div className="container mx-auto hidden md:block md:px-6">
@@ -44,14 +44,14 @@ export function AiAgents() {
               className=""
             />
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
               <ProductSpotlight onLight duplicate />
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </div>

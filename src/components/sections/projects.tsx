@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { projects as allProjects } from "@/data/projects";
@@ -49,7 +49,7 @@ export function Projects() {
     <section className="bg-dark py-16 border-t border-light/10 md:border-t-0 md:py-20 relative overflow-hidden">
       <div className="container mx-auto px-5 md:px-6 relative">
         {/* Cabecera: título a la izquierda; contador y flechas a la derecha */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -86,7 +86,7 @@ export function Projects() {
               <ArrowRight className="h-4 w-4 md:h-5 md:w-5" strokeWidth={1.5} />
             </button>
           </div>
-        </motion.div>
+        </m.div>
 
         {/* El carrusel sale del contenedor por la derecha hasta el borde de la pantalla,
             para que la siguiente tarjeta asome */}

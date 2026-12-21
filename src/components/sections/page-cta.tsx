@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { ArrowRight } from "lucide-react";
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { trackEvent } from "@/lib/analytics";
 import { MolinilloQueMira } from "@/components/brand/molinillo-que-mira";
@@ -18,7 +18,7 @@ function AnimatedText({
   return (
     <span ref={ref} className="inline-block">
       {text.split("").map((char, i) => (
-        <motion.span
+        <m.span
           key={i}
           className="inline-block"
           // Comienza por debajo de la máscara (más alta ahora por el margen de los trazos)
@@ -31,7 +31,7 @@ function AnimatedText({
           }}
         >
           {char === " " ? " " : char}
-        </motion.span>
+        </m.span>
       ))}
     </span>
   );
@@ -91,7 +91,7 @@ export function PageCTA({
                 >
                   <AnimatedText text={lastLine} delay={firstLines.length * 0.4} />
                 </div>
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -108,12 +108,12 @@ export function PageCTA({
                   {bookCall ? "RESERVAR LLAMADA" : "COMENZAR"}
                   <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                 </TransitionLink>
-                </motion.div>
+                </m.div>
               </div>
             </div>
           </div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -130,7 +130,7 @@ export function PageCTA({
               {bookCall ? "RESERVAR LLAMADA" : "COMENZAR"}
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </TransitionLink>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>
