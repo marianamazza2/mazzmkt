@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { SectionHeading } from "@/components/sections/section-heading";
 
 // Home · 02 Por qué MAZZMKT: el diferencial, todo el recorrido con un solo estudio.
@@ -45,7 +45,7 @@ export function WhyUs() {
         </div>
 
         {/* Comparación en un bloque blanco compacto: filas cortas, "lo habitual" en gris y MAZZMKT en negro */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -80,7 +80,7 @@ export function WhyUs() {
               </p>
             </div>
           ))}
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

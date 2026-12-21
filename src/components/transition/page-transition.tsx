@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useTransition } from "./transition-context";
 
 const PANEL_COUNT = 5;
@@ -14,7 +14,7 @@ export function PageTransition() {
   return (
     <div className="fixed inset-0 z-[999] flex pointer-events-none">
       {Array.from({ length: PANEL_COUNT }).map((_, i) => (
-        <motion.div
+        <m.div
           key={i}
           className="flex-1 bg-dark"
           initial={

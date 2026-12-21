@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { SectionHeading } from "@/components/sections/section-heading";
 
@@ -59,7 +59,7 @@ export function CollapsibleSection({
           </span>
         </button>
       </div>
-      <motion.div
+      <m.div
         id={`${id}-panel`}
         initial={false}
         animate={open ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
@@ -70,7 +70,7 @@ export function CollapsibleSection({
         inert={!open}
       >
         <div className="pb-10 md:pb-16">{children}</div>
-      </motion.div>
+      </m.div>
     </section>
   );
 }

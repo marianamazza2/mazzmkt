@@ -119,7 +119,6 @@ function PrivacidadPage() {
                   ["Gestión del formulario de contacto", "Consentimiento al enviarlo"],
                   ["Enviarte el análisis del auditor web y contactarte sobre él", "Consentimiento al aceptar esta política"],
                   ["Enviarte novedades y ofertas por correo (solo si marcas la casilla)", "Consentimiento expreso, que puedes retirar en cualquier momento"],
-                  ["Servir la tipografía DM Sans (Google Fonts)", "Interés legítimo en la presentación correcta del sitio"],
                   ["Alojamiento e infraestructura (Vercel)", "Interés legítimo en la operación del servicio"],
                   ["Recordar tus preferencias de cookies", "Interés legítimo en respetar tus elecciones"],
                 ].map(([fin, base], i) => (

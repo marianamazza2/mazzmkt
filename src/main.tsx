@@ -2,6 +2,14 @@ import ReactDOM from "react-dom/client";
 import { RouterProvider } from "@tanstack/react-router";
 import { HelmetProvider } from "react-helmet-async";
 import { createAppRouter } from "./router";
+// Tipografías servidas desde la propia web (antes, Google Fonts): sin ir a otro servidor antes de pintar.
+// Cada archivo lleva su rango de caracteres, así que el navegador solo descarga los que usa la página.
+import "@fontsource-variable/dm-sans/opsz.css";
+import "@fontsource/inter-tight/600.css";
+import "@fontsource/inter-tight/700.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/ibm-plex-mono/600.css";
 import "./styles/globals.css";
 
 const router = createAppRouter();

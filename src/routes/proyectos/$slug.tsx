@@ -1,6 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { projects } from "@/data/projects";
 import { useState, useRef, useEffect, useCallback } from "react";
@@ -197,7 +197,7 @@ function ProjectPage() {
           {images.length > 0 ? (
             <div className="grid grid-cols-2 gap-4">
               {images.map((src, index) => (
-                <motion.div
+                <m.div
                   key={index}
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -217,11 +217,11 @@ function ProjectPage() {
                     className="w-full h-auto block cursor-pointer active:opacity-90 transition-opacity"
                     onClick={() => openSlider(index)}
                   />
-                </motion.div>
+                </m.div>
               ))}
             </div>
           ) : (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -234,7 +234,7 @@ function ProjectPage() {
                   0{project.id}
                 </span>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </div>
       </section>
@@ -242,7 +242,7 @@ function ProjectPage() {
       {/* Mobile Image Slider */}
       <AnimatePresence>
         {sliderOpen && (
-          <motion.div
+          <m.div
             className="fixed inset-0 z-50 flex items-center justify-center"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -280,7 +280,7 @@ function ProjectPage() {
                 </button>
 
                 <AnimatePresence mode="wait">
-                  <motion.img
+                  <m.img
                     key={sliderIndex}
                     src={images[sliderIndex]}
                     alt={altFor(images[sliderIndex], sliderIndex)}
@@ -306,14 +306,14 @@ function ProjectPage() {
                 {sliderIndex + 1} / {images.length}
               </p>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* Results */}
       {project.results.length > 0 && <section className="bg-dark py-14 md:py-24">
         <div className="container mx-auto px-6">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -334,11 +334,11 @@ function ProjectPage() {
             >
               Impacto medible en el negocio
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {project.results.map((result, index) => (
-              <motion.div
+              <m.div
                 key={result.metric}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -355,7 +355,7 @@ function ProjectPage() {
                 <p className="text-[13px] font-medium text-light uppercase tracking-widest font-mono">
                   {result.metric}
                 </p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -397,7 +397,7 @@ function ProjectAccordion({
         </span>
       </button>
       {/* Siempre en el HTML (Google lo lee aunque esté cerrado); cerrado, solo se oculta */}
-      <motion.div
+      <m.div
         id={`project-${id}-content`}
         initial={false}
         animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
@@ -408,7 +408,7 @@ function ProjectAccordion({
         <div className={`text-body space-y-4 pb-6 text-light/67 md:pb-8 ${contentClassName}`}>
           {children}
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

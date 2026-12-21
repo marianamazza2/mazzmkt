@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { imageSize } from "@/lib/image-size";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 import { SEOHead } from "@/components/seo/SEOHead";
 import { ArrowUpRight } from "lucide-react";
@@ -77,7 +77,7 @@ function Columnas({ items }: { items: { title: string; text: string; short: stri
   return (
     <div className="grid md:grid-cols-2 lg:grid-cols-4 md:gap-6">
       {items.map((item, index) => (
-        <motion.div
+        <m.div
           key={item.title}
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -93,7 +93,7 @@ function Columnas({ items }: { items: { title: string; text: string; short: stri
             <span className="md:hidden">{item.short}</span>
             <span className="hidden md:inline">{item.text}</span>
           </p>
-        </motion.div>
+        </m.div>
       ))}
     </div>
   );
@@ -140,7 +140,7 @@ function SobreMiPage() {
       <section id="quienes-somos" className="bg-dark border-t border-light/13 py-16 md:border-t-0 md:py-20 max-md:order-3">
         <div className="container mx-auto px-5 md:px-6">
           <SectionHeading number="02" hideNumberOnMobile label="Detrás de MAZZMKT" title="Historia" />
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -200,7 +200,7 @@ function SobreMiPage() {
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
               </a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -214,7 +214,7 @@ function SobreMiPage() {
           <div className="hidden md:block">
             <SectionHeading number="03" label="La fundadora" title="Quién está detrás" />
           </div>
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -256,7 +256,7 @@ function SobreMiPage() {
                 <span className="hidden md:inline">{fundadora.equipo}</span>
               </p>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
       </div>

@@ -1,14 +1,14 @@
 import { Fragment } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 
 // Frase destacada: pasa de gris a blanco, una detrás de otra, y va en seminegrita.
 // Sin subrayado, para que no se confunda con un enlace (los enlaces son los subrayados).
-// Va dentro de un motion.p con initial="hidden" y whileInView="shown" (o de <MarkedText>).
+// Va dentro de un m.p con initial="hidden" y whileInView="shown" (o de <MarkedText>).
 // Con movimiento reducido aparece ya en blanco.
 export function Mark({ step, children }: { step: number; children: React.ReactNode }) {
   const reduced = useReducedMotion();
   return (
-    <motion.span
+    <m.span
       variants={{
         hidden: { color: reduced ? "#ffffff" : "#a1a1a1" },
         shown: {
@@ -19,7 +19,7 @@ export function Mark({ step, children }: { step: number; children: React.ReactNo
       className="font-semibold"
     >
       {children}
-    </motion.span>
+    </m.span>
   );
 }
 
@@ -44,14 +44,14 @@ export function Marks({ text }: { text: string }) {
 // Párrafo con frases marcadas que se destacan al entrar en pantalla
 export function MarkedText({ text, className }: { text: string; className?: string }) {
   return (
-    <motion.p initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.8 }} className={className}>
+    <m.p initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.8 }} className={className}>
       <Marks text={text} />
-    </motion.p>
+    </m.p>
   );
 }
 
 // Lo mismo, sin animación: las [[frases]] van ya en blanco y seminegrita.
-// Para textos que no van en un motion.p (proceso, explicación de servicios relacionados…).
+// Para textos que no van en un m.p (proceso, explicación de servicios relacionados…).
 export function Highlighted({ text }: { text: string }) {
   return (
     <>

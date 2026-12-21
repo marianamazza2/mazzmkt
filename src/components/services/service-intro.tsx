@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { Marks } from "@/components/ui/underline-mark";
@@ -47,7 +47,7 @@ export function ServiceIntro({
       )}
       <div className="hidden md:block">
       {note && (
-        <motion.p
+        <m.p
           initial="hidden"
           whileInView="shown"
           viewport={{ once: true, amount: 0.8 }}
@@ -65,7 +65,7 @@ export function ServiceIntro({
               </TransitionLink>
             </>
           )}
-        </motion.p>
+        </m.p>
       )}
       </div>
       {parts && (

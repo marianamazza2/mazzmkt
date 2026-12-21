@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { CalendarCheck, Clock, Globe, MessageCircle } from "lucide-react";
 import { Molinillo } from "@/components/brand/molinillo";
 import { SectionHeading } from "@/components/sections/section-heading";
@@ -85,7 +85,7 @@ function ChatMockup({ businessName, conversation }: { businessName: string; conv
       {/* Messages */}
       <div className="px-4 py-4 flex flex-col gap-2.5 min-h-[300px] md:min-h-[320px]">
         {conversation.slice(0, visible).map((msg, i) => (
-          <motion.div
+          <m.div
             key={i}
             initial={{ opacity: 0, y: 12, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -100,18 +100,18 @@ function ChatMockup({ businessName, conversation }: { businessName: string; conv
             }
           >
             {msg.text}
-          </motion.div>
+          </m.div>
         ))}
 
         {typing && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             className="self-start px-4 py-2 rounded-2xl rounded-bl-md"
             style={{ background: "#ffffff" }}
           >
             <TypingDots />
-          </motion.div>
+          </m.div>
         )}
       </div>
     </div>
@@ -150,7 +150,7 @@ export function ReceptionistDemo({
               subtitleClassName="hidden md:block"
             />
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -166,9 +166,9 @@ export function ReceptionistDemo({
                   </div>
                 );
               })}
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -176,17 +176,17 @@ export function ReceptionistDemo({
               className="hidden md:block"
             >
               {cta}
-            </motion.div>
+            </m.div>
           </div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
             <ChatMockup businessName={businessName} conversation={conversation} />
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

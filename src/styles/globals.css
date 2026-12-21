@@ -27,7 +27,7 @@
   --color-brand-900: #000000;
 
   /* Tipografia */
-  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
   --font-heading: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { trackEvent } from "@/lib/analytics";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { useRouterState } from "@tanstack/react-router";
 import { ArrowRight, ChevronDown, Instagram, Linkedin, Menu, Phone, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -142,7 +142,7 @@ export function Header() {
                         pt-6 hace de puente para que no se cierre al bajar el ratón */}
                     <AnimatePresence>
                       {isOpen && (
-                        <motion.div
+                        <m.div
                           id="menu-panel"
                           initial={{ opacity: 0, y: -6 }}
                           animate={{ opacity: 1, y: 0 }}
@@ -195,7 +195,7 @@ export function Header() {
                               );
                             })}
                           </ul>
-                        </motion.div>
+                        </m.div>
                       )}
                     </AnimatePresence>
                   </div>
@@ -219,7 +219,7 @@ export function Header() {
       {/* Mobile Fullscreen Overlay */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -309,7 +309,7 @@ export function Header() {
                     </div>
                     <AnimatePresence initial={false}>
                       {isOpen && (
-                        <motion.ul
+                        <m.ul
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
@@ -348,7 +348,7 @@ export function Header() {
                               </li>
                             );
                           })}
-                        </motion.ul>
+                        </m.ul>
                       )}
                     </AnimatePresence>
                   </div>
@@ -386,7 +386,7 @@ export function Header() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 type Option<T> = { value: T; label: string };
 
@@ -35,7 +35,7 @@ export function FilterToggle<T extends string | null>({
             style={{ letterSpacing: "0.09em" }}
           >
             {isActive && (
-              <motion.span
+              <m.span
                 layoutId={layoutId}
                 className="absolute inset-0 rounded-full bg-light"
                 transition={{ type: "spring", stiffness: 380, damping: 32 }}

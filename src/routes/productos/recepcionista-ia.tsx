@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { PageHero } from "@/components/sections/page-hero";
@@ -137,14 +137,14 @@ function TiqsiPage() {
               <SectionHeading number="04" label="Negocios que ya la usan" title="Lo que dicen" />
               <div className="grid gap-8 md:grid-cols-2 md:gap-6">
                 {testimonials.map((t) => (
-                  <motion.figure key={t.name} {...reveal} className="border-t border-light/13 pt-6">
+                  <m.figure key={t.name} {...reveal} className="border-t border-light/13 pt-6">
                     <blockquote className="text-[18px] md:text-[22px] font-medium leading-[1.4] text-light">
                       &laquo;{t.quote}&raquo;
                     </blockquote>
                     <figcaption className="mt-5 font-mono text-[12px] uppercase text-[#a1a1a1]" style={{ letterSpacing: "0.08em" }}>
                       {t.name} · {t.role}
                     </figcaption>
-                  </motion.figure>
+                  </m.figure>
                 ))}
               </div>
             </section>

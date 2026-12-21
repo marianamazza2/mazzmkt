@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { loadAnalytics } from "@/lib/analytics";
 
@@ -59,7 +59,7 @@ export function CookieBanner() {
       {visible && (
         <>
           {/* Overlay */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -69,7 +69,7 @@ export function CookieBanner() {
           />
 
           {/* Modal */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -88,7 +88,7 @@ export function CookieBanner() {
               <AnimatePresence mode="wait">
                 {!showPrefs ? (
                   /* ── Vista principal ── */
-                  <motion.div
+                  <m.div
                     key="main"
                     initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -160,10 +160,10 @@ export function CookieBanner() {
                         </button>
                       </div>
                     </div>
-                  </motion.div>
+                  </m.div>
                 ) : (
                   /* ── Vista preferencias ── */
-                  <motion.div
+                  <m.div
                     key="prefs"
                     initial={{ opacity: 0, x: 12 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -217,11 +217,11 @@ export function CookieBanner() {
                     >
                       Guardar preferencias
                     </button>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>
-          </motion.div>
+          </m.div>
         </>
       )}
     </AnimatePresence>

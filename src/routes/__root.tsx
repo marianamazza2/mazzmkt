@@ -10,6 +10,12 @@ import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { CookieBanner } from "@/components/ui/cookie-banner";
 import { installWhatsappTracking } from "@/lib/analytics";
 import { useEffect } from "react";
+import { LazyMotion } from "framer-motion";
+// Las dos tipografías de lo primero que se ve (titular y texto), pedidas desde el principio
+import fuenteTitular from "@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2?url";
+import fuenteTexto from "@fontsource-variable/dm-sans/files/dm-sans-latin-opsz-normal.woff2?url";
+
+const cargarAnimaciones = () => import("@/lib/motion-features").then((r) => r.default);
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -69,10 +75,14 @@ function RootComponent() {
   return (
     <>
       <Helmet>
+        <link rel="preload" as="font" type="font/woff2" href={fuenteTitular} crossOrigin="" />
+        <link rel="preload" as="font" type="font/woff2" href={fuenteTexto} crossOrigin="" />
         <script type="application/ld+json">
           {JSON.stringify(organizationSchema)}
         </script>
       </Helmet>
+      {/* Las animaciones cargan sus funciones aparte, después de pintar: el código inicial pesa menos */}
+      <LazyMotion features={cargarAnimaciones}>
       <SmoothScroll>
         <TransitionProvider>
           <Header />
@@ -90,6 +100,7 @@ function RootComponent() {
           <PageTransition />
         </TransitionProvider>
       </SmoothScroll>
+      </LazyMotion>
     </>
   );
 }

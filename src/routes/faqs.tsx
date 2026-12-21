@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { formatPrecio, precios } from "@/data/precios";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { useState } from "react";
 import { PageHero } from "@/components/sections/page-hero";
@@ -417,7 +417,7 @@ function FAQsPage() {
 
             <AnimatePresence>
               {isMobileFilterOpen && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: -6, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -6, scale: 0.98 }}
@@ -451,13 +451,13 @@ function FAQsPage() {
                       </button>
                     );
                   })}
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>
 
           <AnimatePresence mode="wait">
-            <motion.div
+            <m.div
               key={activeCategory}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -468,7 +468,7 @@ function FAQsPage() {
                 const isOpen = openId === faq.id;
 
                 return (
-                  <motion.div
+                  <m.div
                     key={faq.id}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -516,7 +516,7 @@ function FAQsPage() {
                     </button>
 
                     {/* Answer: siempre en el HTML (Google la lee aunque esté cerrada); cerrada, solo se oculta */}
-                    <motion.div
+                    <m.div
                       id={`faq-${faq.id}-answer`}
                       initial={false}
                       animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
@@ -531,7 +531,7 @@ function FAQsPage() {
                               ))}
                             </div>
                             {faq.highlight && (
-                              <motion.div
+                              <m.div
                                 initial={false}
                                 animate={isOpen ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
                                 transition={{ delay: isOpen ? 0.2 : 0 }}
@@ -544,14 +544,14 @@ function FAQsPage() {
                                 <span className="text-light text-[13px] md:text-[15px] font-medium">
                                   {faq.highlight}
                                 </span>
-                              </motion.div>
+                              </m.div>
                             )}
                           </div>
-                    </motion.div>
-                  </motion.div>
+                    </m.div>
+                  </m.div>
                 );
               })}
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </div>
       </section>
@@ -559,7 +559,7 @@ function FAQsPage() {
       {/* Quick Stats */}
       <section className="bg-dark py-14 md:py-20">
         <div className="container mx-auto px-5 md:px-6">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -570,14 +570,14 @@ function FAQsPage() {
               <span className="inline-block w-8 h-[1px] bg-light/60" />
               EN NÚMEROS
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid grid-cols-2 gap-8 md:gap-12 justify-items-center text-center">
             {[
               { number: "50%", label: "SEÑAL INICIAL", sublabel: "para comenzar" },
               { number: "24H", label: "RESPUESTA", sublabel: "garantizada" },
             ].map((stat, index) => (
-              <motion.div
+              <m.div
                 key={stat.label}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -594,7 +594,7 @@ function FAQsPage() {
                   {stat.label}
                 </p>
                 <p className="text-xs text-light">{stat.sublabel}</p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>

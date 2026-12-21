@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { m, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useRef } from "react";
 import type { ServiceItem } from "@/types";
 
@@ -30,7 +30,7 @@ export function ServiceCard({ service, index }: { service: ServiceItem; index: n
 
   const body = (
     <div className="relative border border-light/13 h-full hover:border-light hover:bg-light transition-all duration-300 overflow-hidden rounded-sm">
-      <motion.div
+      <m.div
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-0"
         style={{ background: glow }}
       />
@@ -59,7 +59,7 @@ export function ServiceCard({ service, index }: { service: ServiceItem; index: n
   );
 
   return (
-    <motion.div
+    <m.div
       ref={cardRef}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -70,6 +70,6 @@ export function ServiceCard({ service, index }: { service: ServiceItem; index: n
       className="group relative h-full"
     >
       {body}
-    </motion.div>
+    </m.div>
   );
 }

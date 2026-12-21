@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ArrowDown, ArrowRight, RotateCcw } from "lucide-react";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { PageHero } from "@/components/sections/page-hero";
@@ -63,7 +63,7 @@ function MensajeCarga() {
         <span className="relative inline-flex h-3 w-3 rounded-full bg-light" />
       </span>
       <AnimatePresence mode="wait">
-        <motion.p
+        <m.p
           key={i}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -73,7 +73,7 @@ function MensajeCarga() {
           style={{ letterSpacing: "0.13em" }}
         >
           {mensajesCarga[i]}…
-        </motion.p>
+        </m.p>
       </AnimatePresence>
     </div>
   );
@@ -106,7 +106,7 @@ function Informe({ informe, onReiniciar }: { informe: InformeAuditor; onReinicia
 
       <ol>
         {puntos.map((p, index) => (
-          <motion.li
+          <m.li
             key={p.id}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -128,7 +128,7 @@ function Informe({ informe, onReiniciar }: { informe: InformeAuditor; onReinicia
             >
               {veredictoLabel[p.veredicto]}
             </span>
-          </motion.li>
+          </m.li>
         ))}
       </ol>
 

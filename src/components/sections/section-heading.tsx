@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Marks } from "@/components/ui/underline-mark";
 
 // Cabecera de sección: "01 / ETIQUETA", titular grande y subtítulo opcional.
@@ -37,7 +37,7 @@ export function SectionHeading({
   const muted = onLight ? "text-[#6b6b6b]" : "text-light/60";
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -63,17 +63,17 @@ export function SectionHeading({
       {subtitle &&
         (typeof subtitle === "string" && subtitle.includes("[[") ? (
           // Las [[frases]] se subrayan solas al entrar en pantalla
-          <motion.p
+          <m.p
             initial="hidden"
             whileInView="shown"
             viewport={{ once: true, amount: 0.8 }}
             className={`text-body ${muted} mt-3 md:mt-6 max-w-2xl lg:max-w-[60rem] ${subtitleClassName}`}
           >
             <Marks text={subtitle} />
-          </motion.p>
+          </m.p>
         ) : (
           <p className={`text-body ${muted} mt-3 md:mt-6 max-w-2xl lg:max-w-[60rem] ${subtitleClassName}`}>{subtitle}</p>
         ))}
-    </motion.div>
+    </m.div>
   );
 }

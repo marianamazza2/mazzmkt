@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, useLocation } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { PageHero } from "@/components/sections/page-hero";
@@ -123,7 +123,7 @@ function ServiciosPage() {
                 </div>
 
                 {/* Siempre en el HTML (Google lee los servicios y sigue sus enlaces); cerrado, solo se oculta */}
-                <motion.div
+                <m.div
                       id={panelId}
                       initial={false}
                       animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
@@ -166,7 +166,7 @@ function ServiciosPage() {
                           </TransitionLink>
                         </div>
                       </div>
-                    </motion.div>
+                    </m.div>
               </section>
             );
           })}

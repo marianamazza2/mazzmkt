@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import { useRouterState } from "@tanstack/react-router";
 import { TransitionLink } from "@/components/transition/transition-link";
@@ -92,7 +92,7 @@ export function PageHero({ crumbs, title, subtitle, actions, size = "display", c
 
           {subtitle && (
             // Si el subtítulo es un texto con [[frases]], esas frases se subrayan solas al cargar
-            <motion.p
+            <m.p
               initial="hidden"
               animate="shown"
               // Las variantes solo reparten "shown" a los subrayados; la entrada la hace la clase enter
@@ -101,7 +101,7 @@ export function PageHero({ crumbs, title, subtitle, actions, size = "display", c
               className="enter text-body mt-5 md:mt-8 max-w-2xl lg:max-w-[60rem] text-light/67"
             >
               {typeof subtitle === "string" && subtitle.includes("[[") ? <Marks text={subtitle} /> : subtitle}
-            </motion.p>
+            </m.p>
           )}
 
           {meta && (
