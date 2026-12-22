@@ -250,7 +250,7 @@ function AuditorPage() {
               number="01"
               label="Tu web"
               title="Analiza tu web"
-              subtitle="Escribe tu web y tu correo. En menos de un minuto tendrás aquí debajo un informe de diez puntos, sin tecnicismos: qué está bien, qué se puede mejorar y qué significa para tu negocio. Si quieres, después te contamos cómo mejorarlo."
+              subtitle="Escribe tu web y tu correo y tendrás aquí debajo un informe de diez puntos, sin tecnicismos: qué está bien, qué se puede mejorar y qué significa para tu negocio. Si quieres, después te contamos cómo mejorarlo."
             />
               <form id="auditor-form" onSubmit={analizar} className="w-full max-w-2xl flex flex-col gap-4">
                 <label htmlFor="auditor-email" className="sr-only">
