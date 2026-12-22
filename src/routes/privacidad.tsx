@@ -145,9 +145,9 @@ function PrivacidadPage() {
               </thead>
               <tbody>
                 {[
-                  ["Google LLC (Analytics + Fonts)", "EEUU", "policies.google.com/privacy"],
+                  ["Google LLC (Analytics)", "EEUU", "policies.google.com/privacy"],
                   ["Microsoft Corporation (Clarity)", "EEUU", "privacy.microsoft.com/privacystatement"],
-                  ["Formspree Inc.", "EEUU", "formspree.io/legal/privacy-policy"],
+                  ["Formspree Inc. (formulario de contacto y aviso interno de contactos del auditor)", "EEUU", "formspree.io/legal/privacy-policy"],
                   ["Vercel Inc.", "EEUU", "vercel.com/legal/privacy-policy"],
                   ["Supabase Inc. (datos del auditor, servidores en la UE)", "UE", "supabase.com/privacy"],
                 ].map(([prov, pais, url], i) => (

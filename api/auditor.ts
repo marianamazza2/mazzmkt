@@ -152,6 +152,53 @@ async function guardarContacto(datos: { email: string; url: string; comercial: b
   }
 }
 
+// Aviso a Mariana por email (Formspree, el mismo que el formulario de contacto) de cada contacto nuevo,
+// para poder escribirle el mismo día. Como guardarContacto: nunca bloquea ni rompe el informe.
+const FORMSPREE_AVISO = "https://formspree.io/f/mbdblpjq";
+const TEXTO_RESERVA: Record<string, string> = { si: "sí", no: "no", dudoso: "no se puede comprobar" };
+
+async function avisarContacto(datos: { email: string; url: string; comercial: boolean; informe: InformeAuditor | null }) {
+  const i = datos.informe;
+  const sino = (v: boolean | null | undefined) => (v == null ? "ND" : v ? "sí" : "no");
+  const resumen = !i
+    ? "No se pudo leer la web."
+    : i.estado === "ok"
+      ? [
+          `Móvil: ${sino(i.movil)}`,
+          `HTTPS: ${sino(i.https)}`,
+          `Reserva online: ${i.reserva ? (TEXTO_RESERVA[i.reserva] ?? i.reserva) : "ND"}${i.plataforma ? ` (${i.plataforma})` : ""}`,
+          `Llamada a la acción: ${sino(i.cta)}`,
+          `Año visible: ${i.anio ?? "ND"}`,
+          `Tipo de web: ${i.tipo ?? "ND"}${i.constructor ? ` (${i.constructor})` : ""}`,
+          ...(i.dinamica ? ["Ojo: la web se monta con JavaScript; el análisis puede quedarse corto."] : []),
+        ].join("\n")
+      : "No se pudo leer la web.";
+  try {
+    const res = await fetch(FORMSPREE_AVISO, {
+      method: "POST",
+      // Origen de la web, como un envío del formulario: sin él Formspree puede tomarlo por spam
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Origin: "https://www.mazzmkt.com",
+        Referer: "https://www.mazzmkt.com/auditor",
+      },
+      body: JSON.stringify({
+        _subject: `Auditor web: nuevo contacto (${datos.url.replace(/^https?:\/\//, "")})`,
+        origen: "Auditor web de mazzmkt.com",
+        email: datos.email,
+        web: datos.url,
+        acepta_comunicaciones_comerciales: datos.comercial ? "sí" : "no",
+        resultado: resumen,
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) console.error("auditor: Formspree respondió", res.status, await res.text().catch(() => ""));
+  } catch (error) {
+    console.error("auditor: no se pudo enviar el aviso", error);
+  }
+}
+
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as
     | { email?: unknown; url?: unknown; privacidad?: unknown; comercial?: unknown }
@@ -167,7 +214,8 @@ export async function POST(request: Request) {
   // El correo se guarda aunque la web no se haya podido leer: la persona quiere que la ayudemos.
   // No se guarda si ha llegado al límite diario (ya se guardó en sus análisis anteriores).
   if (respuesta.status !== 429) {
-    waitUntil(guardarContacto({ email, url, comercial: body?.comercial === true, informe }));
+    const contacto = { email, url, comercial: body?.comercial === true, informe };
+    waitUntil(Promise.all([guardarContacto(contacto), avisarContacto(contacto)]));
   }
   return respuesta;
 }
