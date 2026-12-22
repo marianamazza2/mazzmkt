@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { bookingUrl } from "@/data/booking";
 import { ArrowRight } from "lucide-react";
 import { m, useInView } from "framer-motion";
 import { TransitionLink } from "@/components/transition/transition-link";
@@ -34,6 +35,30 @@ function AnimatedText({
         </m.span>
       ))}
     </span>
+  );
+}
+
+// Closing CTA button: "Reservar llamada" opens Calendly in a new tab (when there is a booking link);
+// "Comenzar" goes to /contacto.
+function CtaLink({ bookCall, className }: { bookCall: boolean; className: string }) {
+  const track = () => trackEvent("cta_click", { location: "page_cta", label: bookCall ? "reservar_llamada" : "comenzar" });
+  const content = (
+    <>
+      {bookCall ? "RESERVAR LLAMADA" : "COMENZAR"}
+      <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+    </>
+  );
+  if (bookCall && bookingUrl) {
+    return (
+      <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className={className} style={{ letterSpacing: "0.09em" }} onClick={track}>
+        {content}
+      </a>
+    );
+  }
+  return (
+    <TransitionLink to="/contacto" className={className} style={{ letterSpacing: "0.09em" }} onClick={track}>
+      {content}
+    </TransitionLink>
   );
 }
 
@@ -99,15 +124,10 @@ export function PageCTA({
                   // Centrado con la altura de las minúsculas de "tus ideas"
                   className="hidden md:block shrink-0 md:translate-y-[calc(var(--font-cta)*0.09)]"
                 >
-                <TransitionLink
-                  to="/contacto"
+                <CtaLink
+                  bookCall={bookCall}
                   className="inline-flex items-center justify-center gap-3 rounded-[40px] border border-light/30 px-4 py-[15px] text-[13px] font-semibold uppercase text-light transition-colors hover:border-light font-mono md:px-8"
-                  style={{ letterSpacing: "0.09em" }}
-                  onClick={() => trackEvent("cta_click", { location: "page_cta", label: bookCall ? "reservar_llamada" : "comenzar" })}
-                >
-                  {bookCall ? "RESERVAR LLAMADA" : "COMENZAR"}
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-                </TransitionLink>
+                />
                 </m.div>
               </div>
             </div>
@@ -121,15 +141,10 @@ export function PageCTA({
             // En móvil el botón va debajo del titular
             className="shrink-0 md:hidden"
           >
-            <TransitionLink
-              to="/contacto"
+            <CtaLink
+              bookCall={bookCall}
               className="flex w-full items-center justify-center gap-3 rounded-[40px] border border-light bg-light px-4 py-[15px] text-[13px] font-semibold uppercase text-dark font-mono"
-              style={{ letterSpacing: "0.09em" }}
-              onClick={() => trackEvent("cta_click", { location: "page_cta", label: bookCall ? "reservar_llamada" : "comenzar" })}
-            >
-              {bookCall ? "RESERVAR LLAMADA" : "COMENZAR"}
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-            </TransitionLink>
+            />
           </m.div>
         </div>
       </div>
