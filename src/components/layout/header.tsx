@@ -15,6 +15,8 @@ type NavEntry = {
   /** Prefijo de las direcciones que marcan la entrada como activa */
   section?: string;
   children?: ServicePageLink[];
+  /** En escritorio se muestra como botón: «borde» (secundario) o «relleno» (la acción principal) */
+  boton?: "borde" | "relleno";
 };
 
 const navigation: NavEntry[] = [
@@ -24,14 +26,20 @@ const navigation: NavEntry[] = [
   { title: "Proyectos", href: "/proyectos" },
   { title: "Mazzmkt", href: "/sobre-mazzmkt" },
   { title: "FAQs", href: "/faqs" },
-  { title: "Analiza tu web", href: "/auditor" },
-  { title: "Contacto", href: "/contacto" },
+  { title: "Analiza tu web", href: "/auditor", boton: "borde" },
+  { title: "Contacto", href: "/contacto", boton: "relleno" },
 ];
 
 const isActiveEntry = (item: NavEntry, pathname: string) =>
   item.section ? pathname.startsWith(item.section) : pathname === item.href;
 
 const desktopLink = "text-sm font-bold transition-colors tracking-wide uppercase";
+const desktopButton =
+  "inline-flex items-center rounded-[40px] border px-5 py-2.5 text-[12px] lg:text-[13px] font-semibold uppercase tracking-[0.09em] transition-colors";
+const desktopButtonStyle = {
+  borde: "border-light/30 text-light hover:border-light",
+  relleno: "border-light bg-light text-dark hover:bg-light/90",
+} as const;
 
 const socials = [
   { href: "https://instagram.com/mazzmkt", icon: Instagram, label: "Instagram" },
@@ -90,8 +98,8 @@ export function Header() {
               <Isotipo className="h-[26px] w-[28px] md:h-[28px] md:w-[31px] text-light" />
             </TransitionLink>
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-10">
+            {/* Desktop Navigation: desde 1024 px; por debajo, con los dos botones no cabe y se usa el menú móvil */}
+            <div className="hidden lg:flex items-center gap-10">
               {navigation.map((item) => {
                 const isActive = isActiveEntry(item, pathname);
                 const isOpen = desktopMenu === item.title;
@@ -102,6 +110,22 @@ export function Header() {
                   </>
                 );
                 const linkClass = cn(desktopLink, "cursor-pointer", isActive || isOpen ? "text-[#ffffff]" : "text-light hover:opacity-80");
+
+                if (!item.children && item.boton) {
+                  return (
+                    <TransitionLink
+                      key={item.title}
+                      to={item.href}
+                      className={cn(desktopButton, desktopButtonStyle[item.boton], isActive && item.boton === "borde" && "border-light")}
+                      style={{ fontFamily: "var(--font-mono)" }}
+                      onMouseEnter={() => setDesktopMenu(null)}
+                      onFocus={() => setDesktopMenu(null)}
+                      onClick={() => trackEvent("cta_click", { location: "header", label: item.href === "/auditor" ? "auditor" : "contactar" })}
+                    >
+                      {item.title}
+                    </TransitionLink>
+                  );
+                }
 
                 if (!item.children) {
                   return (
@@ -206,7 +230,7 @@ export function Header() {
 
             {/* Mobile Menu Button */}
             <button
-              className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center text-[#ffffff]"
+              className="lg:hidden min-h-[44px] min-w-[44px] flex items-center justify-center text-[#ffffff]"
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label="Abrir menú"
             >
@@ -225,7 +249,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="md:hidden fixed inset-0 z-[999] bg-dark flex flex-col pb-8 overflow-y-auto"
+            className="lg:hidden fixed inset-0 z-[999] bg-dark flex flex-col pb-8 overflow-y-auto"
           >
             {/* Header: logo + close button */}
             <div className="flex items-center justify-between mb-6 h-20 px-5">

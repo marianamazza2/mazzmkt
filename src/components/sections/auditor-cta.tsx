@@ -12,13 +12,13 @@ export function AuditorCta() {
         <div className="flex flex-col gap-5 md:gap-8 rounded-2xl border border-light/13 p-6 md:p-10 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono text-[12px] md:text-[13px] font-semibold uppercase tracking-[0.09em] text-light/60">
-              Gratis · menos de un minuto
+              Gratis · sin compromiso
             </p>
             <h2 className="mt-3 font-heading text-[24px] md:text-[36px] font-bold leading-[1.1] tracking-[-0.025em] text-light normal-case">
-              ¿Tu web te trae clientes o te los quita?
+              Análisis gratuito de tu web
             </h2>
             <p className="mt-3 text-body text-[#a1a1a1]">
-              Analízala gratis: te decimos si está preparada para el móvil, si es segura, si tus clientes pueden reservar solos y si es fácil contactarte. Sin tecnicismos y sin compromiso.
+              En menos de un minuto revisamos si tu web está preparada para el móvil, si es segura, si tus clientes pueden reservar solos y si es fácil contactarte. Te decimos qué está bien y qué mejorar, sin tecnicismos.
             </p>
           </div>
           <TransitionLink
