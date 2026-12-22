@@ -98,7 +98,7 @@ function Informe({ informe, onReiniciar }: { informe: InformeAuditor; onReinicia
   return (
     <div>
       <SectionHeading
-        number="03"
+        number="02"
         label={informe.web ?? "Tu web"}
         title={titulo}
         subtitle="Esto es lo que hemos visto en tu web. Arriba lo importante, debajo qué significa para tu negocio."
@@ -244,30 +244,13 @@ function AuditorPage() {
 
       <section className="bg-dark">
         <div className="container mx-auto px-5 md:px-6">
-          {/* 01 · Qué recibes: lo que se lleva la persona, para que el análisis se entienda antes de dar el correo */}
-          <div className="pb-10 md:pb-16">
-            <SectionHeading number="01" label="Qué recibes" title="Un diagnóstico de tu web en diez puntos" />
-            <ul className="grid gap-x-6 gap-y-6 md:grid-cols-3">
-              {[
-                { titulo: "Un informe al momento", texto: "Aquí mismo, en pantalla, con cada punto marcado como «Bien» o «A mejorar»." },
-                { titulo: "Qué significa para tu negocio", texto: "Sin tecnicismos: por qué importa cada punto y qué puedes hacer." },
-                { titulo: "Ayuda, si la quieres", texto: "Si te interesa, te escribimos para contarte cómo mejorarlo. Sin compromiso." },
-              ].map(({ titulo, texto }) => (
-                <li key={titulo} className="rounded-2xl border border-light/13 p-6">
-                  <p className="text-body font-semibold text-light">{titulo}</p>
-                  <p className="mt-2 text-body text-[#a1a1a1]">{texto}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* 02 · El formulario: correo, web, botón y las dos casillas */}
-          <div id="analizar" className="scroll-mt-20 border-t border-light/13 py-10 md:py-16">
+          {/* 01 · The form: email, website, button and the two checkboxes */}
+          <div id="analizar" className="scroll-mt-20 pb-10 md:pb-16">
             <SectionHeading
-              number="02"
+              number="01"
               label="Tu web"
               title="Analiza tu web"
-              subtitle="Escribe tu web y tu correo. En menos de un minuto tienes el informe aquí debajo."
+              subtitle="Escribe tu web y tu correo. En menos de un minuto tendrás aquí debajo un informe de diez puntos, sin tecnicismos: qué está bien, qué se puede mejorar y qué significa para tu negocio. Si quieres, después te contamos cómo mejorarlo."
             />
               <form id="auditor-form" onSubmit={analizar} className="w-full max-w-2xl flex flex-col gap-4">
                 <label htmlFor="auditor-email" className="sr-only">
