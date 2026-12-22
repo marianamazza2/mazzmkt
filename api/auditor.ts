@@ -176,7 +176,13 @@ async function avisarContacto(datos: { email: string; url: string; comercial: bo
   try {
     const res = await fetch(FORMSPREE_AVISO, {
       method: "POST",
-      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      // Origen de la web, como un envío del formulario: sin él Formspree puede tomarlo por spam
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Origin: "https://www.mazzmkt.com",
+        Referer: "https://www.mazzmkt.com/auditor",
+      },
       body: JSON.stringify({
         _subject: `Auditor web: nuevo contacto (${datos.url.replace(/^https?:\/\//, "")})`,
         origen: "Auditor web de mazzmkt.com",
