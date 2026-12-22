@@ -178,9 +178,9 @@ export function RelatedServices({ number, data, current, location }: { number: s
       <div className="mt-10 md:mt-16 flex flex-col gap-3 md:gap-6 rounded-2xl border border-light/13 p-6 md:p-10 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="normal-case max-md:font-heading text-[18px] md:text-[24px] font-bold leading-[1.1] tracking-[-0.025em] text-light">¿No sabes qué servicio necesitas?</p>
-          <p className="md:hidden mt-2 text-[14px] leading-[1.5] text-[#a1a1a1]">Analiza tu web gratis y en un minuto tendrás un diagnóstico.</p>
+          <p className="md:hidden mt-2 text-[14px] leading-[1.5] text-[#a1a1a1]">Analiza tu web gratis y en menos de un minuto tendrás un diagnóstico.</p>
           <p className="hidden md:block mt-2 text-body text-[#a1a1a1]">
-            Puedes comenzar con tu web. Si ya tienes una, analízala gratis y en 1 minuto tendrás un diagnóstico con lo que necesitas mejorar.
+            Puedes comenzar con tu web. Si ya tienes una, analízala gratis y en menos de un minuto tendrás un diagnóstico con lo que necesitas mejorar.
           </p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row md:shrink-0">
@@ -189,8 +189,8 @@ export function RelatedServices({ number, data, current, location }: { number: s
             onClick={() => trackEvent("cta_click", { location, label: "auditor" })}
             className="self-start py-2 font-mono text-[12px] font-semibold uppercase text-light underline decoration-light/30 underline-offset-[6px] tracking-[0.09em] md:self-auto md:inline-flex md:items-center md:justify-center md:gap-3 md:rounded-[40px] md:border md:border-light/30 md:px-8 md:py-[15px] md:text-[13px] md:no-underline md:transition-colors md:hover:border-light"
           >
-            <span className="md:hidden">Analizar mi web</span>
-            <span className="hidden md:inline">ANALIZAR MI WEB GRATIS</span>
+            <span className="md:hidden">Analiza tu web gratis</span>
+            <span className="hidden md:inline">ANALIZA TU WEB GRATIS</span>
             <ArrowRight className="hidden md:block h-4 w-4" strokeWidth={1.5} />
           </TransitionLink>
         </div>

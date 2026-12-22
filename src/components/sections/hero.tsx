@@ -106,6 +106,22 @@ export function Hero() {
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </TransitionLink>
           </div>
+
+          {/* Puerta de entrada para quien ya tiene web: el análisis gratuito */}
+          <p
+            className="enter mt-5 md:mt-6 text-center md:text-left text-[14px] md:text-body text-light/67"
+            style={{ "--enter-y": "20px", "--enter-delay": "0.6s" } as React.CSSProperties}
+          >
+            ¿Ya tienes web?{" "}
+            <TransitionLink
+              to="/auditor"
+              className="text-light underline decoration-light/30 underline-offset-[5px] transition-colors hover:decoration-light"
+              onClick={() => trackEvent("cta_click", { location: "hero", label: "auditor" })}
+            >
+              <span className="md:hidden">Analízala gratis →</span>
+              <span className="hidden md:inline">Analízala gratis en menos de un minuto →</span>
+            </TransitionLink>
+          </p>
         </div>
       </div>
     </section>

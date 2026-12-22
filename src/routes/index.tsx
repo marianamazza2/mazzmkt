@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { Hero } from "@/components/sections/hero";
 import { Services } from "@/components/sections/services";
+import { AuditorCta } from "@/components/sections/auditor-cta";
 import { WhyUs } from "@/components/sections/why-us";
 import { AiAgents } from "@/components/sections/ai-agents";
 import { Projects } from "@/components/sections/projects";
@@ -30,8 +31,9 @@ function HomePage() {
         jsonLd={homeSchema}
       />
       <Hero />
-      {/* 01 Lo que hacemos · 02 Por qué MAZZMKT · 03 Proyectos · 04 Nuestro producto */}
+      {/* 01 Lo que hacemos (+ franja del análisis gratuito) · 02 Por qué MAZZMKT · 03 Proyectos · 04 Nuestro producto */}
       <Services />
+      <AuditorCta />
       <WhyUs />
       <Projects />
       <AiAgents />

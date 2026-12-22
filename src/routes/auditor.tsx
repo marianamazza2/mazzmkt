@@ -21,7 +21,7 @@ export const Route = createFileRoute("/auditor")({
   component: AuditorPage,
 });
 
-// Auditor web gratuito: el negocio deja su correo y su web, y recibe un informe de seis puntos.
+// Auditor web gratuito: el negocio deja su correo y su web, y recibe un informe de diez puntos (seis de la web y cuatro de SEO básico).
 // El correo se guarda solo si acepta la política de privacidad; las comunicaciones comerciales
 // van en una casilla aparte, opcional y sin marcar (RGPD y LSSI). Sin cookies nuevas.
 // El análisis y el guardado los hace api/auditor.ts; los textos están en data/auditor.ts.
@@ -217,7 +217,7 @@ function AuditorPage() {
     <>
       <SEOHead
         title="Auditor web gratuito | MAZZMKT"
-        description="Déjanos tu correo y la dirección de tu web, y en unos segundos te contamos cómo está: móvil, seguridad, reserva online y más. Gratis."
+        description="Analiza tu web y tu SEO básico gratis: en menos de un minuto te decimos qué está bien y qué se puede mejorar: móvil, seguridad, reservas, contacto y Google."
       />
 
       <PageHero
@@ -229,7 +229,7 @@ function AuditorPage() {
             por ti?
           </>
         }
-        subtitle="Déjanos tu correo y la dirección de tu web, y en unos segundos te contamos [[cómo está]]: móvil, seguridad, reservas y más. [[Gratis]]."
+        subtitle="Escribe tu web y tu correo. En menos de un minuto te decimos [[qué está bien y qué se puede mejorar]]: si está preparada para el móvil, si es segura, si tus clientes pueden reservar solos, si es fácil contactarte y si Google entiende de qué va y dónde estás. [[Gratis y sin compromiso]]."
         actions={
           <a
             href="#analizar"
@@ -244,23 +244,20 @@ function AuditorPage() {
 
       <section className="bg-dark">
         <div className="container mx-auto px-5 md:px-6">
-          {/* 01 · Qué miramos: primero se ve qué se analiza y después el formulario */}
+          {/* 01 · Qué recibes: lo que se lleva la persona, para que el análisis se entienda antes de dar el correo */}
           <div className="pb-10 md:pb-16">
-            <SectionHeading
-              number="01"
-              label="Qué miramos"
-              title="Seis cosas que tus clientes notan"
-              subtitle="Sin tecnicismos: te decimos qué está bien, qué se puede mejorar y qué significa para tu negocio."
-            />
-            <ul className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
-              {["Si está preparada para el móvil", "Si es segura", "Si tus clientes pueden reservar solos", "Si tiene botones para contactar", "Si es plantilla o a medida", "Cuándo se tocó por última vez"].map(
-                (item, index) => (
-                  <li key={item} className="border-t border-light/13 py-5 flex gap-4 items-baseline">
-                    <span className="font-mono text-[13px] text-light/50">{String(index + 1).padStart(2, "0")}</span>
-                    <span className="text-body text-light">{item}</span>
-                  </li>
-                ),
-              )}
+            <SectionHeading number="01" label="Qué recibes" title="Un diagnóstico de tu web en diez puntos" />
+            <ul className="grid gap-x-6 gap-y-6 md:grid-cols-3">
+              {[
+                { titulo: "Un informe al momento", texto: "Aquí mismo, en pantalla, con cada punto marcado como «Bien» o «A mejorar»." },
+                { titulo: "Qué significa para tu negocio", texto: "Sin tecnicismos: por qué importa cada punto y qué puedes hacer." },
+                { titulo: "Ayuda, si la quieres", texto: "Si te interesa, te escribimos para contarte cómo mejorarlo. Sin compromiso." },
+              ].map(({ titulo, texto }) => (
+                <li key={titulo} className="rounded-2xl border border-light/13 p-6">
+                  <p className="text-body font-semibold text-light">{titulo}</p>
+                  <p className="mt-2 text-body text-[#a1a1a1]">{texto}</p>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -270,7 +267,7 @@ function AuditorPage() {
               number="02"
               label="Tu web"
               title="Analiza tu web"
-              subtitle="Déjanos tu correo y la dirección de tu web. En unos segundos tienes el informe aquí debajo."
+              subtitle="Escribe tu web y tu correo. En menos de un minuto tienes el informe aquí debajo."
             />
               <form id="auditor-form" onSubmit={analizar} className="w-full max-w-2xl flex flex-col gap-4">
                 <label htmlFor="auditor-email" className="sr-only">

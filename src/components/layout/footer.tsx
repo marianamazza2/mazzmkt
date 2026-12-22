@@ -8,7 +8,9 @@ const socials = [
   { href: "https://wa.me/34672340061", icon: Phone, label: "WhatsApp" },
 ];
 
-const legalLinks = [
+// El análisis gratuito va primero: es la puerta de entrada para quien aún no nos conoce
+const footerLinks = [
+  { to: "/auditor", label: "Analiza tu web gratis" },
   { to: "/aviso-legal", label: "Aviso legal" },
   { to: "/cookies", label: "Cookies" },
   { to: "/privacidad", label: "Privacidad" },
@@ -39,7 +41,7 @@ export function Footer() {
         </div>
 
         <nav className="col-span-2 flex flex-wrap justify-start gap-x-4 lg:col-span-1 lg:gap-x-6">
-          {legalLinks.map(({ to, label: name }) => (
+          {footerLinks.map(({ to, label: name }) => (
             <TransitionLink
               key={to}
               to={to}
