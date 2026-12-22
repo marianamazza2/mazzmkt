@@ -51,6 +51,8 @@ export const errores: Record<string, string> = {
   limite: "Has hecho 10 análisis hoy, que es el máximo. Vuelve mañana o escríbenos y lo vemos contigo.",
   en_curso: "Ya estamos analizando una web tuya. Espera a que termine y prueba otra.",
   fallo: "Algo ha fallado por nuestra parte. Prueba de nuevo en un momento.",
+  email_invalido: "Revisa tu correo: parece que falta algo.",
+  privacidad: "Para enviarte el análisis necesitamos que aceptes la política de privacidad.",
 };
 
 const plataformas: Record<string, string> = {

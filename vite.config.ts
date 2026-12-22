@@ -13,8 +13,17 @@ function apiAuditorDev(): Plugin {
     apply: 'serve',
     configureServer(server) {
       server.middlewares.use('/api/auditor', async (req, res) => {
-        const { GET } = await server.ssrLoadModule('/api/auditor.ts')
-        const response: Response = await GET(new Request(`http://localhost${req.originalUrl}`, { headers: { 'x-forwarded-for': '127.0.0.1' } }))
+        const { GET, POST } = await server.ssrLoadModule('/api/auditor.ts')
+        const headers = { 'x-forwarded-for': '127.0.0.1', 'content-type': 'application/json' }
+        let response: Response
+        if (req.method === 'POST') {
+          const trozos: Buffer[] = []
+          for await (const trozo of req) trozos.push(trozo as Buffer)
+          const body = Buffer.concat(trozos).toString('utf8')
+          response = await POST(new Request(`http://localhost${req.originalUrl}`, { method: 'POST', headers, body }))
+        } else {
+          response = await GET(new Request(`http://localhost${req.originalUrl}`, { headers }))
+        }
         res.statusCode = response.status
         res.setHeader('Content-Type', 'application/json')
         res.end(await response.text())
