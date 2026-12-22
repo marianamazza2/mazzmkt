@@ -244,41 +244,21 @@ function AuditorPage() {
 
       <section className="bg-dark">
         <div className="container mx-auto px-5 md:px-6">
-          {/* 01 · Qué miramos: primero se ve qué se analiza y después el formulario */}
+          {/* 01 · Qué recibes: lo que se lleva la persona, para que el análisis se entienda antes de dar el correo */}
           <div className="pb-10 md:pb-16">
-            <SectionHeading
-              number="01"
-              label="Qué miramos"
-              title="Ocho cosas que tus clientes y Google notan"
-              subtitle="Sin tecnicismos: te decimos qué está bien, qué se puede mejorar y qué significa para tu negocio."
-            />
-            <ul className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
-              {["Si está preparada para el móvil", "Si es segura", "Si tus clientes pueden reservar solos", "Si tiene botones para contactar", "Si es plantilla o a medida", "Cuándo se tocó por última vez", "Si Google entiende de qué va", "Si Google sabe dónde estás"].map(
-                (item, index) => (
-                  <li key={item} className="border-t border-light/13 py-5 flex gap-4 items-baseline">
-                    <span className="font-mono text-[13px] text-light/50">{String(index + 1).padStart(2, "0")}</span>
-                    <span className="text-body text-light">{item}</span>
-                  </li>
-                ),
-              )}
+            <SectionHeading number="01" label="Qué recibes" title="Un diagnóstico de tu web en diez puntos" />
+            <ul className="grid gap-x-6 gap-y-6 md:grid-cols-3">
+              {[
+                { titulo: "Un informe al momento", texto: "Aquí mismo, en pantalla, con cada punto marcado como «Bien» o «A mejorar»." },
+                { titulo: "Qué significa para tu negocio", texto: "Sin tecnicismos: por qué importa cada punto y qué puedes hacer." },
+                { titulo: "Ayuda, si la quieres", texto: "Si te interesa, te escribimos para contarte cómo mejorarlo. Sin compromiso." },
+              ].map(({ titulo, texto }) => (
+                <li key={titulo} className="rounded-2xl border border-light/13 p-6">
+                  <p className="text-body font-semibold text-light">{titulo}</p>
+                  <p className="mt-2 text-body text-[#a1a1a1]">{texto}</p>
+                </li>
+              ))}
             </ul>
-
-            {/* Qué recibes: lo que se lleva la persona, para que el análisis se entienda antes de dar el correo */}
-            <div className="mt-10 md:mt-14">
-              <p className="font-mono text-[12px] md:text-[13px] font-semibold uppercase tracking-[0.09em] text-light/60">Qué recibes</p>
-              <ul className="mt-4 grid gap-x-6 gap-y-6 md:grid-cols-3">
-                {[
-                  { titulo: "Un informe al momento", texto: "Aquí mismo, en pantalla, con cada punto marcado como «Bien» o «A mejorar»." },
-                  { titulo: "Qué significa para tu negocio", texto: "Sin tecnicismos: por qué importa cada punto y qué puedes hacer." },
-                  { titulo: "Ayuda, si la quieres", texto: "Si te interesa, te escribimos para contarte cómo mejorarlo. Sin compromiso." },
-                ].map(({ titulo, texto }) => (
-                  <li key={titulo} className="rounded-2xl border border-light/13 p-6">
-                    <p className="text-body font-semibold text-light">{titulo}</p>
-                    <p className="mt-2 text-body text-[#a1a1a1]">{texto}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
 
           {/* 02 · El formulario: correo, web, botón y las dos casillas */}
