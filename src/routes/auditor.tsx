@@ -217,7 +217,7 @@ function AuditorPage() {
     <>
       <SEOHead
         title="Auditor web gratuito | MAZZMKT"
-        description="Déjanos tu correo y la dirección de tu web, y en unos segundos te contamos cómo está: móvil, seguridad, reserva online y más. Gratis."
+        description="Analiza tu web gratis: en menos de un minuto te decimos qué está bien y qué te puede estar haciendo perder clientes: móvil, seguridad, reservas y contacto."
       />
 
       <PageHero
@@ -229,7 +229,7 @@ function AuditorPage() {
             por ti?
           </>
         }
-        subtitle="Déjanos tu correo y la dirección de tu web, y en unos segundos te contamos [[cómo está]]: móvil, seguridad, reservas y más. [[Gratis]]."
+        subtitle="Escribe tu web y tu correo. En menos de un minuto te decimos qué está bien y qué te puede estar [[haciendo perder clientes]]: si está preparada para el móvil, si es segura, si tus clientes pueden reservar solos y si es fácil contactarte. [[Gratis y sin compromiso]]."
         actions={
           <a
             href="#analizar"
@@ -262,6 +262,23 @@ function AuditorPage() {
                 ),
               )}
             </ul>
+
+            {/* Qué recibes: lo que se lleva la persona, para que el análisis se entienda antes de dar el correo */}
+            <div className="mt-10 md:mt-14">
+              <p className="font-mono text-[12px] md:text-[13px] font-semibold uppercase tracking-[0.09em] text-light/60">Qué recibes</p>
+              <ul className="mt-4 grid gap-x-6 gap-y-6 md:grid-cols-3">
+                {[
+                  { titulo: "Un informe al momento", texto: "Aquí mismo, en pantalla, con cada punto marcado como «Bien» o «A mejorar»." },
+                  { titulo: "Qué significa para tu negocio", texto: "Sin tecnicismos: por qué cada punto te puede traer o quitar clientes." },
+                  { titulo: "Ayuda, si la quieres", texto: "Si te interesa, te escribimos para contarte cómo mejorarlo. Sin compromiso." },
+                ].map(({ titulo, texto }) => (
+                  <li key={titulo} className="rounded-2xl border border-light/13 p-6">
+                    <p className="text-body font-semibold text-light">{titulo}</p>
+                    <p className="mt-2 text-body text-[#a1a1a1]">{texto}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* 02 · El formulario: correo, web, botón y las dos casillas */}
@@ -270,7 +287,7 @@ function AuditorPage() {
               number="02"
               label="Tu web"
               title="Analiza tu web"
-              subtitle="Déjanos tu correo y la dirección de tu web. En unos segundos tienes el informe aquí debajo."
+              subtitle="Escribe tu web y tu correo. En menos de un minuto tienes el informe aquí debajo."
             />
               <form id="auditor-form" onSubmit={analizar} className="w-full max-w-2xl flex flex-col gap-4">
                 <label htmlFor="auditor-email" className="sr-only">

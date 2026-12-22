@@ -24,6 +24,7 @@ const navigation: NavEntry[] = [
   { title: "Proyectos", href: "/proyectos" },
   { title: "Mazzmkt", href: "/sobre-mazzmkt" },
   { title: "FAQs", href: "/faqs" },
+  { title: "Analiza tu web", href: "/auditor" },
   { title: "Contacto", href: "/contacto" },
 ];
 
