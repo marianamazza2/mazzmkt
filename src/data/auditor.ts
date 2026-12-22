@@ -4,6 +4,19 @@
 
 export type Reserva = "none" | "plataforma" | "propia" | "dudoso";
 
+// SEO básico de la página de inicio (api/_lib/seo-basico.ts)
+export type SeoBasico = {
+  titulo: string | null;
+  descripcion: number;
+  h1: number;
+  noindex: boolean;
+  telefono: boolean;
+  direccion: boolean;
+  mapas: boolean;
+  ficha: boolean;
+  dinamica: boolean;
+};
+
 export type InformeAuditor = {
   estado: "ok" | "no_disponible" | "entrada_invalida";
   web: string | null;
@@ -17,6 +30,7 @@ export type InformeAuditor = {
   anio: number | null;
   // La web se monta con JavaScript al abrirse: lo que no vemos no se da por ausente
   dinamica: boolean;
+  seo: SeoBasico | null;
   restantes: number;
 };
 
@@ -42,6 +56,7 @@ export const mensajesCarga = [
   "Buscando cómo se reserva",
   "Contando los botones de contacto",
   "Leyendo el pie de página",
+  "Mirando qué lee Google",
   "Casi está",
 ];
 
@@ -232,7 +247,162 @@ export function puntosDelInforme(r: InformeAuditor, anioActual = new Date().getF
                 texto: `Es el año del «copyright», abajo del todo. Si nadie lo ha cambiado desde ${r.anio}, lo más probable es que la web tampoco se haya tocado.`,
               }),
     },
+    ...puntosSeo(r.seo),
   ];
+}
+
+const seoNoLeido = {
+  veredicto: "dudoso" as const,
+  titular: "No lo hemos podido leer",
+  texto: "No hemos podido leer esta parte de tu web desde aquí. Escríbenos y la miramos contigo.",
+};
+
+function lista(partes: string[]) {
+  return partes.length < 2 ? (partes[0] ?? "") : `${partes.slice(0, -1).join(", ")} y ${partes[partes.length - 1]}`;
+}
+
+// SEO básico: lo que Google lee en la página de inicio. Lo que no está en el HTML de una web
+// montada con JavaScript queda «Sin confirmar», nunca «A mejorar».
+function puntosSeo(seo: SeoBasico | null): Punto[] {
+  if (!seo) {
+    return [
+      { id: "seo_titulo", etiqueta: "Título en Google", ...seoNoLeido },
+      { id: "seo_descripcion", etiqueta: "Descripción en Google", ...seoNoLeido },
+      { id: "seo_h1", etiqueta: "Titular principal", ...seoNoLeido },
+      { id: "seo_local", etiqueta: "Tu negocio en Google", ...seoNoLeido },
+    ];
+  }
+  const noVisto = (que: string) => ({
+    veredicto: "dudoso" as const,
+    titular: "No lo hemos podido ver",
+    texto: `${montadaConJs} Puede que ${que} exista y no lo veamos.`,
+  });
+  const t = seo.titulo;
+  const d = seo.descripcion;
+
+  const titulo: Punto = {
+    id: "seo_titulo",
+    etiqueta: "Título en Google",
+    ...(seo.noindex
+      ? {
+          veredicto: "mejorar" as const,
+          titular: "Tu web le pide a Google que no la muestre",
+          texto:
+            "En el código hay una instrucción («noindex») que le dice a Google que no la enseñe en sus resultados. Si no es a propósito, es lo primero que hay que arreglar.",
+        }
+      : !t
+        ? seo.dinamica
+          ? noVisto("el título")
+          : {
+              veredicto: "mejorar" as const,
+              titular: "No tiene título",
+              texto:
+                "Es el texto que sale en azul en Google y en la pestaña del navegador. Sin él, Google pone lo que le parece.",
+            }
+        : t.length < 15
+          ? {
+              veredicto: "mejorar" as const,
+              titular: "El título es muy corto",
+              texto: `Tu título es «${t}». Es lo primero que se lee en Google: conviene que diga qué haces, dónde y tu nombre.`,
+            }
+          : t.length > 65
+            ? {
+                veredicto: "mejorar" as const,
+                titular: "El título es demasiado largo",
+                texto: `Tiene ${t.length} caracteres y Google suele mostrar unos 60: el final se corta. Lo importante tiene que ir al principio.`,
+              }
+            : {
+                veredicto: "bien" as const,
+                titular: "Tiene título para Google",
+                texto: `Tu título es «${t}». Es el texto que Google suele mostrar en azul en sus resultados.`,
+              }),
+  };
+
+  const descripcion: Punto = {
+    id: "seo_descripcion",
+    etiqueta: "Descripción en Google",
+    ...(d === 0
+      ? seo.dinamica
+        ? noVisto("la descripción")
+        : {
+            veredicto: "mejorar" as const,
+            titular: "No tiene descripción para Google",
+            texto:
+              "Es el texto que sale debajo del título en Google. Sin ella, Google coge un trozo cualquiera de tu web.",
+          }
+      : d < 50
+        ? {
+            veredicto: "mejorar" as const,
+            titular: "La descripción es muy corta",
+            texto: `Tiene ${d} caracteres. Aprovecha ese espacio para contar qué haces y por qué elegirte: entre 120 y 160 caracteres va bien.`,
+          }
+        : d > 170
+          ? {
+              veredicto: "mejorar" as const,
+              titular: "La descripción es demasiado larga",
+              texto: `Tiene ${d} caracteres y Google suele cortar a partir de unos 160: el final no se verá.`,
+            }
+          : {
+              veredicto: "bien" as const,
+              titular: "Tiene descripción para Google",
+              texto:
+                "Es el texto que puede salir debajo del título en Google. A veces Google elige otro trozo, pero tenerla bien escrita ayuda.",
+            }),
+  };
+
+  const h1: Punto = {
+    id: "seo_h1",
+    etiqueta: "Titular principal",
+    ...(seo.h1 === 0
+      ? seo.dinamica
+        ? noVisto("el titular principal")
+        : {
+            veredicto: "mejorar" as const,
+            titular: "No tiene titular principal",
+            texto:
+              "A Google le ayuda que cada página tenga un titular principal (la etiqueta «h1») que diga de qué va. Tu página de inicio no lo tiene.",
+          }
+      : {
+          veredicto: "bien" as const,
+          titular: "Tiene titular principal",
+          texto:
+            "Tu página de inicio tiene un titular principal (la etiqueta «h1»), que ayuda a Google a entender de qué va. Lo ideal es que diga qué haces.",
+        }),
+  };
+
+  // Dónde está el negocio: teléfono que se pueda pulsar, Google Maps y la dirección en un formato que Google entiende
+  const datos = [
+    { ok: seo.telefono, texto: "un teléfono que se pueda pulsar" },
+    { ok: seo.mapas, texto: "un enlace o mapa de Google Maps" },
+    { ok: seo.direccion || seo.ficha, texto: "tu dirección en un formato que Google entiende" },
+  ];
+  const hay = datos.filter((x) => x.ok).map((x) => x.texto);
+  const faltan = datos.filter((x) => !x.ok).map((x) => x.texto);
+  const local: Punto = {
+    id: "seo_local",
+    etiqueta: "Tu negocio en Google",
+    ...(faltan.length === 0
+      ? {
+          veredicto: "bien" as const,
+          titular: "Dice dónde estás y cómo llamarte",
+          texto: `Hemos encontrado ${lista(hay)}. Eso ayuda a salir cuando alguien busca un negocio como el tuyo cerca.`,
+        }
+      : hay.length === 0 && seo.dinamica
+        ? noVisto("esa información")
+        : hay.length === 0
+          ? {
+              veredicto: "mejorar" as const,
+              titular: "No dice dónde estás",
+              texto: `No hemos encontrado ${lista(faltan)} en tu página de inicio. Para salir cuando alguien busca «cerca de mí», Google necesita saber dónde estás.`,
+            }
+          : {
+              veredicto: "mejorar" as const,
+              titular: "Faltan datos de dónde estás",
+              texto: `Hemos encontrado ${lista(hay)}, pero no ${lista(faltan)}. Cuanto más claro lo tenga Google, más fácil es que te muestre a quien busca cerca.`,
+            }),
+  };
+
+  return [titulo, descripcion, h1, local];
 }
 
 // Regla de destino del plan: sin reserva online, a la página del Recepcionista IA; en cualquier otro caso, a la home

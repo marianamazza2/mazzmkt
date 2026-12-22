@@ -15,10 +15,10 @@ export function AuditorCta() {
               Gratis · sin compromiso
             </p>
             <h2 className="mt-3 font-heading text-[24px] md:text-[36px] font-bold leading-[1.1] tracking-[-0.025em] text-light normal-case">
-              Análisis gratuito de tu web
+              Análisis gratuito de tu web y de tu SEO básico
             </h2>
             <p className="mt-3 text-body text-[#a1a1a1]">
-              En menos de un minuto revisamos si tu web está preparada para el móvil, si es segura, si tus clientes pueden reservar solos y si es fácil contactarte. Te decimos qué está bien y qué mejorar, sin tecnicismos.
+              En menos de un minuto revisamos si tu web está preparada para el móvil, si es segura, si tus clientes pueden reservar solos, si es fácil contactarte y si Google entiende de qué va y dónde estás. Te decimos qué está bien y qué mejorar, sin tecnicismos.
             </p>
           </div>
           <TransitionLink
