@@ -12,6 +12,13 @@ Repo de www.mazzmkt.com: Vite + React + TanStack Router, prerenderizado y public
 - Vercel publica solo al fusionar en `main`. Las previews de Vercel están protegidas, así que para probar usa el build local (`npm run build` y `npm run preview`).
 - Antes de entregar: `npm run build` sin errores (tipos, build, SSR y prerender). Se instala con `npm install --legacy-peer-deps`.
 
+## Código
+
+- **El código va siempre en inglés:** nombres de archivos, variables, funciones, tipos, propiedades y comentarios. Decisión de Mariana del 22/12/2026.
+- Los textos que ve quien visita la web siguen en español de España (ver «Textos»).
+- Excepciones: los nombres de eventos de GA4 ya publicados (`formulario_enviado`, `whatsapp_click`…) y las columnas de Supabase que ya existen se mantienen, porque cambiarlos rompe el histórico.
+- El código que ya está en español no se traduce de golpe: se pasa a inglés cuando se toca ese archivo, o si Mariana lo pide.
+
 ## Textos
 
 - Español de España, tuteo, tono cercano y concreto. **Sin guiones largos (—).**
