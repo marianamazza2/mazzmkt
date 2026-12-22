@@ -12,9 +12,6 @@ import type { ServiceOverviewData } from "@/components/services/service-overview
 import type { ProcessStep } from "@/components/services/process-timeline";
 import type { RelatedData } from "@/components/services/related-services";
 
-// Enlace de "Reservar llamada" (Calendly). Mientras esté vacío, el botón lleva a /contacto.
-export const bookingUrl = "";
-
 // Demo del chat: el caso de las 23:00 (se presenta como asistente virtual y confirma por email)
 export const demo = {
   businessName: "Centro Lúa · Estética",

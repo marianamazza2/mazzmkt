@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { trackEvent } from "@/lib/analytics";
-import { bookingUrl } from "@/data/receptionist-page";
+import { bookingUrl } from "@/data/booking";
 
 // El único CTA de la página del Recepcionista IA: "Reservar llamada", siempre igual.
 // Abre Calendly (bookingUrl) o, mientras no haya enlace, lleva a /contacto.
