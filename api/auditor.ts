@@ -1,10 +1,15 @@
-// Auditor web gratuito (A4 parte 1): GET /api/auditor?url=...
+// Auditor web gratuito: POST /api/auditor con { email, url, privacidad, comercial }
 // Analiza la web con analyze-web (copiado de mazzmkt-leads, ver _lib/analyze-web/ORIGEN.md)
-// y devuelve solo lo que pinta el informe. Sin email, sin cookies y sin guardar la URL.
+// y devuelve solo lo que pinta el informe. Sin cookies.
+// Contactos (22/12/2026): si la persona acepta la política de privacidad, se guardan en Supabase
+// el correo, la web, si acepta comunicaciones comerciales y la fecha, como promete /privacidad.
+// Tabla y permisos: supabase/auditor_contactos.sql. Variables: SUPABASE_URL y SUPABASE_SERVICE_KEY.
+// Si faltan o Supabase falla, el informe se entrega igual y el fallo queda en los logs de Vercel.
+// GET /api/auditor?url=... se mantiene (sin email ni guardado) por compatibilidad.
 // Límite: 10 auditorías por IP al día. La IP nunca se guarda: solo una huella diaria.
 
 import { createHmac } from "node:crypto";
-import { getCache, ipAddress } from "@vercel/functions";
+import { getCache, ipAddress, waitUntil } from "@vercel/functions";
 import { analyzeWeb } from "./_lib/analyze-web/analyze-web.js";
 import type { ResultadoAnalisisWeb } from "./_lib/analyze-web/analyze-web.js";
 
@@ -79,17 +84,20 @@ function aInforme(r: ResultadoAnalisisWeb, restantes: number): InformeAuditor {
   };
 }
 
-export async function GET(request: Request) {
-  const url = normalizarUrl(new URL(request.url).searchParams.get("url") ?? "");
-  if (!url) return json({ error: "url_invalida" }, 400);
+const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_EMAIL = 254;
 
+type Auditoria = { respuesta: Response; informe: InformeAuditor | null };
+
+// Analiza una web aplicando el límite diario por IP
+async function auditar(request: Request, url: string): Promise<Auditoria> {
   const ip = ipAddress(request) ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "desconocida";
   const clave = huella(ip);
   const cache = getCache({ namespace: "auditor" });
 
   const usadas = Number((await cache.get(clave)) ?? 0);
-  if (usadas >= LIMITE_DIARIO) return json({ error: "limite" }, 429);
-  if (enCurso.has(clave)) return json({ error: "en_curso" }, 429);
+  if (usadas >= LIMITE_DIARIO) return { respuesta: json({ error: "limite" }, 429), informe: null };
+  if (enCurso.has(clave)) return { respuesta: json({ error: "en_curso" }, 429), informe: null };
 
   enCurso.add(clave);
   try {
@@ -98,11 +106,74 @@ export async function GET(request: Request) {
     // Solo cuentan las webs que se han podido leer
     const total = leida ? usadas + 1 : usadas;
     if (leida) await cache.set(clave, total, { ttl: UN_DIA, name: "" });
-    return json(aInforme(resultado, LIMITE_DIARIO - total));
+    const informe = aInforme(resultado, LIMITE_DIARIO - total);
+    return { respuesta: json(informe), informe };
   } catch (error) {
     console.error("auditor: fallo inesperado", error);
-    return json({ error: "fallo" }, 500);
+    return { respuesta: json({ error: "fallo" }, 500), informe: null };
   } finally {
     enCurso.delete(clave);
   }
+}
+
+// Guarda el contacto en Supabase (API REST, sin dependencias). Nunca bloquea ni rompe el informe.
+async function guardarContacto(datos: { email: string; url: string; comercial: boolean; informe: InformeAuditor | null }) {
+  const base = process.env.SUPABASE_URL;
+  const clave = process.env.SUPABASE_SERVICE_KEY;
+  if (!base || !clave) {
+    console.error("auditor: faltan SUPABASE_URL o SUPABASE_SERVICE_KEY; el contacto no se ha guardado");
+    return;
+  }
+  const ahora = new Date().toISOString();
+  const i = datos.informe;
+  try {
+    const res = await fetch(`${base.replace(/\/$/, "")}/rest/v1/auditor_contactos`, {
+      method: "POST",
+      headers: {
+        apikey: clave,
+        Authorization: `Bearer ${clave}`,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({
+        email: datos.email,
+        web: datos.url,
+        privacidad_aceptada_en: ahora,
+        comercial: datos.comercial,
+        comercial_fecha: ahora,
+        // Lo que dijo el informe, para preparar el seguimiento (datos de la web, no de la persona)
+        resultado: i ? { estado: i.estado, web: i.web, movil: i.movil, https: i.https, reserva: i.reserva, plataforma: i.plataforma, cta: i.cta, anio: i.anio } : null,
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) console.error("auditor: Supabase respondió", res.status, await res.text().catch(() => ""));
+  } catch (error) {
+    console.error("auditor: no se pudo guardar el contacto", error);
+  }
+}
+
+export async function POST(request: Request) {
+  const body = (await request.json().catch(() => null)) as
+    | { email?: unknown; url?: unknown; privacidad?: unknown; comercial?: unknown }
+    | null;
+  const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
+  if (!email || email.length > MAX_EMAIL || !EMAIL_VALIDO.test(email)) return json({ error: "email_invalido" }, 400);
+  // Sin aceptar la política no se analiza ni se guarda nada (la página no deja enviar sin la casilla)
+  if (body?.privacidad !== true) return json({ error: "privacidad" }, 400);
+  const url = normalizarUrl(typeof body?.url === "string" ? body.url : "");
+  if (!url) return json({ error: "url_invalida" }, 400);
+
+  const { respuesta, informe } = await auditar(request, url);
+  // El correo se guarda aunque la web no se haya podido leer: la persona quiere que la ayudemos.
+  // No se guarda si ha llegado al límite diario (ya se guardó en sus análisis anteriores).
+  if (respuesta.status !== 429) {
+    waitUntil(guardarContacto({ email, url, comercial: body?.comercial === true, informe }));
+  }
+  return respuesta;
+}
+
+export async function GET(request: Request) {
+  const url = normalizarUrl(new URL(request.url).searchParams.get("url") ?? "");
+  if (!url) return json({ error: "url_invalida" }, 400);
+  return (await auditar(request, url)).respuesta;
 }
