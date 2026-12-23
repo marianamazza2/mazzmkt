@@ -151,6 +151,7 @@ function PrivacidadPage() {
                   ["Vercel Inc.", "EEUU", "vercel.com/legal/privacy-policy"],
                   ["Calendly LLC (reserva de llamadas)", "EEUU", "calendly.com/privacy"],
                   ["Supabase Inc. (datos del auditor, servidores en la UE)", "UE", "supabase.com/privacy"],
+                  ["Resend (envío de los correos del auditor)", "EEUU", "resend.com/legal/privacy-policy"],
                 ].map(([prov, pais, url], i) => (
                   <tr key={i} style={{ borderBottom: "1px solid #ffffff10" }}>
                     <td style={{ padding: "9px 12px 9px 0", color: "#ffffffcc" }}>{prov}</td>

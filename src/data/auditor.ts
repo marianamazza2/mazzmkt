@@ -95,7 +95,7 @@ const constructores: Record<string, string> = {
 
 function nombreConstructor(valor: string | null) {
   if (!valor) return null;
-  const [base, tema] = valor.split(":");
+  const [base = "", tema] = valor.split(":");
   const nombre = constructores[base] ?? base;
   return tema ? `${nombre} con el tema ${tema.charAt(0).toUpperCase()}${tema.slice(1)}` : nombre;
 }
