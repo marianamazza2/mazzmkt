@@ -1,15 +1,14 @@
-// Medición de la web: Google Analytics 4 y Microsoft Clarity.
+// Site measurement: Google Analytics 4 and Microsoft Clarity.
 //
-// Consentimiento (17/12, tarea v4): nada se carga hasta que la persona acepta las cookies analíticas
-// en el banner (components/ui/cookie-banner.tsx). Además, GA4 funciona con Consent Mode v2: el valor por
-// defecto es «denied» para todo, y al aceptar solo pasa a «granted» analytics_storage. Los tres de
-// publicidad (ad_storage, ad_user_data, ad_personalization) siguen en «denied»: el banner no tiene una
-// categoría de publicidad. Si algún día se miden conversiones de anuncios, hay que añadir esa categoría
-// al banner y a la política de cookies, y pasarlos a «granted» solo con ese permiso.
+// Consent (17/12, task v4): nothing loads until the visitor accepts analytics cookies in the banner
+// (components/ui/cookie-banner.tsx). GA4 also runs with Consent Mode v2: everything defaults to "denied",
+// and accepting only grants analytics_storage. The three advertising signals (ad_storage, ad_user_data,
+// ad_personalization) stay "denied": the banner has no advertising category. If ad conversions are ever
+// measured, add that category to the banner and the cookie policy, and grant them only with that consent.
 //
-// Eventos: todos pasan por trackEvent, que añade la ruta (`pagina`). Nunca se envían datos personales
-// (nombre, email, teléfono ni mensaje). Eventos clave hoy: formulario_enviado y whatsapp_click.
-// Preparados para después, con trackEvent: llamada_reservada, auditoria_completada y demo_probada.
+// Events: all go through trackEvent, which adds the route (`pagina`). Never send personal data
+// (name, email, phone or message). Key events today: formulario_enviado, whatsapp_click and
+// reservar_llamada_click. Ready for later, with trackEvent: auditoria_completada and demo_probada.
 
 declare global {
   interface Window {
@@ -31,7 +30,7 @@ export function loadGA4() {
     // eslint-disable-next-line prefer-rest-params
     window.dataLayer.push(arguments);
   };
-  // Consent Mode v2: primero todo denegado, y solo después lo que la persona ha aceptado
+  // Consent Mode v2: deny everything first, then grant only what the visitor accepted
   window.gtag("consent", "default", {
     analytics_storage: "denied",
     ad_storage: "denied",
@@ -63,7 +62,7 @@ export function loadClarity() {
   document.head.appendChild(script);
 }
 
-// Solo se llama cuando la persona ha aceptado las cookies analíticas
+// Only called once the visitor has accepted analytics cookies
 export function loadAnalytics() {
   loadGA4();
   loadClarity();
@@ -72,35 +71,41 @@ export function loadAnalytics() {
 type EventParams = Record<string, string | number | boolean | undefined>;
 
 /**
- * Envía un evento a GA4 con la ruta actual en `pagina`.
- * Sin consentimiento, GA4 no está cargado y el evento no sale.
- * No pases nunca datos personales en los parámetros.
+ * Sends a GA4 event with the current route in `pagina`.
+ * Without consent GA4 is not loaded, so the event is not sent.
+ * Never pass personal data in the params.
  */
 export function trackEvent(eventName: string, params: EventParams = {}) {
   if (typeof window === "undefined" || typeof window.gtag !== "function") return;
   window.gtag("event", eventName, { pagina: window.location.pathname, ...params });
 }
 
-const WHATSAPP_LINK = /^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i;
+// Outbound links measured as events: WhatsApp chats and the Calendly booking page
+const LINK_EVENTS: { pattern: RegExp; event: string }[] = [
+  { pattern: /^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i, event: "whatsapp_click" },
+  { pattern: /^https?:\/\/(www\.)?calendly\.com\//i, event: "reservar_llamada_click" },
+];
 
-// Dónde está el enlace: el atributo data-ubicacion más cercano o, si no hay, la zona de la página
-function ubicacionDe(link: HTMLElement) {
-  const marcado = link.closest<HTMLElement>("[data-ubicacion]")?.dataset.ubicacion;
-  if (marcado) return marcado;
+// Where the link sits: the closest data-ubicacion attribute or, failing that, the page area
+function locationOf(link: HTMLElement) {
+  const tagged = link.closest<HTMLElement>("[data-ubicacion]")?.dataset.ubicacion;
+  if (tagged) return tagged;
   if (link.closest("header")) return "cabecera";
   if (link.closest("footer")) return "pie";
   return "contenido";
 }
 
 /**
- * whatsapp_click en cualquier enlace a WhatsApp (wa.me o api.whatsapp.com) de la web, también en los
- * que se añadan más adelante. Se instala una vez, en la raíz (routes/__root.tsx).
+ * Sends whatsapp_click or reservar_llamada_click for any matching link on the site, including links
+ * added later. reservar_llamada_click counts clicks on "Reservar llamada", not confirmed bookings:
+ * those are in Calendly. Installed once, in the root (routes/__root.tsx).
  */
-export function installWhatsappTracking() {
+export function installLinkTracking() {
   const onClick = (event: MouseEvent) => {
     const link = (event.target as HTMLElement | null)?.closest?.<HTMLAnchorElement>("a[href]");
-    if (!link || !WHATSAPP_LINK.test(link.href)) return;
-    trackEvent("whatsapp_click", { ubicacion: ubicacionDe(link) });
+    if (!link) return;
+    const match = LINK_EVENTS.find(({ pattern }) => pattern.test(link.href));
+    if (match) trackEvent(match.event, { ubicacion: locationOf(link) });
   };
   document.addEventListener("click", onClick, true);
   return () => document.removeEventListener("click", onClick, true);

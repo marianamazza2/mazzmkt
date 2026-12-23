@@ -32,7 +32,7 @@ export function WhatsAppButton() {
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.95 }}
       aria-label="Contactar por WhatsApp"
-      // whatsapp_click lo envía lib/analytics.ts (installWhatsappTracking) para todos los enlaces a WhatsApp
+      // whatsapp_click is sent by lib/analytics.ts (installLinkTracking) for every WhatsApp link
       data-ubicacion="boton_flotante"
     >
       <WhatsAppIcon className="h-5 w-5 md:h-6 md:w-6" />
