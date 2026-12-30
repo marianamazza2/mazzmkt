@@ -6,18 +6,18 @@ import { whenReadable } from "@/lib/when-readable";
 const DESKTOP_WIDTH = 1024;
 /** Distance from the right edge of a card to the center of the character */
 const CORNER = 32;
-const JUMP_HEIGHT = 62;
+const JUMP_HEIGHT = 36;
 /** Turn towards the next card before jumping, and lean while in the air (degrees) */
-const TURN = 45;
-const LEAN = 16;
+const TURN = 30;
+const LEAN = 6;
 
 // Moments of the scene, in milliseconds
 const RISE = 370;
 const STAND = 620;
-const JUMP_1 = 1200;
-const LAND = 1800;
-const JUMP_2 = 2750;
-const END = 3310;
+const JUMP_1 = 1650;
+const LAND = 2500;
+const JUMP_2 = 3450;
+const END = 4250;
 
 // The scene plays once per visit, not every time the home page is opened
 let hasPlayed = false;
@@ -143,47 +143,40 @@ function playScene(character: HTMLElement, rail: HTMLElement): Animation[] {
       [halfway(JUMP_1, LAND), y(-JUMP_HEIGHT), down],
       [LAND, y(0)],
       [LAND + 80, y(0), up],
-      [LAND + 180, y(-6), down],
-      [LAND + 280, y(0)],
+      [LAND + 200, y(-3), down],
+      [LAND + 320, y(0)],
       [JUMP_2, y(0), up],
       [halfway(JUMP_2, END), y(-JUMP_HEIGHT), down],
       [END, y(0)],
     ]),
-    // Thin while it comes out. Before each jump it turns to the right and crouches; it faces front after landing
+    // Thin while it comes out. Then it turns slowly to the right, stays that way, and crouches a little before each jump
     animateSteps(bodyLayer, [
       [0, body({ width: 0.62, height: 1.12 }), "ease-in-out"],
       [RISE, body({ width: 0.9, height: 1.04 }), "ease-in-out"],
       [STAND, body({ width: 1.08, height: 0.9 }), "ease-out"],
       [STAND + 120, body({}), "ease-in-out"],
-      [JUMP_1 - 230, body({ turn: TURN })],
-      [JUMP_1 - 170, body({ turn: TURN }), "ease-in-out"],
-      [JUMP_1 - 40, body({ turn: TURN, width: 1.12, height: 0.78 }), "ease-out"],
-      [JUMP_1 + 90, body({ turn: TURN, lean: LEAN, width: 0.96, height: 1.08 }), "ease-in-out"],
+      [JUMP_1 - 350, body({ turn: TURN })],
+      [JUMP_1 - 300, body({ turn: TURN }), "ease-in-out"],
+      [JUMP_1 - 50, body({ turn: TURN, width: 1.06, height: 0.88 }), "ease-in-out"],
+      [JUMP_1 + 150, body({ turn: TURN, lean: LEAN, width: 0.98, height: 1.04 }), "ease-in-out"],
       [LAND - 40, body({ turn: TURN }), "ease-out"],
-      [LAND + 50, body({ turn: TURN, width: 1.14, height: 0.76 }), "ease-out"],
-      [LAND + 180, body({ turn: TURN }), "ease-in-out"],
-      [LAND + 420, body({})],
-      [JUMP_2 - 430, body({}), "ease-in-out"],
-      [JUMP_2 - 230, body({ turn: TURN })],
-      [JUMP_2 - 170, body({ turn: TURN }), "ease-in-out"],
-      [JUMP_2 - 40, body({ turn: TURN, width: 1.12, height: 0.78 }), "ease-out"],
-      [JUMP_2 + 90, body({ turn: TURN, lean: LEAN, width: 0.96, height: 1.08 }), "ease-in-out"],
+      [LAND + 80, body({ turn: TURN, width: 1.07, height: 0.87 }), "ease-in-out"],
+      [LAND + 300, body({ turn: TURN })],
+      [JUMP_2 - 300, body({ turn: TURN }), "ease-in-out"],
+      [JUMP_2 - 50, body({ turn: TURN, width: 1.06, height: 0.88 }), "ease-in-out"],
+      [JUMP_2 + 150, body({ turn: TURN, lean: LEAN, width: 0.98, height: 1.04 }), "ease-in-out"],
       [END, body({ turn: TURN })],
     ]),
     // The eyes go first: they look to the right just before the body turns
     animateSteps(eyes, [
       [0, "none"],
       [STAND + 40, "none", "ease-in-out"],
-      [STAND + 160, x(18)],
-      [LAND + 180, x(18), "ease-in-out"],
-      [LAND + 380, "none"],
-      [JUMP_2 - 520, "none", "ease-in-out"],
-      [JUMP_2 - 400, x(18)],
+      [STAND + 240, x(18)],
       [END, x(18)],
     ]),
     // The push of the last jump: the carousel gives way and comes back
-    rail.animate([{ transform: "none" }, { transform: "translateX(-18px)" }, { transform: "none" }], {
-      duration: 650,
+    rail.animate([{ transform: "none" }, { transform: "translateX(-12px)" }, { transform: "none" }], {
+      duration: 800,
       delay: END - 220,
       easing: "ease-in-out",
     }),
@@ -202,10 +195,10 @@ function playScene(character: HTMLElement, rail: HTMLElement): Animation[] {
     );
     for (const [from, to] of [[JUMP_1, LAND], [JUMP_2, END]]) {
       animations.push(
-        arm.animate([{ transform: pose(-14) }, { transform: pose(24) }], {
-          duration: (to - from) / 6,
+        arm.animate([{ transform: pose(-6) }, { transform: pose(14) }], {
+          duration: (to - from) / 4,
           delay: from,
-          iterations: 6,
+          iterations: 4,
           direction: "alternate",
           easing: "ease-in-out",
         }),
