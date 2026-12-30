@@ -83,13 +83,16 @@ export function TiqsiHero() {
     <section className="relative overflow-hidden bg-dark pt-24 pb-12 md:pt-28 md:pb-16">
       <HeroGlow intensity={0.5} />
       <div className="container relative mx-auto px-5 md:px-6">
-        <div className="enter flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-          <h1 className="normal-case font-heading text-[clamp(36px,10.4vw,56px)] font-bold leading-[0.98] tracking-[-0.045em] text-light lg:text-[clamp(44px,4.8vw,84px)]">
+        <div className="enter flex flex-col gap-5 md:gap-8">
+          <h1
+            className="normal-case font-heading font-bold tracking-[-0.045em] text-light"
+            style={{ fontSize: "var(--font-display)", lineHeight: "var(--lh-display)" }}
+          >
             Tiqsi: tu recepcionista,
             <br />
             siempre contigo.
           </h1>
-          <div className="grid grid-cols-2 gap-2 sm:flex md:gap-3 lg:shrink-0 lg:pb-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex md:gap-3">
             <BookCallButton location="tiqsi_hero" label="Pide tu demo" solid className="max-md:text-[12px]" />
             <button
               type="button"
