@@ -1,30 +1,35 @@
 import type { CharacterId } from "@/components/brand/family-character";
 import { receptionist } from "@/data/products";
 
-type FamilyMember = {
+export type FamilyMember = {
   id: CharacterId;
   name: string;
+  kind: string;
   description: string;
-  link?: { label: string; to: string };
+  to?: string;
 };
 
-// Home · «Conoce a la familia». The third product has no public name or date until Mariana decides it.
+// Home · «Conoce a la familia». The brand name is always written in lowercase: mazzmkt.
+// The third product has no public name or date until Mariana decides it.
 export const family: FamilyMember[] = [
   {
     id: "mazzmkt",
-    name: "MAZZMKT",
-    description: "La primera de la familia. Diseña tu marca, programa tu web y automatiza tu negocio.",
-    link: { label: "Ver servicios", to: "/servicios" },
+    name: "mazzmkt",
+    kind: "El estudio",
+    description: "Diseñamos tu marca, programamos tu web y automatizamos tu negocio.",
+    to: "/servicios",
   },
   {
     id: "tiqsi",
     name: receptionist.name,
-    description: `${receptionist.kind}. Responde consultas y agenda las citas de tu negocio, las 24 horas.`,
-    link: { label: `Conocer a ${receptionist.name}`, to: receptionist.href },
+    kind: receptionist.kind,
+    description: "Responde consultas y agenda las citas de tu negocio, las 24 horas.",
+    to: receptionist.href,
   },
   {
     id: "newcomer",
-    name: "¿Y estos ojos?",
-    description: "Alguien nuevo se está preparando. Todavía no podemos decir su nombre.",
+    name: "Próximamente",
+    kind: "Nuevo producto",
+    description: "Alguien más está a punto de abrir los ojos.",
   },
 ];

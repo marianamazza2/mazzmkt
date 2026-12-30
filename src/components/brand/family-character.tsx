@@ -65,32 +65,28 @@ const characters: Record<CharacterId, Character> = {
   },
 };
 
-// Decorative drawing. "part" splits body and eyes, so the hero can light the body and keep the eyes on.
+// Decorative drawing. Body and eyes are separate groups, so the hero can hide the body and keep the eyes.
 // The eyes blink on their own (CSS) and follow the pointer inside a useWatchingEyes container.
 export function FamilyCharacter({
   id,
-  part = "all",
   className,
 }: {
   id: CharacterId;
-  part?: "all" | "body" | "eyes";
   className?: string;
 }) {
   const { viewBox, body, eyes, reach } = characters[id];
   return (
     <svg
       viewBox={viewBox}
-      preserveAspectRatio="xMidYMax meet"
+      preserveAspectRatio="xMidYMid meet"
       fill="currentColor"
       aria-hidden="true"
       className={cn("family-character block shrink-0 overflow-visible", `family-${id}`, className)}
     >
-      {part !== "eyes" && body}
-      {part !== "body" && (
-        <g data-eyes={reach}>
-          <g className="family-blink">{eyes}</g>
-        </g>
-      )}
+      {body && <g className="family-body">{body}</g>}
+      <g data-eyes={reach}>
+        <g className="family-blink">{eyes}</g>
+      </g>
     </svg>
   );
 }

@@ -1,75 +1,81 @@
-import { useRef, useState } from "react";
-import { useInView } from "framer-motion";
+import { useRef } from "react";
+import { m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { FamilyCharacter } from "@/components/brand/family-character";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { TransitionLink } from "@/components/transition/transition-link";
-import { family } from "@/data/family";
+import { family, type FamilyMember } from "@/data/family";
 import { useWatchingEyes } from "@/hooks/use-watching-eyes";
 import { trackEvent } from "@/lib/analytics";
 
-// Home · 04 The family: MAZZMKT, Tiqsi and the one to come, standing on the same floor.
-// They walk in once when the section is reached; then each one answers with its gesture on hover or tap.
+const rowLayout =
+  "group grid grid-cols-[36px_minmax(0,1fr)_auto] items-start gap-x-5 border-t border-light/13 py-6 md:grid-cols-[44px_minmax(0,1fr)_minmax(0,1fr)_40px] md:items-center md:gap-x-8 md:py-9";
+
+// Home · 04 The family: the studio and its products as a quiet list, one row each.
+// Small logos with eyes that look at the pointer; each one makes its gesture when its row is hovered.
 export function Family() {
-  const stageRef = useRef<HTMLUListElement>(null);
-  const arrived = useInView(stageRef, { once: true, amount: 0.35 });
-  useWatchingEyes(stageRef);
+  const listRef = useRef<HTMLUListElement>(null);
+  useWatchingEyes(listRef);
 
   return (
-    <section className="overflow-x-clip bg-dark py-16 border-t border-light/10 md:border-t-0 md:py-24">
+    <section className="bg-dark py-16 border-t border-light/10 md:border-t-0 md:py-24">
       <div className="container mx-auto px-5 md:px-6">
-        <SectionHeading number="04" hideNumberOnMobile label="La familia" title="Conoce a la familia" />
+        <SectionHeading
+          number="04"
+          hideNumberOnMobile
+          label="La familia"
+          title="Conoce a la familia"
+          subtitle="Un estudio y los productos que nacen de él."
+          className="mb-8 md:mb-16"
+        />
 
-        <ul ref={stageRef} className={`grid gap-9 md:grid-cols-3 md:gap-0 ${arrived ? "family-arrived" : ""}`}>
+        <m.ul
+          ref={listRef}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="border-b border-light/13"
+        >
           {family.map((member) => (
-            <li
-              key={member.id}
-              className="grid grid-cols-[104px_minmax(0,1fr)] items-end gap-5 md:grid-cols-1 md:content-start md:gap-0"
-            >
-              <Greeter id={member.id} name={member.name} />
-              <div className="md:pr-8 md:pt-7">
-                <h3 className="font-heading text-[20px] font-bold normal-case leading-[1.1] tracking-[-0.025em] text-light md:text-[28px]">
-                  {member.name}
-                </h3>
-                <p className="text-body mt-2 max-w-sm text-light/67">{member.description}</p>
-                {member.link && (
-                  <TransitionLink
-                    to={member.link.to}
-                    className="mt-1 inline-flex min-h-11 items-center gap-2 text-body text-light underline decoration-light/30 underline-offset-[5px] transition-colors hover:decoration-light md:mt-2"
-                    onClick={() => trackEvent("cta_click", { location: "familia", label: member.id })}
-                  >
-                    {member.link.label}
+            <li key={member.id}>
+              {member.to ? (
+                <TransitionLink
+                  to={member.to}
+                  className={rowLayout}
+                  onClick={() => trackEvent("cta_click", { location: "familia", label: member.id })}
+                >
+                  <RowContent member={member} />
+                  <span className="col-start-3 row-start-1 flex h-8 w-8 items-center justify-center rounded-full border border-light/30 transition-colors duration-300 group-hover:border-light group-hover:bg-light group-hover:text-dark md:col-start-4 md:h-10 md:w-10">
                     <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-                  </TransitionLink>
-                )}
-              </div>
+                  </span>
+                </TransitionLink>
+              ) : (
+                <div className={rowLayout}>
+                  <RowContent member={member} />
+                </div>
+              )}
             </li>
           ))}
-        </ul>
+        </m.ul>
       </div>
     </section>
   );
 }
 
-function Greeter({ id, name }: { id: (typeof family)[number]["id"]; name: string }) {
-  const [greeting, setGreeting] = useState(false);
+function RowContent({ member }: { member: FamilyMember }) {
   return (
-    <button
-      type="button"
-      aria-label={id === "newcomer" ? "Saludar a quien está por llegar" : `Saludar a ${name}`}
-      className="family-stage flex h-[112px] items-end justify-center border-b-2 border-light px-1.5 text-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light md:h-[clamp(200px,24vw,320px)] md:px-[10%]"
-      onPointerEnter={(e) => e.pointerType === "mouse" && setGreeting(true)}
-      onClick={() => setGreeting(true)}
-    >
-      <span className={`family-walker flex h-[86%] w-full items-end justify-center family-walker-${id}`}>
-        <span
-          className={`flex h-full w-full items-end justify-center ${greeting ? `family-greet-${id}` : ""}`}
-          // Eye blinks also end here: only the gesture itself (this element) closes the greeting
-          onAnimationEnd={(e) => e.target === e.currentTarget && setGreeting(false)}
-        >
-          <FamilyCharacter id={id} className="h-full max-w-full" />
-        </span>
+    <>
+      <span className={`family-logo family-logo-${member.id} flex h-8 items-center justify-center text-light md:h-10`}>
+        <FamilyCharacter id={member.id} className="h-full w-full" />
       </span>
-    </button>
+      <h3 className="self-center font-heading text-[22px] font-bold normal-case leading-[1.1] tracking-[-0.025em] text-light md:text-[32px] md:tracking-[-0.035em]">
+        {member.name}
+      </h3>
+      <div className="col-start-2 col-end-4 mt-3 md:col-start-3 md:col-end-4 md:mt-0">
+        <p className="text-body text-light">{member.kind}</p>
+        <p className="text-body mt-1 max-w-md text-[#a1a1a1]">{member.description}</p>
+      </div>
+    </>
   );
 }
