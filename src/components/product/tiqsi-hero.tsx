@@ -145,7 +145,7 @@ export function TiqsiHero() {
 
           {ended ? (
             // Over the closing frame, which already shows the logo and the slogan
-            <div className="absolute inset-x-0 bottom-[14%] flex flex-col items-center justify-center gap-2 px-5 sm:flex-row md:bottom-[10.5%] md:gap-3">
+            <div className="absolute inset-x-0 bottom-[9%] flex flex-col items-center justify-center gap-2 px-5 sm:flex-row md:bottom-[10.5%] md:gap-3">
               <BookCallButton location="tiqsi_video_final" label="Pide tu demo" solid />
               <button
                 type="button"
