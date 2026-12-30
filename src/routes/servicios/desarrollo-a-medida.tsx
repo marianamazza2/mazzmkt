@@ -71,7 +71,7 @@ function DesarrolloAMedidaPage() {
           {/* 02 · El proceso, como línea de tiempo: siempre abierto */}
           <ServiceProcess number="02" steps={steps} label="De la auditoría al sistema completo, con entregas cada mes" />
 
-          {/* 03 · Servicios que lo complementan: el recorrido en 4 etapas y «¿No sabes qué servicio necesitas?» */}
+          {/* 03 · Complementary services: the 4-stage journey and the free audit card */}
           <RelatedServices number="03" data={related} current="/servicios/desarrollo-a-medida" location="a_medida_relacionados" />
         </div>
       </div>

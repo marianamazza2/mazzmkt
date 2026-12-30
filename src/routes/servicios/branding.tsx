@@ -71,7 +71,7 @@ function BrandingPage() {
           {/* 02 · El proceso, como línea de tiempo: siempre abierto */}
           <ServiceProcess number="02" steps={steps} label="Del inicio a la marca entregada, con 3 paradas de revisión: 5 a 6 semanas" />
 
-          {/* 03 · Servicios que lo complementan: el recorrido en 4 etapas y «¿No sabes qué servicio necesitas?» */}
+          {/* 03 · Complementary services: the 4-stage journey and the free audit card */}
           <RelatedServices number="03" data={related} current="/servicios/branding" location="branding_relacionados" />
         </div>
       </div>
