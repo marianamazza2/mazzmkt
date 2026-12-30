@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { FamilyCharacter } from "@/components/brand/family-character";
-import { useWatchingEyes } from "@/hooks/use-watching-eyes";
 
 /** Time the visitor gets to read the headline before the fall */
 const READING_PAUSE = 600;
 /** From the landing to standing still */
 const RECOVERY = 2100;
+/** Standing still and looking down before diving into the button */
+const LOOK_DOWN = 750;
+const DIVE = 620;
 /** Below this width the button sits under the text, so the fall is short */
 const DESKTOP_WIDTH = 1024;
 const SHORT_FALL = 64;
@@ -13,28 +15,26 @@ const SHORT_FALL = 64;
     Negative: it stands at the right end of the button, so it falls towards the center */
 const LYING = -60;
 
-// The fall happens once per visit: when coming back to the home page the character is already standing
-let hasLanded = false;
+// The scene plays once per visit, not every time the home page is opened
+let hasPlayed = false;
 
 /**
  * The mazzmkt logo falls from behind the header, lands on its side on top of the button, gets up and
- * stays standing on it. Place it inside a relative wrapper around the button: the wrapper dips with the landing.
+ * dives into it. Place it inside a relative, isolated wrapper around the button, with the button above it (z-index):
+ * the wrapper moves with the landing and the button hides the character as it goes in.
  * It starts when the whole trigger is readable. Decorative, and it never blocks the button.
  */
 export function FallingCharacter({ trigger }: { trigger: RefObject<HTMLElement | null> }) {
   const fallRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  useWatchingEyes(fallRef);
 
   useEffect(() => {
     const fall = fallRef.current;
     const card = trigger.current;
     if (!fall || !card) return;
 
-    if (hasLanded || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVisible(true);
-      return;
-    }
+    // The character ends up hidden, so there is nothing to show without the animation
+    if (hasPlayed || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let timer = 0;
     let animations: Animation[] = [];
@@ -46,9 +46,9 @@ export function FallingCharacter({ trigger }: { trigger: RefObject<HTMLElement |
         return;
       }
       observer.disconnect();
-      hasLanded = true;
+      hasPlayed = true;
       setVisible(true);
-      animations = playFall(fall);
+      animations = playScene(fall, () => setVisible(false));
     };
 
     const observer = new IntersectionObserver(
@@ -75,7 +75,7 @@ export function FallingCharacter({ trigger }: { trigger: RefObject<HTMLElement |
     <div
       ref={fallRef}
       aria-hidden="true"
-      className={`pointer-events-none absolute bottom-full right-[20px] z-10 mb-[2px] w-[34px] text-light lg:right-[17px] lg:w-[42px] ${visible ? "" : "opacity-0"}`}
+      className={`pointer-events-none absolute bottom-full right-[20px] z-0 mb-[2px] w-[34px] text-light lg:right-[17px] lg:w-[42px] ${visible ? "" : "opacity-0"}`}
     >
       {/* Turns around the tip of the logo, the point it stands on */}
       <div data-tilt className="origin-[50.6%_100%]">
@@ -85,7 +85,7 @@ export function FallingCharacter({ trigger }: { trigger: RefObject<HTMLElement |
   );
 }
 
-function playFall(fall: HTMLElement): Animation[] {
+function playScene(fall: HTMLElement, onEnd: () => void): Animation[] {
   const button = fall.parentElement;
   const tilt = fall.querySelector("[data-tilt]");
   const eyes = fall.querySelector("[data-eyes]");
@@ -103,7 +103,21 @@ function playFall(fall: HTMLElement): Animation[] {
   const fallTime = Math.min(950, 330 + distance * 1.1);
   const recovery = { duration: RECOVERY, delay: fallTime };
 
+  const diveStart = fallTime + RECOVERY + LOOK_DOWN;
+
+  // A little jump to gain momentum and down into the button, which hides it
+  const dive = fall.animate(
+    [
+      { offset: 0, transform: "none", easing: "ease-out" },
+      { offset: 0.4, transform: "translateY(-12px)", easing: "ease-in" },
+      { offset: 1, transform: `translateY(${fall.offsetHeight + 4}px)` },
+    ],
+    { duration: DIVE, delay: diveStart, fill: "forwards" },
+  );
+  dive.onfinish = onEnd;
+
   const animations = [
+    dive,
     fall.animate(
       [{ transform: `translateY(${-distance}px)` }, { transform: "none" }],
       { duration: fallTime, easing: "cubic-bezier(0.5, 0, 0.9, 0.6)" },
@@ -147,10 +161,15 @@ function playFall(fall: HTMLElement): Animation[] {
       ],
       recovery,
     ),
-    // Once standing, it looks down at the button
+    // Once standing, it looks down at the button and keeps looking while it dives
     eyes.animate(
-      [{ transform: "none" }, { offset: 0.2, transform: "translateY(18px)" }, { offset: 0.75, transform: "translateY(18px)" }, { transform: "none" }],
-      { duration: 1200, delay: fallTime + RECOVERY, easing: "ease-in-out" },
+      [{ transform: "none" }, { offset: 0.2, transform: "translateY(18px)" }, { transform: "translateY(18px)" }],
+      { duration: LOOK_DOWN + DIVE, delay: fallTime + RECOVERY, easing: "ease-in-out", fill: "forwards" },
+    ),
+    // The button swallows it: dips and settles
+    button.animate(
+      [{ transform: "none" }, { transform: "translateY(4px)" }, { transform: "translateY(-2px)" }, { transform: "none" }],
+      { duration: 360, delay: diveStart + DIVE * 0.85, easing: "ease-out" },
     ),
   ];
 
@@ -171,6 +190,13 @@ function playFall(fall: HTMLElement): Animation[] {
         [0, 0, 0, 0, -22, 0, -26, 16, -16, 12, -6, 0].map((angle) => ({ transform: pose(angle), easing: "ease-in-out" })),
         recovery,
       ),
+      // Arms up for the dive
+      element.animate([{ transform: pose(0) }, { offset: 0.4, transform: pose(-14) }, { transform: pose(30) }], {
+        duration: DIVE,
+        delay: diveStart,
+        easing: "ease-in-out",
+        fill: "forwards",
+      }),
     );
   }
 
