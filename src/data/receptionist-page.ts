@@ -1,75 +1,68 @@
 // Contenido de la página de Tiqsi, la recepcionista con IA (/productos/recepcionista-ia).
 // Ficha del servicio (03/12), público ajustado el 17/12: para centros de estética y otros negocios
 // que viven de las citas. Atiende por chat 24 h, contesta y da cita en la agenda real con las reglas del
-// negocio. Se presenta siempre como asistente virtual. Implantación + cuota mensual, permanencia mínima
+// negocio. Se presenta siempre como asistente virtual. Implementación + cuota mensual, permanencia mínima
 // de 3 meses (sin piloto gratis ni ajustes gratis el primer mes en la web, 03/12). Plazo: 1 a 2 semanas desde el alta y la firma.
-// Incluye agenda propia; la conexión con otras agendas (Google Calendar…) NO se promete.
+// Own calendar included, mirrored to Google Calendar (live in the product since 23/12/2026).
 // El panel interno de MAZZMKT (altas, conversaciones, gasto en IA) no sale en la web.
 // Todo el texto vive aquí para poder ajustar plazos o añadir testimonios sin tocar la maqueta.
 
 import { receptionist } from "@/data/products";
-import type { ServiceOverviewData } from "@/components/services/service-overview";
+import type { TiqsiSummaryData } from "@/components/product/tiqsi-summary";
+import type { TiqsiFeature } from "@/components/product/tiqsi-features";
 import type { ProcessStep } from "@/components/services/process-timeline";
 import type { RelatedData } from "@/components/services/related-services";
 
-// Demo del chat: el caso de las 23:00 (se presenta como asistente virtual y confirma por email)
-export const demo = {
-  businessName: "Centro Lúa · Estética",
-  conversation: [
-    { from: "user" as const, text: "Hola, ¿tenéis hueco para una limpieza facial el sábado?" },
+// Product close-ups, with screens taken from the video (components/product/tiqsi-features.tsx)
+export const features: TiqsiFeature[] = [
+  {
+    image: "/images/tiqsi/chat.webp",
+    alt: "Chat de Tiqsi en la web de un negocio, con una cita ya reservada",
+    title: "Contesta y da cita",
+    text: "Un chat en tu web que responde precios, horarios, tratamientos y cuidados a partir de tus documentos. Solo ofrece huecos libres de tu agenda y confirma por email.",
+  },
+  {
+    image: "/images/tiqsi/agenda.webp",
+    alt: "Agenda del día en el portal de Tiqsi, con una columna por profesional",
+    title: "Tu agenda, siempre al día",
+    text: "Las citas entran solas, con un color por profesional. ¿Mover una? La arrastras y tu clienta recibe un email con el cambio.",
+  },
+  {
+    image: "/images/tiqsi/asistente.webp",
+    alt: "El Asistente de Tiqsi enseña un cambio de precio antes de guardarlo",
+    title: "¿Cambia algo? Díselo",
+    text: "«El peeling pasa a costar 130 €». Se lo escribes como a una compañera, te lo enseña y no guarda nada hasta que dices que sí.",
+  },
+  {
+    image: "/images/tiqsi/google-calendar.webp",
+    alt: "La misma cita en la agenda de Tiqsi y en Google Calendar",
+    title: "A la par con Google Calendar",
+    text: "Conectas tu cuenta y cada cita se copia sola en tu calendario. Si la mueves en uno, cambia en el otro.",
+  },
+];
+
+export const featuresNote = "Pantallas reales de Tiqsi. El negocio, sus clientas y las conversaciones son inventados.";
+
+// Summary: only what the video and the close-ups do not say (components/product/tiqsi-summary.tsx).
+// No price: it is given on the call.
+export const summary: TiqsiSummaryData = {
+  blocks: [
+    { label: "Para quién es", text: "Para centros de estética y otros negocios que viven de las citas." },
     {
-      from: "agent" as const,
-      text: "¡Hola! Soy la asistente virtual de Centro Lúa 😊 El sábado tengo libre a las 10:00, a las 11:30 o a las 13:00. ¿Cuál te va mejor?",
-    },
-    { from: "user" as const, text: "A las 11:30, perfecto" },
-    {
-      from: "agent" as const,
-      text: "¡Reservada! ✅ Sábado a las 11:30, limpieza facial. Te acabo de enviar un email con el enlace a tu cita y la política de cancelación.",
+      label: "Cuándo pasa a tu equipo",
+      text: "Con las preguntas de salud, o cuando alguien quiere hablar con una persona. Tiqsi no da consejo médico ni promete resultados.",
     },
   ],
-};
-
-// Resumen (bajo el «¿Qué es Tiqsi?»): qué hace, para quién, qué incluye y el botón.
-// Misma pieza que las páginas de servicio (components/services/service-overview.tsx).
-// Sin precio: se da en la llamada.
-export const overview: ServiceOverviewData = {
-  statement: "Una recepcionista con IA en tu web, que contesta a tus clientes y les da cita en tu agenda, las 24 horas.",
-  audience: "Para centros de estética y otros negocios que viven de las citas.",
-  note: "En marcha en 1 a 2 semanas · implantación y cuota mensual",
-  itemsLabel: "Qué hace",
+  includesLabel: "Incluye",
   includes: [
     "Burbuja de chat en tu web",
-    "Agenda online incluida",
+    "Agenda online",
+    "Conexión con Google Calendar",
     "Alta guiada por chat",
     "Tu portal con la agenda",
     "Confirmaciones por email",
   ],
-  // Lo esencial del portal, en texto (sin sección propia)
-  extras:
-    "Te das de alta hablando con un chat, en una tarde. Desde tu portal ves la agenda de cada profesional y pides cambios como «Núria no viene el jueves». Permanencia mínima de 3 meses.",
-  items: [
-    {
-      verb: "Responde",
-      tags: "Precios | Horarios | Tratamientos | Cuidados",
-      short: "Precios, horarios, tratamientos y cuidados, a partir de tus documentos.",
-      description:
-        "Precios, servicios, horarios, dirección o cómo cancelar. También cómo es un tratamiento y sus cuidados, a partir de tus documentos: tu carta en PDF o la foto de un folleto.",
-    },
-    {
-      verb: "Da cita",
-      tags: "Huecos reales | Email | Cambios",
-      short: "Solo en huecos reales, y confirma por email.",
-      description:
-        "Solo en huecos reales, con el horario de cada profesional, festivos y márgenes entre citas. Confirma por email y cambia o cancela con un código que llega al email de quien reservó.",
-    },
-    {
-      verb: "Pasa al equipo",
-      tags: "Salud | Hablar con una persona",
-      short: "Preguntas de salud o quien quiera hablar con una persona.",
-      description:
-        "Las preguntas de salud, o cuando alguien quiere hablar con una persona, van a tu equipo. No da consejo médico ni promete resultados.",
-    },
-  ],
+  note: "En marcha en 1 a 2 semanas · Implementación y cuota mensual · Permanencia mínima de 3 meses",
 };
 
 // 01 · Qué es Tiqsi
@@ -96,7 +89,7 @@ export const steps: ProcessStep[] = [
 
 // Debajo de la línea de tiempo: condiciones del servicio
 export const processNote =
-  "[[Implantación y cuota mensual]], con una permanencia mínima de 3 meses.";
+  "[[Implementación y cuota mensual]], con una permanencia mínima de 3 meses.";
 
 // 04 · Servicios que complementan a Tiqsi (components/services/related-services.tsx).
 // Tiqsi es la etapa 4 del recorrido: «Que te reserven».

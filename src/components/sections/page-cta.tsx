@@ -40,11 +40,11 @@ function AnimatedText({
 
 // Closing CTA button: "Reservar llamada" opens Calendly in a new tab (when there is a booking link);
 // "Comenzar" goes to /contacto.
-function CtaLink({ bookCall, className }: { bookCall: boolean; className: string }) {
-  const track = () => trackEvent("cta_click", { location: "page_cta", label: bookCall ? "reservar_llamada" : "comenzar" });
+function CtaLink({ bookCall, bookLabel, className }: { bookCall: boolean; bookLabel: string; className: string }) {
+  const track = () => trackEvent("cta_click", { location: "page_cta", label: bookCall ? bookLabel.toLowerCase().replace(/\s+/g, "_") : "comenzar" });
   const content = (
     <>
-      {bookCall ? "RESERVAR LLAMADA" : "COMENZAR"}
+      {bookCall ? bookLabel : "COMENZAR"}
       <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
     </>
   );
@@ -64,21 +64,21 @@ function CtaLink({ bookCall, className }: { bookCall: boolean; className: string
 
 // bookCall: en las páginas de servicio, el botón dice «Reservar llamada» (en móvil y en ordenador),
 // el mismo con el que empieza la página
-// mobileOnly: solo en móvil (Tiqsi: en ordenador no lleva este cierre)
 // lines: el titular, una línea por elemento; la última va junto al botón en escritorio
 export function PageCTA({
   bookCall = false,
-  mobileOnly = false,
+  bookLabel = "Reservar llamada",
   lines = ["Hagamos crecer", "tus ideas"],
 }: {
   bookCall?: boolean;
-  mobileOnly?: boolean;
+  /** Button text when it opens the booking page */
+  bookLabel?: string;
   lines?: string[];
 }) {
   const firstLines = lines.slice(0, -1);
   const lastLine = lines[lines.length - 1];
   return (
-    <section className={`relative overflow-hidden bg-dark py-16 border-t border-light/10 md:border-t-0 md:py-20 ${mobileOnly ? "md:hidden" : ""}`}>
+    <section className={`relative overflow-hidden bg-dark py-16 border-t border-light/10 md:border-t-0 md:py-20`}>
       <div className="container mx-auto px-5 md:px-6 relative z-10">
         <div className="flex flex-col items-stretch gap-6 md:flex-row md:items-center md:justify-center md:gap-0">
           {/* En móvil, titular alineado a la izquierda como el resto de la página */}
@@ -126,6 +126,7 @@ export function PageCTA({
                 >
                 <CtaLink
                   bookCall={bookCall}
+                  bookLabel={bookLabel}
                   className="inline-flex items-center justify-center gap-3 rounded-[40px] border border-light/30 px-4 py-[15px] text-[13px] font-semibold uppercase text-light transition-colors hover:border-light font-mono md:px-8"
                 />
                 </m.div>
@@ -143,6 +144,7 @@ export function PageCTA({
           >
             <CtaLink
               bookCall={bookCall}
+              bookLabel={bookLabel}
               className="flex w-full items-center justify-center gap-3 rounded-[40px] border border-light bg-light px-4 py-[15px] text-[13px] font-semibold uppercase text-dark font-mono"
             />
           </m.div>
