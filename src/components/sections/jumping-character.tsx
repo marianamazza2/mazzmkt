@@ -21,15 +21,19 @@ const RISE = 400;
 const STAND = 700;
 const TURNED = 1450;
 const FIRST_HOP = 1600;
-/** Rest at the end of the second card, before leaving */
-const REST = 350;
+/** Pause before the last hop, which goes behind the second card */
+const PAUSE = 800;
+const DIVE_TIME = 760;
+const DIVE_LENGTH = 50;
+/** Distance from the last stop to the carousel counter */
+const COUNTER_GAP = 90;
 
 // The scene plays once per visit, not every time the home page is opened
 let hasPlayed = false;
 
 /**
  * The mazzmkt logo comes out from behind the first project card, turns to the right and goes in little
- * hops to the second one, along it and off the screen towards the third, nudging the carousel: a hint that there is more to the right.
+ * hops to the second one. Before reaching the counter it stops, and the next hop takes it behind that card.
  * Place it next to the rail, inside a relative wrapper, with the rail above it (z-index) so the card hides it.
  * Decorative, and it goes away as soon as the visitor uses the carousel.
  */
@@ -105,12 +109,16 @@ function body({ turn = 0, width = 1, height = 1 }) {
 type Step = [time: number, transform: string, easing?: string];
 type Hop = { start: number; end: number; from: number; to: number };
 
-/** Hops from the first card to the second, along it and, after a short rest, off the screen */
+/** Hops from the first card to the second and along it, up to just before the counter */
 function planHops(rail: HTMLElement, width: number): Hop[] {
   const [first, second] = Array.from(rail.children) as HTMLElement[];
   const left = (card: HTMLElement) => card.offsetLeft - first.offsetLeft;
-  const secondEnd = left(second) + second.offsetWidth - CORNER;
-  const stops = [first.offsetWidth - CORNER, left(second) + CORNER, secondEnd, rail.offsetWidth + width];
+  const counter = rail.closest("section")?.querySelector("[data-project-counter]");
+  const beforeCounter = counter
+    ? counter.getBoundingClientRect().left - rail.getBoundingClientRect().left - COUNTER_GAP
+    : left(second) + second.offsetWidth / 2;
+  const start2 = left(second) + CORNER;
+  const stops = [first.offsetWidth - CORNER, start2, Math.max(beforeCounter, start2 + HOP_LENGTH)];
 
   const hops: Hop[] = [];
   let start = FIRST_HOP;
@@ -122,14 +130,16 @@ function planHops(rail: HTMLElement, width: number): Hop[] {
       hops.push({ start, end: start + HOP_TIME, from: at(n), to: at(n + 1) });
       start += HOP_TIME + GROUND_TIME;
     }
-    if (target === secondEnd) start += REST;
   }
   return hops;
 }
 
 function playScene(character: HTMLElement, rail: HTMLElement): Animation[] {
   const hops = planHops(rail, character.offsetWidth);
-  const end = hops[hops.length - 1].end;
+  const last = hops[hops.length - 1];
+  const dive = last.end + PAUSE;
+  const diveTop = dive + DIVE_TIME * 0.4;
+  const end = dive + DIVE_TIME;
   const x = (px: number) => `translateX(${px}px)`;
   const y = (px: number) => `translateY(${px}px)`;
   // The two halves of a natural arc
@@ -148,6 +158,8 @@ function playScene(character: HTMLElement, rail: HTMLElement): Animation[] {
     animateSteps(character, [
       [0, x(hops[0].from)],
       ...hops.flatMap(({ start, end, from, to }): Step[] => [[start, x(from)], [end, x(to)]]),
+      [dive, x(last.to)],
+      [end, x(last.to + DIVE_LENGTH)],
     ]),
   ];
 
@@ -167,8 +179,12 @@ function playScene(character: HTMLElement, rail: HTMLElement): Animation[] {
         [(start + end) / 2, y(-HOP_HEIGHT), down],
         [end, y(0)],
       ]),
+      [dive, y(0), up],
+      [diveTop, y(-HOP_HEIGHT - 5), "ease-in"],
+      [end, y(character.offsetHeight + 4)],
     ]),
-    // Thin while it comes out. Then it turns slowly to the right and gives a little on the ground between hops
+    // Thin while it comes out. Then it turns slowly to the right and gives a little on the ground between hops.
+    // In the pause it faces front again, and it gets thin to go behind the card
     animateSteps(bodyLayer, [
       [0, body({ width: 0.62, height: 1.12 }), soft],
       [RISE, body({ width: 0.92, height: 1.03 }), soft],
@@ -179,20 +195,20 @@ function playScene(character: HTMLElement, rail: HTMLElement): Animation[] {
         [start + HOP_TIME * 0.3, body({ turn: TURN, width: 0.99, height: 1.02 }), soft],
         [end, body({ turn: TURN }), soft],
       ]),
+      [last.end + PAUSE * 0.7, body({}), soft],
+      [dive - 30, body({ width: 1.06, height: 0.9 }), soft],
+      [diveTop, body({ width: 0.92, height: 1.03 }), soft],
+      [end, body({ width: 0.62, height: 1.12 })],
     ]),
-    // The eyes go first: they look to the right just before the body turns
+    // The eyes go first: they look to the right just before the body turns, and down before the last hop
     animateSteps(eyes, [
       [0, "none"],
       [STAND - 100, "none", soft],
       [STAND + 250, x(18)],
-      [end, x(18)],
+      [last.end + 100, x(18), soft],
+      [last.end + PAUSE * 0.6, y(18)],
+      [end, y(18)],
     ]),
-    // The push of the last hop: the carousel gives way and comes back
-    rail.animate([{ transform: "none" }, { transform: "translateX(-10px)" }, { transform: "none" }], {
-      duration: 900,
-      delay: end - 200,
-      easing: soft,
-    }),
   );
 
   // The two upper pieces are its arms: folded while it comes out, they open at the top and lift a little in each hop
@@ -210,6 +226,9 @@ function playScene(character: HTMLElement, rail: HTMLElement): Animation[] {
           [(start + end) / 2, pose(9), soft],
           [end, pose(0)],
         ]),
+        [dive, pose(0), soft],
+        [diveTop, pose(-14), soft],
+        [end, pose(30)],
       ]),
     );
   }

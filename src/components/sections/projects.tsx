@@ -70,7 +70,7 @@ export function Projects() {
 
           {/* No arrows on mobile: swiping is enough */}
           <div className="hidden md:flex shrink-0 items-center gap-3 md:gap-5">
-            <span className="hidden sm:inline font-mono text-[12px] md:text-[13px] text-light/60" aria-live="polite">
+            <span data-project-counter className="hidden sm:inline font-mono text-[12px] md:text-[13px] text-light/60" aria-live="polite">
               <span className="text-light">{pad(active + 1)}</span> / {pad(slides.length)}
             </span>
             <button type="button" onClick={() => goTo(active - 1)} disabled={active === 0} aria-label="Proyecto anterior" className={arrowClass}>
