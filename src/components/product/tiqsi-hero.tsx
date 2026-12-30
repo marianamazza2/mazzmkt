@@ -5,8 +5,7 @@ import { HeroGlow } from "@/components/sections/hero-glow";
 import { tiqsiVideo } from "@/data/tiqsi-video";
 import { trackEvent } from "@/lib/analytics";
 
-const { chapters, duration, desktop, mobile } = tiqsiVideo;
-const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+const { desktop, mobile } = tiqsiVideo;
 
 // Tiqsi product hero: slogan, the two actions and the product video.
 // The video starts by itself, muted, and only plays while it is on screen. With reduced motion it waits
@@ -19,7 +18,6 @@ export function TiqsiHero() {
   const [started, setStarted] = useState(false);
   const [ended, setEnded] = useState(false);
   const [muted, setMuted] = useState(true);
-  const [time, setTime] = useState(0);
 
   const play = useCallback(() => {
     // Autoplay can be blocked (e.g. low power mode): the poster and the play button stay
@@ -51,13 +49,12 @@ export function TiqsiHero() {
     else video.pause();
   }
 
-  function seek(seconds: number) {
+  function restart() {
     const video = videoRef.current;
     if (!video) return;
     pausedByUser.current = false;
     setEnded(false);
-    setTime(seconds);
-    video.currentTime = seconds;
+    video.currentTime = 0;
     play();
   }
 
@@ -70,7 +67,7 @@ export function TiqsiHero() {
     if (!heardBefore.current) {
       heardBefore.current = true;
       trackEvent("video_sonido_activado", { producto: "tiqsi" });
-      seek(0);
+      restart();
     } else if (video.paused) {
       pausedByUser.current = false;
       play();
@@ -126,7 +123,6 @@ export function TiqsiHero() {
               setEnded(false);
             }}
             onPause={() => setPlaying(false)}
-            onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
             onEnded={() => {
               setEnded(true);
               trackEvent("video_completado", { producto: "tiqsi" });
@@ -150,7 +146,7 @@ export function TiqsiHero() {
               <BookCallButton location="tiqsi_video_final" label="Pide tu demo" solid />
               <button
                 type="button"
-                onClick={() => seek(0)}
+                onClick={() => restart()}
                 className="inline-flex items-center justify-center gap-3 rounded-[40px] border border-light/30 bg-dark px-6 py-[15px] font-mono text-[13px] font-semibold uppercase text-light transition-colors hover:border-light md:px-8"
                 style={{ letterSpacing: "0.09em" }}
               >
@@ -169,35 +165,6 @@ export function TiqsiHero() {
             </div>
           )}
         </div>
-
-        {/* Chapters: they show the progress and jump to each part */}
-        <ol className="hide-scrollbar -mx-5 mt-4 flex gap-4 overflow-x-auto px-5 md:mx-0 md:mt-6 md:grid md:grid-cols-3 md:gap-x-4 md:gap-y-3 md:px-0 lg:grid-cols-6">
-          {chapters.map((chapter, i) => {
-            const end = chapters[i + 1]?.start ?? duration;
-            const active = time >= chapter.start && time < end;
-            const progress = Math.min(1, Math.max(0, (time - chapter.start) / (end - chapter.start)));
-            return (
-              <li key={chapter.start} className="w-[150px] shrink-0 md:w-auto">
-                <button
-                  type="button"
-                  onClick={() => seek(chapter.start)}
-                  aria-current={active ? "step" : undefined}
-                  className="group w-full text-left"
-                >
-                  <span className="block h-[2px] w-full overflow-hidden bg-light/20">
-                    <span className="block h-full origin-left bg-light" style={{ transform: `scaleX(${progress})` }} />
-                  </span>
-                  <span className="mt-3 block font-mono text-[11px] text-light/60">{clock(chapter.start)}</span>
-                  <span
-                    className={`mt-1 block text-[14px] font-medium leading-[1.3] transition-colors group-hover:text-light ${active ? "text-light" : "text-light/70"}`}
-                  >
-                    {chapter.label}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
       </div>
     </section>
   );
