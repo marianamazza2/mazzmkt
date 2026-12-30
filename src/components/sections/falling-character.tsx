@@ -74,7 +74,7 @@ export function FallingCharacter({ trigger }: { trigger: RefObject<HTMLElement |
     <div
       ref={fallRef}
       aria-hidden="true"
-      className={`pointer-events-none absolute bottom-full left-[66%] z-10 mb-[2px] -ml-[23px] w-[46px] text-light lg:left-1/2 lg:-ml-[31px] lg:w-[62px] ${visible ? "" : "opacity-0"}`}
+      className={`pointer-events-none absolute bottom-full left-[66%] z-10 mb-[2px] -ml-[17px] w-[34px] text-light lg:left-1/2 lg:-ml-[21px] lg:w-[42px] ${visible ? "" : "opacity-0"}`}
     >
       {/* Turns around the tip of the logo, the point it stands on */}
       <div data-tilt className="origin-[50.6%_100%]">

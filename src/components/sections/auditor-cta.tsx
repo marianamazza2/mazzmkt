@@ -13,7 +13,7 @@ export function AuditorCta() {
   return (
     <section className="bg-dark pb-6 md:pb-10">
       <div className="container mx-auto px-5 md:px-6">
-        <div ref={cardRef} className="flex flex-col gap-16 rounded-2xl border border-light/13 p-6 md:p-10 lg:flex-row lg:items-center lg:justify-between">
+        <div ref={cardRef} className="flex flex-col gap-14 rounded-2xl border border-light/13 p-6 md:p-10 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono text-[12px] md:text-[13px] font-semibold uppercase tracking-[0.09em] text-light/60">
               Gratis · sin compromiso
