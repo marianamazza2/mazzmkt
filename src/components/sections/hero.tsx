@@ -3,13 +3,14 @@ import { TransitionLink } from "@/components/transition/transition-link";
 import { trackEvent } from "@/lib/analytics";
 import { Molinillo } from "@/components/brand/molinillo";
 import { HeroGlow } from "@/components/sections/hero-glow";
+import { HeroFamily } from "@/components/sections/hero-family";
 
 export function Hero() {
   return (
-    <section className="bg-dark pt-[100px] pb-16 md:pt-32 md:pb-16 md:min-h-[calc(100svh-58px)] md:flex md:items-end relative overflow-hidden">
+    <section className="bg-dark pt-[100px] pb-8 md:pt-32 md:pb-16 md:min-h-[calc(100svh-58px)] md:flex md:items-end relative overflow-hidden">
       {/* Sin imagen: un destello que sigue al cursor */}
       <HeroGlow />
-      <div className="container mx-auto px-5 md:px-6 relative w-full">
+      <div className="container mx-auto px-5 md:px-6 relative z-10 w-full">
         <div className="enter">
           <p
             className="enter font-mono flex items-center gap-3 text-[11px] md:text-[13px] font-medium uppercase text-light/60 mb-[14px] md:mb-5"
@@ -124,6 +125,7 @@ export function Hero() {
           </p>
         </div>
       </div>
+      <HeroFamily />
     </section>
   );
 }

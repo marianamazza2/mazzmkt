@@ -319,3 +319,110 @@
 @utility text-subsection-title {
   font-size: var(--font-subsection);
 }
+
+/* The mazzmkt family: eyes in the dark (home hero) and the family section.
+   The mazzmkt face can blink, look and hop, but it never rotates (brand rule). */
+[data-eyes] {
+  transition: transform 0.2s ease-out;
+}
+
+.family-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Mobile: strip under the hero text. Desktop: right third, clear of the headline and the header */
+.hero-family {
+  position: relative;
+  height: 96px;
+  margin-top: 28px;
+}
+
+.hero-family-member { position: absolute; }
+.hero-family-mazzmkt { left: 8%; top: 14px; width: 66px; }
+.hero-family-tiqsi { left: 42%; top: 18px; width: 68px; }
+.hero-family-newcomer { left: 74%; top: 0; width: 72px; }
+
+/* In the hero the body only exists while its eyes are hovered: it emerges slowly from the dark */
+.family-eyes-open {
+  display: none;
+}
+
+.hero-family .family-eyes-open {
+  display: inline;
+}
+
+.hero-family :is(.family-body, .family-eyes-open) {
+  opacity: 0;
+  transition: opacity 0.9s ease-in-out;
+}
+
+.hero-family-member:hover :is(.family-body, .family-eyes-open) {
+  opacity: 1;
+  transition-duration: 1.4s;
+}
+
+@media (min-width: 768px) {
+  .hero-family {
+    position: absolute;
+    inset: 110px 3vw 40px auto;
+    width: 32vw;
+    height: auto;
+    margin-top: 0;
+  }
+
+  .hero-family-mazzmkt { left: 10%; top: 6%; width: 34%; }
+  .hero-family-tiqsi { left: 62%; top: 40%; width: 32%; }
+  .hero-family-newcomer { left: 10%; top: 64%; width: 32%; }
+}
+
+/* Tablet: the hero paragraph reaches further right */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-family-newcomer { left: 48%; top: 66%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .family-blink { animation: family-blink 5.2s infinite; }
+  .family-tiqsi .family-blink { animation-delay: -1.7s; }
+  .family-newcomer .family-blink { animation-delay: -3.6s; }
+
+  /* Hero: the headline comes first, then the eyes open one by one and keep opening and closing */
+  .hero-family .family-blink { animation: family-wake 4.6s 1s infinite backwards; }
+  .hero-family .family-tiqsi .family-blink { animation-duration: 5.4s; animation-delay: 1.5s; }
+  .hero-family .family-newcomer .family-blink { animation-duration: 6.1s; animation-delay: 2.1s; }
+
+  /* Family section: one small gesture per row */
+  .group:hover .family-logo-mazzmkt { animation: family-hop 0.6s ease-out; }
+  .group:hover .family-logo-tiqsi { animation: family-ring 0.75s linear; transform-origin: 50% 90%; }
+}
+
+@keyframes family-blink {
+  0%, 94%, 100% { transform: none; }
+  97% { transform: scaleY(0.08); }
+}
+
+/* Starts closed (not visible), opens slowly, blinks once halfway and closes again */
+@keyframes family-wake {
+  0%, 4% { transform: scaleY(0); }
+  12%, 52% { transform: none; }
+  55% { transform: scaleY(0.06); }
+  58%, 90% { transform: none; }
+  97%, 100% { transform: scaleY(0); }
+}
+
+@keyframes family-hop {
+  40% { transform: translateY(-14%); }
+  70% { transform: none; }
+  85% { transform: translateY(-3%); }
+}
+
+@keyframes family-ring {
+  0%, 100% { transform: none; }
+  8% { transform: rotate(9deg); }
+  20% { transform: rotate(-8deg); }
+  32% { transform: rotate(7deg); }
+  44% { transform: rotate(-6deg); }
+  56% { transform: rotate(5deg); }
+  68% { transform: rotate(-3deg); }
+  80% { transform: rotate(2deg); }
+}
