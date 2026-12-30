@@ -1,7 +1,7 @@
 // Contenido de la página de Tiqsi, la recepcionista con IA (/productos/recepcionista-ia).
 // Ficha del servicio (03/12), público ajustado el 17/12: para centros de estética y otros negocios
 // que viven de las citas. Atiende por chat 24 h, contesta y da cita en la agenda real con las reglas del
-// negocio. Se presenta siempre como asistente virtual. Implantación + cuota mensual, permanencia mínima
+// negocio. Se presenta siempre como asistente virtual. Implementación + cuota mensual, permanencia mínima
 // de 3 meses (sin piloto gratis ni ajustes gratis el primer mes en la web, 03/12). Plazo: 1 a 2 semanas desde el alta y la firma.
 // Own calendar included, mirrored to Google Calendar (live in the product since 23/12/2026).
 // El panel interno de MAZZMKT (altas, conversaciones, gasto en IA) no sale en la web.
@@ -62,7 +62,7 @@ export const summary: TiqsiSummaryData = {
     "Tu portal con la agenda",
     "Confirmaciones por email",
   ],
-  note: "En marcha en 1 a 2 semanas · Implantación y cuota mensual · Permanencia mínima de 3 meses",
+  note: "En marcha en 1 a 2 semanas · Implementación y cuota mensual · Permanencia mínima de 3 meses",
 };
 
 // 01 · Qué es Tiqsi
@@ -89,7 +89,7 @@ export const steps: ProcessStep[] = [
 
 // Debajo de la línea de tiempo: condiciones del servicio
 export const processNote =
-  "[[Implantación y cuota mensual]], con una permanencia mínima de 3 meses.";
+  "[[Implementación y cuota mensual]], con una permanencia mínima de 3 meses.";
 
 // 04 · Servicios que complementan a Tiqsi (components/services/related-services.tsx).
 // Tiqsi es la etapa 4 del recorrido: «Que te reserven».
