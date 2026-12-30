@@ -71,7 +71,7 @@ function AutomatizacionPage() {
           {/* 02 · El proceso, como línea de tiempo: siempre abierto */}
           <ServiceProcess number="02" steps={steps} label="De la auditoría de tus procesos a la automatización funcionando" />
 
-          {/* 03 · Servicios que lo complementan: el recorrido en 4 etapas y «¿No sabes qué servicio necesitas?» */}
+          {/* 03 · Complementary services: the 4-stage journey and the free audit card */}
           <RelatedServices number="03" data={related} current="/servicios/automatizacion" location="automatizacion_relacionados" />
         </div>
       </div>

@@ -7,41 +7,39 @@ import { trackEvent } from "@/lib/analytics";
 import { Highlighted } from "@/components/ui/underline-mark";
 import { firstMark } from "@/lib/first-mark";
 
-// «Servicios que complementan…», al final de cada página de servicio.
-// El recorrido del cliente en 4 etapas (que te reconozcan, te elijan, te encuentren y te reserven),
-// con una tarjeta por etapa. La etapa del servicio que se está viendo lleva «Estás aquí»
-// (la única señal: las cuatro tarjetas son iguales, sin borde resaltado ni pastilla).
-// Cada tarjeta enseña todo su texto, es entera un enlace a su servicio (sin botón abajo, más limpia)
-// y todas miden lo mismo.
-// Debajo, una tarjeta oscura con borde fino: «¿No sabes qué servicio necesitas?», con el enlace al auditor.
+// «Servicios que complementan…», at the end of every service page.
+// The customer journey in 4 stages, one card per stage. The stage being viewed is marked «Estás aquí»
+// (the only signal: all four cards look the same, with no highlighted border).
+// Each card shows all its text, is a link as a whole (no button) and has the same height.
+// Below, a dark card with a thin border that invites visitors to the free audit (/auditor).
 
 export const STAGES = ["Que te reconozcan", "Que te elijan", "Que te encuentren", "Que te reserven"] as const;
 
 export type RelatedCard = {
-  /** Etapa del recorrido, de 1 a 4 */
+  /** Journey stage, 1 to 4 */
   stage: 1 | 2 | 3 | 4;
-  /** Dirección del servicio (data/service-pages.ts) o de Tiqsi, la recepcionista con IA */
+  /** Path of the service (data/service-pages.ts) or of Tiqsi, the AI receptionist */
   href: string;
   description: string;
-  /** Segunda frase, en gris: el detalle */
+  /** Second sentence, in grey: the detail */
   more: string;
-  /** Etiqueta de la tarjeta, por ejemplo «Junto a tu web». Ya no se muestra (las cuatro tarjetas van iguales) */
+  /** Card tag, e.g. «Junto a tu web». No longer shown (all four cards look the same) */
   chip?: string;
 };
 
 export type RelatedData = {
-  /** Etiqueta de la sección: «Servicios que complementan tu web» */
+  /** Section label: «Servicios que complementan tu web» */
   label: string;
   title: string;
-  /** Lo que se está viendo: «Web a medida». Ya no se muestra («Estás aquí» basta) */
+  /** What is being viewed: «Web a medida». No longer shown («Estás aquí» is enough) */
   viewing: string;
-  /** Explicación; las [[frases]] van destacadas en blanco */
+  /** Explanation; [[phrases]] are highlighted in white */
   intro: string;
-  /** Lo que se le suma a cada tarjeta: «Tu web» → «+ Tu web» */
+  /** What gets added to each card: «Tu web» → «+ Tu web» */
   yours: string;
-  /** Etapa de este servicio, la de «Estás aquí». Sin etapa (programación a medida), no se resalta ninguna */
+  /** Stage of this service, marked «Estás aquí». With no stage (custom development), none is marked */
   stage?: 1 | 2 | 3 | 4;
-  /** Las 4 tarjetas, una por etapa */
+  /** The 4 cards, one per stage */
   cards: RelatedCard[];
 };
 
@@ -64,7 +62,7 @@ function Card({ card, data, current }: { card: RelatedCard; data: RelatedData; c
         {isSelf ? data.yours : `+ ${data.yours}`}
       </span>
       <h3 className="normal-case mt-3 text-[20px] md:text-[24px] font-bold leading-[1.1] tracking-[-0.025em] text-light">{title}</h3>
-      {/* Un nombre propio (Tiqsi) lleva debajo qué es */}
+      {/* A product name (Tiqsi) shows what it is underneath */}
       {kind && (
         <p className={`${mono} mt-2 text-light`} style={{ letterSpacing: "0.12em" }}>
           {kind}
@@ -76,7 +74,7 @@ function Card({ card, data, current }: { card: RelatedCard; data: RelatedData; c
     </>
   );
 
-  // Toda la tarjeta es el enlace: a su página o, si es este mismo servicio, a lo que incluye
+  // The whole card is the link: to its page or, for this same service, to what it includes
   return isSelf ? (
     <a href="#incluye" className={className}>
       {content}
@@ -88,7 +86,7 @@ function Card({ card, data, current }: { card: RelatedCard; data: RelatedData; c
   );
 }
 
-// Móvil: una fila por servicio (nombre, frase y flecha), como «Lo que hacemos» de la home
+// Mobile: one row per service (name, sentence and arrow), like «Lo que hacemos» on the home page
 function Row({ card, current }: { card: RelatedCard; current: string }) {
   const { title, link } = cardInfo(card.href);
   const className = "flex items-center justify-between gap-4 border-t border-light/13 py-5 last:border-b";
@@ -117,11 +115,10 @@ export function RelatedServices({ number, data, current, location }: { number: s
 
   return (
     <section id="relacionados" className="scroll-mt-20 border-t border-light/13 py-16">
-      {/* Cabecera: el titular a la izquierda; a la derecha, qué estás viendo y la explicación */}
+      {/* Header: title on the left, explanation on the right */}
       <div className="grid gap-6 md:grid-cols-[1.35fr_1fr] md:items-end md:gap-16 mb-6 md:mb-14">
         <SectionHeading number={number} hideNumberOnMobile label={data.label} title={data.title} className="" />
-        {/* La explicación, solo en ordenador: en móvil hablan las filas.
-            Sin «Estás viendo»: ya lo dice «Estás aquí» en la línea de tiempo */}
+        {/* Explanation, desktop only: on mobile the rows speak for themselves */}
         <div className="hidden md:block">
           <p className="text-body text-[#a1a1a1]">
             <Highlighted text={firstMark(data.intro)} />
@@ -129,11 +126,10 @@ export function RelatedServices({ number, data, current, location }: { number: s
         </div>
       </div>
 
-      {/* El recorrido: una columna por etapa, con su punto, su línea y su tarjeta */}
-      {/* En móvil, las tarjetas son un carrusel que se desliza (la siguiente asoma por el borde);
-          en ordenador, cuatro columnas */}
+      {/* The journey: one column per stage, with its dot, line and card */}
+      {/* Rows on mobile, four columns on desktop */}
       <div className="md:hidden">
-        {/* Sin la propia página: en Tiqsi no tiene sentido sugerir Tiqsi */}
+        {/* Leaves out the current page: no point suggesting Tiqsi on Tiqsi */}
         {cards
           .filter((card) => card.href !== current)
           .map((card) => (
@@ -156,7 +152,7 @@ export function RelatedServices({ number, data, current, location }: { number: s
               <p className={`${mono} mt-4 text-light/70`} style={{ letterSpacing: "0.12em" }}>
                 {String(card.stage).padStart(2, "0")} · {STAGES[card.stage - 1]}
               </p>
-              {/* Hueco fijo para la pastilla, para que todas las tarjetas empiecen a la misma altura */}
+              {/* Fixed gap for the pill, so all cards start at the same height */}
               <div className="mt-3 mb-5 md:mb-6 min-h-0 md:min-h-7">
                 {here && (
                   <span className={`${mono} inline-block rounded-full bg-light px-3 py-1 text-[10px] md:text-[11px] text-dark`} style={{ letterSpacing: "0.1em" }}>
@@ -172,15 +168,14 @@ export function RelatedServices({ number, data, current, location }: { number: s
         })}
       </ol>
 
-      {/* ¿No sabes qué servicio necesitas? */}
-      {/* Tarjeta oscura con borde fino: en móvil con un enlace, en ordenador con el botón de borde de siempre.
-          Nada de franja clara: no le quita protagonismo al cierre de la página */}
+      {/* Free audit. Dark card with a thin border: a link on mobile, the usual outlined button on desktop.
+          No light strip, so it does not compete with the closing section */}
       <div className="mt-10 md:mt-16 flex flex-col gap-3 md:gap-6 rounded-2xl border border-light/13 p-6 md:p-10 md:flex-row md:items-center md:justify-between">
-        <div>
-          <p className="normal-case max-md:font-heading text-[18px] md:text-[24px] font-bold leading-[1.1] tracking-[-0.025em] text-light">¿No sabes qué servicio necesitas?</p>
-          <p className="md:hidden mt-2 text-[14px] leading-[1.5] text-[#a1a1a1]">Analiza tu web gratis y en menos de un minuto tendrás un diagnóstico.</p>
+        <div className="max-w-2xl">
+          <p className="normal-case max-md:font-heading text-[18px] md:text-[24px] font-bold leading-[1.1] tracking-[-0.025em] text-light">¿Tu web te está haciendo perder clientes?</p>
+          <p className="md:hidden mt-2 text-[14px] leading-[1.5] text-[#a1a1a1]">Descúbrelo gratis: revisamos 10 puntos clave y te explicamos qué mejorar, sin tecnicismos.</p>
           <p className="hidden md:block mt-2 text-body text-[#a1a1a1]">
-            Puedes comenzar con tu web. Si ya tienes una, analízala gratis y en menos de un minuto tendrás un diagnóstico con lo que necesitas mejorar.
+            Descúbrelo gratis. Revisamos 10 puntos clave: si se ve bien en el móvil, si pueden reservar o contactarte fácilmente, si Google entiende lo que haces… Y te explicamos qué mejorar, sin tecnicismos.
           </p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row md:shrink-0">
@@ -189,8 +184,8 @@ export function RelatedServices({ number, data, current, location }: { number: s
             onClick={() => trackEvent("cta_click", { location, label: "auditor" })}
             className="self-start py-2 font-mono text-[12px] font-semibold uppercase text-light underline decoration-light/30 underline-offset-[6px] tracking-[0.09em] md:self-auto md:inline-flex md:items-center md:justify-center md:gap-3 md:rounded-[40px] md:border md:border-light/30 md:px-8 md:py-[15px] md:text-[13px] md:no-underline md:transition-colors md:hover:border-light"
           >
-            <span className="md:hidden">Analiza tu web gratis</span>
-            <span className="hidden md:inline">ANALIZA TU WEB GRATIS</span>
+            <span className="md:hidden">Analizar mi web gratis</span>
+            <span className="hidden md:inline">ANALIZAR MI WEB GRATIS</span>
             <ArrowRight className="hidden md:block h-4 w-4" strokeWidth={1.5} />
           </TransitionLink>
         </div>
