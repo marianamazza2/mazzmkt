@@ -3,21 +3,21 @@ import { m } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { TransitionLink } from "@/components/transition/transition-link";
 import { projects as allProjects } from "@/data/projects";
+import { JumpingCharacter } from "@/components/sections/jumping-character";
 import { ProjectTile } from "@/components/projects/project-tile";
 import { mobileTextLink } from "@/components/ui/mobile-text-link";
 
 
-// Proyectos de la home como carrusel: una tarjeta grande y la siguiente asomando por el borde
-// derecho de la pantalla. Se pasa con las flechas, deslizando o con el trackpad; el contador
-// en mono dice en cuál estás.
+// Home projects as a carousel: a large card with the next one peeking in from the right edge of the screen.
+// Moved with the arrows, by swiping or with the trackpad; the counter in mono shows the current one.
 export function Projects() {
-  // Todos los proyectos, los más nuevos primero (como en data/projects.ts); solo se salta alguno sin imagen
+  // Every project, newest first (as in data/projects.ts); only those without an image are skipped
   const slides = allProjects.filter((p) => p.image);
   const railRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const pad = (n: number) => String(n).padStart(2, "0");
 
-  // Ancho de un paso: una tarjeta más el hueco entre tarjetas
+  // Width of a step: one card plus the gap between cards
   const stepWidth = () => {
     const rail = railRef.current;
     const first = rail?.firstElementChild as HTMLElement | null;
@@ -48,7 +48,7 @@ export function Projects() {
   return (
     <section className="bg-dark py-16 border-t border-light/10 md:border-t-0 md:py-20 relative overflow-hidden">
       <div className="container mx-auto px-5 md:px-6 relative">
-        {/* Cabecera: título a la izquierda; contador y flechas a la derecha */}
+        {/* Header: title on the left; counter and arrows on the right */}
         <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -68,7 +68,7 @@ export function Projects() {
             </h2>
           </div>
 
-          {/* En móvil, sin flechas: basta con deslizar */}
+          {/* No arrows on mobile: swiping is enough */}
           <div className="hidden md:flex shrink-0 items-center gap-3 md:gap-5">
             <span className="hidden sm:inline font-mono text-[12px] md:text-[13px] text-light/60" aria-live="polite">
               <span className="text-light">{pad(active + 1)}</span> / {pad(slides.length)}
@@ -88,26 +88,28 @@ export function Projects() {
           </div>
         </m.div>
 
-        {/* El carrusel sale del contenedor por la derecha hasta el borde de la pantalla,
-            para que la siguiente tarjeta asome */}
-        <div
-          ref={railRef}
-          onScroll={onScroll}
-          role="region"
-          aria-label="Proyectos; desliza para ver más"
-          className="hide-scrollbar flex snap-x snap-mandatory gap-4 md:gap-6 overflow-x-auto pb-2"
-          style={{ marginRight: "calc(50% - 50vw)" }}
-        >
-          {slides.map((project, index) => (
-            <div key={project.id} className="snap-start shrink-0 w-[80%] sm:w-[58%] lg:w-[46%]">
-              <ProjectTile project={project} index={index} revealOnScroll={false} aspectClassName="aspect-[5/4] md:aspect-[3/2]" />
-            </div>
-          ))}
-          {/* Hueco final para que la última tarjeta pueda quedar alineada a la izquierda */}
-          <div aria-hidden className="shrink-0 w-[20%] sm:w-[42%] lg:w-[54%]" />
+        {/* The carousel leaves the container on the right, up to the edge of the screen,
+            so the next card peeks in */}
+        <div className="relative" style={{ marginRight: "calc(50% - 50vw)" }}>
+          <JumpingCharacter rail={railRef} />
+          <div
+            ref={railRef}
+            onScroll={onScroll}
+            role="region"
+            aria-label="Proyectos; desliza para ver más"
+            className="hide-scrollbar relative z-10 flex snap-x snap-mandatory gap-4 md:gap-6 overflow-x-auto pb-2"
+          >
+            {slides.map((project, index) => (
+              <div key={project.id} className="snap-start shrink-0 w-[80%] sm:w-[58%] lg:w-[46%]">
+                <ProjectTile project={project} index={index} revealOnScroll={false} aspectClassName="aspect-[5/4] md:aspect-[3/2]" />
+              </div>
+            ))}
+            {/* Final gap, so the last card can also align to the left */}
+            <div aria-hidden className="shrink-0 w-[20%] sm:w-[42%] lg:w-[54%]" />
+          </div>
         </div>
 
-        {/* Barra de recorrido y enlace a todos los proyectos */}
+        {/* Progress bar and link to all the projects */}
         <div className="mt-6 md:mt-10 flex items-center gap-6 md:gap-10">
           <div className="flex flex-1 items-center gap-3">
             <span className="sm:hidden font-mono text-[11px] text-light/60">
