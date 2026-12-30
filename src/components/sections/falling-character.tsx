@@ -9,8 +9,9 @@ const RECOVERY = 2100;
 /** Below this width the button sits under the text, so the fall is short */
 const DESKTOP_WIDTH = 1024;
 const SHORT_FALL = 64;
-/** Angle at which the logo lies on its side: its tip and one upper corner touch the button */
-const LYING = 60;
+/** Angle at which the logo lies on its side: its tip and one upper corner touch the button.
+    Negative: it stands at the right end of the button, so it falls towards the center */
+const LYING = -60;
 
 // The fall happens once per visit: when coming back to the home page the character is already standing
 let hasLanded = false;
@@ -74,7 +75,7 @@ export function FallingCharacter({ trigger }: { trigger: RefObject<HTMLElement |
     <div
       ref={fallRef}
       aria-hidden="true"
-      className={`pointer-events-none absolute bottom-full left-[66%] z-10 mb-[2px] -ml-[17px] w-[34px] text-light lg:left-1/2 lg:-ml-[21px] lg:w-[42px] ${visible ? "" : "opacity-0"}`}
+      className={`pointer-events-none absolute bottom-full right-[20px] z-10 mb-[2px] w-[34px] text-light lg:right-[17px] lg:w-[42px] ${visible ? "" : "opacity-0"}`}
     >
       {/* Turns around the tip of the logo, the point it stands on */}
       <div data-tilt className="origin-[50.6%_100%]">
@@ -108,22 +109,22 @@ function playFall(fall: HTMLElement): Animation[] {
       { duration: fallTime, easing: "cubic-bezier(0.5, 0, 0.9, 0.6)" },
     ),
     tilt.animate(
-      [0, -12, 14, -10, LYING].map((angle) => ({ transform: `rotate(${angle}deg)`, easing: "ease-in-out" })),
+      [0, 12, -14, 10, LYING].map((angle) => ({ transform: `rotate(${angle}deg)`, easing: "ease-in-out" })),
       { duration: fallTime },
     ),
     // Lands, small bounce, lies there, tries to get up, fails, gets up and wobbles until it is steady
     tilt.animate(
       [
         { offset: 0, transform: `rotate(${LYING}deg)`, easing: "ease-out" },
-        { offset: 0.06, transform: `rotate(${LYING - 13}deg)`, easing: "ease-in" },
+        { offset: 0.06, transform: `rotate(${LYING + 13}deg)`, easing: "ease-in" },
         { offset: 0.12, transform: `rotate(${LYING}deg)` },
         { offset: 0.34, transform: `rotate(${LYING}deg)`, easing: "ease-out" },
-        { offset: 0.43, transform: `rotate(${LYING - 20}deg)`, easing: "ease-in" },
+        { offset: 0.43, transform: `rotate(${LYING + 20}deg)`, easing: "ease-in" },
         { offset: 0.5, transform: `rotate(${LYING}deg)` },
         { offset: 0.56, transform: `rotate(${LYING}deg)`, easing: "ease-in-out" },
-        { offset: 0.7, transform: "rotate(-15deg)", easing: "ease-in-out" },
-        { offset: 0.8, transform: "rotate(9deg)", easing: "ease-in-out" },
-        { offset: 0.89, transform: "rotate(-5deg)", easing: "ease-in-out" },
+        { offset: 0.7, transform: "rotate(15deg)", easing: "ease-in-out" },
+        { offset: 0.8, transform: "rotate(-9deg)", easing: "ease-in-out" },
+        { offset: 0.89, transform: "rotate(5deg)", easing: "ease-in-out" },
         { offset: 1, transform: "none" },
       ],
       recovery,
