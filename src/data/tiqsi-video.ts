@@ -8,5 +8,12 @@ export const tiqsiVideo = {
   isoDuration: "PT1M50S",
   uploadDate: "2026-12-30",
   desktop: { src: "/videos/tiqsi-web.mp4", poster: "/images/tiqsi/tiqsi-portada.webp" },
-  mobile: { src: "/videos/tiqsi-vertical-web.mp4", poster: "/images/tiqsi/tiqsi-vertical-portada.webp" },
+  mobile: {
+    src: "/videos/tiqsi-vertical-web.mp4",
+    poster: "/images/tiqsi/tiqsi-vertical-portada.webp",
+    /** The whole video as a silent animated image, for phones that block autoplay (made with ffmpeg and img2webp) */
+    preview: "/images/tiqsi/tiqsi-vertical-preview.webp",
+  },
+  /** Length in seconds */
+  duration: 110,
 };

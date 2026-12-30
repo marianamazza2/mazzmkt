@@ -9,8 +9,9 @@ const { desktop, mobile } = tiqsiVideo;
 
 // Tiqsi product hero: slogan, the two actions and the product video.
 // The video starts by itself, muted, and only plays while it is on screen. With reduced motion it waits
-// for a click. If the browser blocks autoplay (iPhone in low power mode), it starts with the first touch
-// anywhere on the page. The first time the sound is turned on, it goes back to the start.
+// for a click. An iPhone in low power mode blocks every video until it is touched, but not animated images:
+// there the same video is shown as an animated image, and the first touch changes it for the real one.
+// The first time the sound is turned on, it goes back to the start.
 export function TiqsiHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const pausedByUser = useRef(false);
@@ -19,11 +20,33 @@ export function TiqsiHero() {
   const [started, setStarted] = useState(false);
   const [ended, setEnded] = useState(false);
   const [muted, setMuted] = useState(true);
+  // Animated image in place of the video, and when it appeared
+  const [preview, setPreview] = useState(false);
+  const previewSince = useRef(0);
+  const resumeAt = useRef<number | null>(null);
 
   const play = useCallback(() => {
-    // Autoplay can be blocked: the poster and the play button stay until the first touch
-    videoRef.current?.play().catch(() => {});
+    const video = videoRef.current;
+    if (!video) return;
+    // Coming from the animated image, the video goes on from more or less the same moment
+    if (previewSince.current) {
+      resumeAt.current = ((performance.now() - previewSince.current) / 1000) % tiqsiVideo.duration;
+      if (video.readyState >= 1) applyResume(video);
+    }
+    video.play().catch((error: unknown) => {
+      const blocked = error instanceof DOMException && error.name === "NotAllowedError";
+      if (!blocked || previewSince.current || video.currentTime > 0) return;
+      if (!window.matchMedia("(max-width: 767px)").matches) return;
+      previewSince.current = performance.now();
+      setPreview(true);
+    });
   }, []);
+
+  function applyResume(video: HTMLVideoElement) {
+    if (resumeAt.current === null) return;
+    video.currentTime = resumeAt.current;
+    resumeAt.current = null;
+  }
 
   useEffect(() => {
     const video = videoRef.current;
@@ -75,6 +98,8 @@ export function TiqsiHero() {
     if (!video) return;
     pausedByUser.current = false;
     setEnded(false);
+    previewSince.current = 0;
+    resumeAt.current = null;
     video.currentTime = 0;
     play();
   }
@@ -141,7 +166,10 @@ export function TiqsiHero() {
             aria-label={tiqsiVideo.title}
             className="absolute inset-0 h-full w-full cursor-pointer object-cover"
             onClick={togglePlay}
+            onLoadedMetadata={(e) => applyResume(e.currentTarget)}
             onPlaying={() => {
+              previewSince.current = 0;
+              setPreview(false);
               setPlaying(true);
               setStarted(true);
               setEnded(false);
@@ -164,6 +192,11 @@ export function TiqsiHero() {
             <img src={desktop.poster} alt="" fetchPriority="high" className="h-full w-full object-cover" />
           </picture>
 
+          {/* Over the poster, which stays until the first frames arrive */}
+          {preview && (
+            <img src={mobile.preview} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
+          )}
+
           {ended ? (
             // Over the closing frame, which already shows the logo and the slogan
             <div className="absolute inset-x-0 bottom-[9%] flex flex-col items-center justify-center gap-2 px-5 sm:flex-row md:bottom-[10.5%] md:gap-3">
@@ -180,9 +213,11 @@ export function TiqsiHero() {
             </div>
           ) : (
             <div className="absolute bottom-3 right-3 flex gap-2 md:bottom-5 md:right-5">
-              <button type="button" onClick={togglePlay} className={round} aria-label={playing ? "Pausar el vídeo" : "Reproducir el vídeo"}>
-                <PlayIcon className="h-4 w-4" strokeWidth={1.5} />
-              </button>
+              {!preview && (
+                <button type="button" onClick={togglePlay} className={round} aria-label={playing ? "Pausar el vídeo" : "Reproducir el vídeo"}>
+                  <PlayIcon className="h-4 w-4" strokeWidth={1.5} />
+                </button>
+              )}
               <button type="button" onClick={toggleSound} className={round} aria-label={muted ? "Activar el sonido" : "Silenciar el vídeo"}>
                 <SoundIcon className="h-4 w-4" strokeWidth={1.5} />
               </button>
