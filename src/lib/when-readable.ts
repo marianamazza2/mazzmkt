@@ -1,17 +1,26 @@
-/** Time the visitor gets to read before a scene starts */
-const READING_PAUSE = 600;
+type Options = {
+  /** How much of the element has to be on screen, from 0 to 1 */
+  visible?: number;
+  /** Time on screen before starting, in milliseconds */
+  pause?: number;
+  canStart?: () => boolean;
+};
 
 /**
- * Calls onReady once, when the whole element has been on screen (below the header) for a moment.
+ * Calls onReady once, when the element has been on screen (below the header) for a moment.
  * Waits while the cookie dialog covers the page and while canStart returns false.
  * Returns the cleanup function.
  */
-export function whenReadable(element: HTMLElement, onReady: () => void, canStart: () => boolean = () => true) {
+export function whenReadable(
+  element: HTMLElement,
+  onReady: () => void,
+  { visible = 0.98, pause = 600, canStart = () => true }: Options = {},
+) {
   let timer = 0;
 
   const start = () => {
     if (document.querySelector("[data-cookie-dialog]") || !canStart()) {
-      timer = window.setTimeout(start, READING_PAUSE);
+      timer = window.setTimeout(start, pause);
       return;
     }
     observer.disconnect();
@@ -21,14 +30,14 @@ export function whenReadable(element: HTMLElement, onReady: () => void, canStart
   const observer = new IntersectionObserver(
     ([entry]) => {
       window.clearTimeout(timer);
-      const visible = entry.intersectionRect.height;
+      const height = entry.intersectionRect.height;
       const readable =
-        visible >= entry.boundingClientRect.height * 0.98 ||
+        height >= entry.boundingClientRect.height * visible ||
         // Screens shorter than the element
-        visible >= (entry.rootBounds?.height ?? Infinity) * 0.9;
-      if (readable) timer = window.setTimeout(start, READING_PAUSE);
+        height >= (entry.rootBounds?.height ?? Infinity) * 0.9;
+      if (readable) timer = window.setTimeout(start, pause);
     },
-    { rootMargin: "-80px 0px 0px 0px", threshold: [0, 0.25, 0.5, 0.75, 0.9, 0.98] },
+    { rootMargin: "-80px 0px 0px 0px", threshold: [0, 0.25, 0.5, 0.75, 0.9, visible] },
   );
   observer.observe(element);
 

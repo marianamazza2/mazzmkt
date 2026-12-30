@@ -322,7 +322,8 @@
 
 /* The mazzmkt family: eyes in the dark (home hero) and the family section.
    The mazzmkt face can blink, look and hop, but it never rotates (brand rule).
-   Only exception: its fall onto the audit button (sections/falling-character.tsx). */
+   Only exceptions: its fall onto the audit button (sections/falling-character.tsx) and its jumps
+   across the projects (sections/jumping-character.tsx). */
 [data-eyes] {
   transition: transform 0.2s ease-out;
 }
