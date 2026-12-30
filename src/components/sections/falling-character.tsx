@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { FamilyCharacter } from "@/components/brand/family-character";
+import { whenReadable } from "@/lib/when-readable";
 
-/** Time the visitor gets to read the headline before the fall */
-const READING_PAUSE = 600;
 /** From the landing to standing still */
 const RECOVERY = 2100;
 /** Standing still and looking down before diving into the button */
@@ -36,37 +35,15 @@ export function FallingCharacter({ trigger }: { trigger: RefObject<HTMLElement |
     // The character ends up hidden, so there is nothing to show without the animation
     if (hasPlayed || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let timer = 0;
     let animations: Animation[] = [];
-
-    const start = () => {
-      // The cookie dialog covers the page: wait until it is answered
-      if (document.querySelector("[data-cookie-dialog]")) {
-        timer = window.setTimeout(start, READING_PAUSE);
-        return;
-      }
-      observer.disconnect();
+    const stopWaiting = whenReadable(card, () => {
       hasPlayed = true;
       setVisible(true);
       animations = playScene(fall, () => setVisible(false));
-    };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        window.clearTimeout(timer);
-        const readable =
-          entry.intersectionRatio >= 0.98 ||
-          // Screens shorter than the card
-          entry.intersectionRect.height >= (entry.rootBounds?.height ?? Infinity) * 0.9;
-        if (readable) timer = window.setTimeout(start, READING_PAUSE);
-      },
-      { rootMargin: "-80px 0px 0px 0px", threshold: [0, 0.25, 0.5, 0.75, 0.98] },
-    );
-    observer.observe(card);
+    });
 
     return () => {
-      window.clearTimeout(timer);
-      observer.disconnect();
+      stopWaiting();
       animations.forEach((animation) => animation.cancel());
     };
   }, [trigger]);

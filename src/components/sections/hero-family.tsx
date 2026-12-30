@@ -6,7 +6,7 @@ const members: CharacterId[] = ["mazzmkt", "tiqsi", "newcomer"];
 
 // Home hero · "Eyes in the dark": only eyes, opening and closing. A body shows up only while the pointer
 // is over its eyes (on touch screens, with a tap).
-// Desktop: free space to the right of the headline. Mobile: a strip at the bottom of the hero.
+// Free space to the right of the headline; hidden on mobile.
 // Decorative, and it never sits behind the headline. Positions live in globals.css.
 export function HeroFamily() {
   const ref = useRef<HTMLDivElement>(null);

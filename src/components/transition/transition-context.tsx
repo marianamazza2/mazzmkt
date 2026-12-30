@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useRouter } from "@tanstack/react-router";
 import { useLenis } from "@/components/effects/smooth-scroll";
 
@@ -45,9 +45,9 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
     // Navigate under the curtain
     const navigation = router.navigate({ to, params: params as any, hash, search });
 
-    // Scroll to top instantly while covered
+    // Scroll to top instantly while covered (force: Lenis is stopped and would ignore it)
     window.scrollTo(0, 0);
-    lenis?.scrollTo(0, { immediate: true });
+    lenis?.scrollTo(0, { immediate: true, force: true });
 
     // With an anchor: once the new page has rendered, jump to it (still under the curtain)
     if (hash) {
@@ -57,13 +57,29 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
           if (!target) return;
           const top = target.getBoundingClientRect().top + window.scrollY - 80;
           window.scrollTo(0, top);
-          lenis?.scrollTo(top, { immediate: true });
+          lenis?.scrollTo(top, { immediate: true, force: true });
         })
       );
     }
 
     setPhase("revealing");
   }, [router, lenis]);
+
+  // The new page renders after the first scroll to top, and on phones the leftover momentum or the browser
+  // bar can move it again. Hold it at the top until the curtain is gone, so no page opens cut off.
+  useEffect(() => {
+    if (phase !== "revealing" || pendingNav.current?.hash) return;
+    let frame = 0;
+    const hold = () => {
+      if (window.scrollY !== 0) {
+        window.scrollTo(0, 0);
+        lenis?.scrollTo(0, { immediate: true, force: true });
+      }
+      frame = requestAnimationFrame(hold);
+    };
+    hold();
+    return () => cancelAnimationFrame(frame);
+  }, [phase, lenis]);
 
   const onRevealComplete = useCallback(() => {
     pendingNav.current = null;
