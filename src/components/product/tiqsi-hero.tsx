@@ -165,7 +165,7 @@ export function TiqsiHero() {
             </div>
           )}
         </div>
-        <p className="mt-3 text-center text-[11px] leading-[1.5] text-light/50 md:mt-4 md:text-[12px]">{tiqsiVideo.disclaimer}</p>
+        <p className="mt-3 text-center text-[13px] text-light/60 md:mt-4">{tiqsiVideo.disclaimer}</p>
       </div>
     </section>
   );
