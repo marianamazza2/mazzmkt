@@ -18,8 +18,8 @@ const characters: Record<CharacterId, Character> = {
     viewBox: "0 0 628 574",
     body: (
       <>
-        <polygon points="0,0 115,26 144,46 212,160 71,128" />
-        <polygon points="628,0 513,26 484,46 416,160 557,128" />
+        <polygon className="family-arm-left" points="0,0 115,26 144,46 212,160 71,128" />
+        <polygon className="family-arm-right" points="628,0 513,26 484,46 416,160 557,128" />
         <polygon points="104,212 151,205 239,205 316,361 385,205 477,205 525,212 318,574" />
       </>
     ),

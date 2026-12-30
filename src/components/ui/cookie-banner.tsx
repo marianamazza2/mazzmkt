@@ -74,6 +74,7 @@ export function CookieBanner() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
+            data-cookie-dialog
             className="fixed inset-0 z-[100] flex items-center justify-center px-5"
           >
             <div
