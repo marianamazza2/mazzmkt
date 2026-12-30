@@ -370,14 +370,14 @@
     width: 32vw;
   }
 
-  .hero-family-mazzmkt { left: 10%; top: 6%; width: 34%; }
-  .hero-family-tiqsi { left: 62%; top: 40%; width: 32%; }
-  .hero-family-newcomer { left: 10%; top: 64%; width: 32%; }
+  .hero-family-mazzmkt { left: 16%; top: 11%; width: 22%; }
+  .hero-family-tiqsi { left: 67%; top: 43%; width: 21%; }
+  .hero-family-newcomer { left: 16%; top: 68%; width: 21%; }
 }
 
 /* Tablet: the hero paragraph reaches further right */
 @media (min-width: 768px) and (max-width: 1023px) {
-  .hero-family-newcomer { left: 48%; top: 66%; }
+  .hero-family-newcomer { left: 53%; top: 70%; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
