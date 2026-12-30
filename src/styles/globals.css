@@ -344,12 +344,20 @@
 .hero-family-newcomer { left: 74%; top: 0; width: 72px; }
 
 /* In the hero the body only exists while its eyes are hovered: it emerges slowly from the dark */
-.hero-family .family-body {
+.family-eyes-open {
+  display: none;
+}
+
+.hero-family .family-eyes-open {
+  display: inline;
+}
+
+.hero-family :is(.family-body, .family-eyes-open) {
   opacity: 0;
   transition: opacity 0.9s ease-in-out;
 }
 
-.hero-family-member:hover .family-body {
+.hero-family-member:hover :is(.family-body, .family-eyes-open) {
   opacity: 1;
   transition-duration: 1.4s;
 }

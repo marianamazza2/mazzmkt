@@ -86,6 +86,8 @@ export function FamilyCharacter({
       {body && <g className="family-body">{body}</g>}
       <g data-eyes={reach}>
         <g className="family-blink">{eyes}</g>
+        {/* Hero only: open eyes that fade in with the body, in case the blinking ones are closed */}
+        <g className="family-eyes-open">{eyes}</g>
       </g>
     </svg>
   );
