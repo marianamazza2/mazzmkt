@@ -1,11 +1,11 @@
-// Contenido de la página de Tiqsi, la recepcionista con IA (/productos/recepcionista-ia).
-// Ficha del servicio (03/12), público ajustado el 17/12: para centros de estética y otros negocios
-// que viven de las citas. Atiende por chat 24 h, contesta y da cita en la agenda real con las reglas del
-// negocio. Se presenta siempre como asistente virtual. Implementación + cuota mensual, permanencia mínima
-// de 3 meses (sin piloto gratis ni ajustes gratis el primer mes en la web, 03/12). Plazo: 1 a 2 semanas desde el alta y la firma.
+// Content of the page for Tiqsi, the AI receptionist (/productos/recepcionista-ia).
+// For beauty centres and other businesses that run on appointments. Answers by chat 24 h and books
+// in the real calendar following the business's rules. Always presented as a virtual assistant.
+// Terms: setup fee + monthly fee, no minimum commitment, 30 days' notice to cancel (Mariana, 30/12/2026).
+// No free trial and no free first-month adjustments mentioned on the web. Live in 1 to 2 weeks from sign-up and signature.
 // Own calendar included, mirrored to Google Calendar (live in the product since 23/12/2026).
-// El panel interno de MAZZMKT (altas, conversaciones, gasto en IA) no sale en la web.
-// Todo el texto vive aquí para poder ajustar plazos o añadir testimonios sin tocar la maqueta.
+// MAZZMKT's internal panel (sign-ups, conversations, AI spend) is not shown on the web.
+// All the copy lives here, so timings or testimonials can change without touching the layout.
 
 import { receptionist } from "@/data/products";
 import type { TiqsiSummaryData } from "@/components/product/tiqsi-summary";
@@ -62,10 +62,10 @@ export const summary: TiqsiSummaryData = {
     "Tu portal con la agenda",
     "Confirmaciones por email",
   ],
-  note: "En marcha en 1 a 2 semanas · Implementación y cuota mensual · Permanencia mínima de 3 meses",
+  note: "En marcha en 1 a 2 semanas · Implementación y cuota mensual · Sin permanencia mínima",
 };
 
-// 01 · Qué es Tiqsi
+// 01 · What Tiqsi is
 export const whatIs = {
   title: "¿Qué es Tiqsi?",
   subtitle:
@@ -74,7 +74,7 @@ export const whatIs = {
     "Va en tu web como una burbuja de chat: [[no hay que instalar nada]], basta con pegar una línea de código. Y se presenta siempre como asistente virtual: nunca se hace pasar por una persona.",
 };
 
-// 03 · El proceso: de la llamada a Tiqsi atendiendo
+// 03 · The process: from the call to Tiqsi answering
 export const steps: ProcessStep[] = [
   { title: "Contacto", description: "Te enseñamos a Tiqsi funcionando y te damos la propuesta." },
   { title: "Tu acceso", description: "Te damos de alta en nuestro sistema y te enviamos el acceso a tu portal." },
@@ -87,12 +87,12 @@ export const steps: ProcessStep[] = [
   { title: "Primer mes", description: "Tiqsi comienza a atender y se activa la cuota mensual." },
 ];
 
-// Debajo de la línea de tiempo: condiciones del servicio
+// Below the timeline: terms of the service
 export const processNote =
-  "[[Implementación y cuota mensual]], con una permanencia mínima de 3 meses.";
+  "[[Implementación y cuota mensual, sin permanencia mínima.]] Si quieres darte de baja, solo tienes que avisarnos con 30 días de antelación.";
 
-// 04 · Servicios que complementan a Tiqsi (components/services/related-services.tsx).
-// Tiqsi es la etapa 4 del recorrido: «Que te reserven».
+// 04 · Services that complement Tiqsi (components/services/related-services.tsx).
+// Tiqsi is stage 4 of the journey: «Que te reserven».
 export const related: RelatedData = {
   label: "Servicios que complementan a Tiqsi",
   title: "Servicios que puedes sumar a Tiqsi",
@@ -129,5 +129,5 @@ export const related: RelatedData = {
   ],
 };
 
-// Testimonios de clientes. La sección solo aparece cuando haya al menos uno.
+// Client testimonials. The section only shows once there is at least one.
 export const testimonials: { quote: string; name: string; role: string }[] = [];
