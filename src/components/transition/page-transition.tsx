@@ -12,7 +12,8 @@ export function PageTransition() {
   if (phase === "idle") return null;
 
   return (
-    <div className="fixed inset-0 z-[999] flex pointer-events-none">
+    // Catches touches, so the page cannot be scrolled while it changes
+    <div className="fixed inset-0 z-[999] flex touch-none">
       {Array.from({ length: PANEL_COUNT }).map((_, i) => (
         <m.div
           key={i}

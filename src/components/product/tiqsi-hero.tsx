@@ -9,7 +9,8 @@ const { desktop, mobile } = tiqsiVideo;
 
 // Tiqsi product hero: slogan, the two actions and the product video.
 // The video starts by itself, muted, and only plays while it is on screen. With reduced motion it waits
-// for a click. The first time the sound is turned on, it goes back to the start.
+// for a click. If the browser blocks autoplay (iPhone in low power mode), it starts with the first touch
+// anywhere on the page. The first time the sound is turned on, it goes back to the start.
 export function TiqsiHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const pausedByUser = useRef(false);
@@ -20,7 +21,7 @@ export function TiqsiHero() {
   const [muted, setMuted] = useState(true);
 
   const play = useCallback(() => {
-    // Autoplay can be blocked (e.g. low power mode): the poster and the play button stay
+    // Autoplay can be blocked: the poster and the play button stay until the first touch
     videoRef.current?.play().catch(() => {});
   }, []);
 
@@ -29,6 +30,7 @@ export function TiqsiHero() {
     if (!video) return;
     // React does not write the muted attribute in the HTML, and autoplay needs it
     video.muted = true;
+    video.setAttribute("muted", "");
     pausedByUser.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -38,7 +40,26 @@ export function TiqsiHero() {
       { threshold: 0.2 },
     );
     observer.observe(video);
-    return () => observer.disconnect();
+
+    const stopWaiting = () => {
+      document.removeEventListener("touchend", startOnTouch);
+      document.removeEventListener("click", startOnTouch);
+      video.removeEventListener("playing", stopWaiting);
+    };
+    const startOnTouch = (e: Event) => {
+      // Touches on the player are already handled by its own controls
+      if (pausedByUser.current || !video.paused || video.parentElement?.contains(e.target as Node)) return;
+      const box = video.getBoundingClientRect();
+      if (box.top < window.innerHeight && box.bottom > 0) play();
+    };
+    document.addEventListener("touchend", startOnTouch, { passive: true });
+    document.addEventListener("click", startOnTouch);
+    video.addEventListener("playing", stopWaiting);
+
+    return () => {
+      observer.disconnect();
+      stopWaiting();
+    };
   }, [play]);
 
   function togglePlay() {
