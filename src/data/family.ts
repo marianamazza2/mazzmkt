@@ -10,7 +10,7 @@ export type FamilyMember = {
 };
 
 // Home · «Conoce a la familia». The brand name is always written in lowercase: mazzmkt.
-// The third product has no public name or date until Mariana decides it.
+// Arké (brand strategy product) is announced without a date or a page of its own; its logo is still pending.
 export const family: FamilyMember[] = [
   {
     id: "mazzmkt",
@@ -28,8 +28,9 @@ export const family: FamilyMember[] = [
   },
   {
     id: "newcomer",
-    name: "Próximamente",
-    kind: "Nuevo producto",
-    description: "Alguien más está a punto de abrir los ojos.",
+    name: "Arké",
+    kind: "Próximamente · Nuevo producto",
+    description:
+      "Alguien más está a punto de abrir los ojos: automatización de estrategia de marca para empresas de branding.",
   },
 ];
