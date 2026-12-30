@@ -339,19 +339,19 @@
 }
 
 .hero-family-member { position: absolute; }
-.hero-family-mazzmkt { left: 6%; top: 8px; width: 84px; }
-.hero-family-tiqsi { left: 41%; top: 16px; width: 78px; }
+.hero-family-mazzmkt { left: 8%; top: 14px; width: 66px; }
+.hero-family-tiqsi { left: 42%; top: 18px; width: 68px; }
 .hero-family-newcomer { left: 74%; top: 0; width: 72px; }
 
-/* In the hero the body only exists while its eyes are hovered */
+/* In the hero the body only exists while its eyes are hovered: it emerges slowly from the dark */
 .hero-family .family-body {
   opacity: 0;
-  transition: opacity 0.5s ease-out;
+  transition: opacity 0.9s ease-in-out;
 }
 
 .hero-family-member:hover .family-body {
   opacity: 1;
-  transition-duration: 0.25s;
+  transition-duration: 1.4s;
 }
 
 @media (min-width: 768px) {
@@ -363,9 +363,9 @@
     margin-top: 0;
   }
 
-  .hero-family-mazzmkt { left: 4%; top: 4%; width: 46%; }
-  .hero-family-tiqsi { left: 60%; top: 40%; width: 38%; }
-  .hero-family-newcomer { left: 8%; top: 64%; width: 36%; }
+  .hero-family-mazzmkt { left: 10%; top: 6%; width: 34%; }
+  .hero-family-tiqsi { left: 62%; top: 40%; width: 32%; }
+  .hero-family-newcomer { left: 10%; top: 64%; width: 32%; }
 }
 
 /* Tablet: the hero paragraph reaches further right */
@@ -382,9 +382,6 @@
   .hero-family .family-blink { animation: family-wake 4.6s 1s infinite backwards; }
   .hero-family .family-tiqsi .family-blink { animation-duration: 5.4s; animation-delay: 1.5s; }
   .hero-family .family-newcomer .family-blink { animation-duration: 6.1s; animation-delay: 2.1s; }
-
-  /* Hovered: wide awake */
-  .hero-family .hero-family-member:hover .family-blink { animation: family-blink 5.2s infinite; }
 
   /* Family section: one small gesture per row */
   .group:hover .family-logo-mazzmkt { animation: family-hop 0.6s ease-out; }

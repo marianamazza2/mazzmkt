@@ -31,6 +31,6 @@ export const family: FamilyMember[] = [
     name: "Arké",
     kind: "Próximamente · Nuevo producto",
     description:
-      "Alguien más está a punto de abrir los ojos: automatización de estrategia de marca para empresas de branding.",
+      "Alguien más está a punto de abrir los ojos: automatización de estrategia de marca para estudios de branding.",
   },
 ];
