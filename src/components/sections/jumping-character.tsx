@@ -4,27 +4,32 @@ import { whenReadable } from "@/lib/when-readable";
 
 /** Only where the first two cards fit on screen */
 const DESKTOP_WIDTH = 1024;
-/** Distance from the right edge of a card to the center of the character */
+/** Distance from the side of a card to the center of the character */
 const CORNER = 32;
-const JUMP_HEIGHT = 36;
-/** Turn towards the next card before jumping, and lean while in the air (degrees) */
+/** Turn towards the next card (degrees) */
 const TURN = 30;
-const LEAN = 6;
 
-// Moments of the scene, in milliseconds
-const RISE = 370;
-const STAND = 620;
-const JUMP_1 = 1650;
-const LAND = 2500;
-const JUMP_2 = 3450;
-const END = 4250;
+// Little hops, so it walks along the cards instead of flying over them
+const HOP_LENGTH = 130;
+const HOP_HEIGHT = 17;
+const HOP_TIME = 430;
+/** Time on the ground between hops */
+const GROUND_TIME = 170;
+
+// Moments before the first hop, in milliseconds
+const RISE = 400;
+const STAND = 700;
+const TURNED = 1450;
+const FIRST_HOP = 1600;
+/** Rest at the end of the second card, before leaving */
+const REST = 350;
 
 // The scene plays once per visit, not every time the home page is opened
 let hasPlayed = false;
 
 /**
- * The mazzmkt logo comes out from behind the first project card, turns to the right, jumps to the second one
- * and leaves the screen towards the third, nudging the carousel: a hint that there is more to the right.
+ * The mazzmkt logo comes out from behind the first project card, turns to the right and goes in little
+ * hops to the second one, along it and off the screen towards the third, nudging the carousel: a hint that there is more to the right.
  * Place it next to the rail, inside a relative wrapper, with the rail above it (z-index) so the card hides it.
  * Decorative, and it goes away as soon as the visitor uses the carousel.
  */
@@ -93,38 +98,56 @@ export function JumpingCharacter({ rail: railRef }: { rail: RefObject<HTMLElemen
 }
 
 /** Body pose. Always the same list of functions, so the browser can blend one pose into the next */
-function body({ turn = 0, lean = 0, width = 1, height = 1 }) {
-  return `perspective(140px) rotate(${lean}deg) rotateY(${turn}deg) scale(${width}, ${height})`;
+function body({ turn = 0, width = 1, height = 1 }) {
+  return `perspective(140px) rotateY(${turn}deg) scale(${width}, ${height})`;
 }
 
 type Step = [time: number, transform: string, easing?: string];
+type Hop = { start: number; end: number; from: number; to: number };
 
-/** Animates an element through steps set at moments of the scene */
-function animateSteps(element: Element, steps: Step[]) {
-  return element.animate(
-    steps.map(([time, transform, easing = "linear"]) => ({ offset: time / END, transform, easing })),
-    { duration: END, fill: "both" },
-  );
+/** Hops from the first card to the second, along it and, after a short rest, off the screen */
+function planHops(rail: HTMLElement, width: number): Hop[] {
+  const [first, second] = Array.from(rail.children) as HTMLElement[];
+  const left = (card: HTMLElement) => card.offsetLeft - first.offsetLeft;
+  const secondEnd = left(second) + second.offsetWidth - CORNER;
+  const stops = [first.offsetWidth - CORNER, left(second) + CORNER, secondEnd, rail.offsetWidth + width];
+
+  const hops: Hop[] = [];
+  let start = FIRST_HOP;
+  for (let i = 1; i < stops.length; i++) {
+    const [origin, target] = [stops[i - 1], stops[i]];
+    const count = Math.max(1, Math.round((target - origin) / HOP_LENGTH));
+    for (let n = 0; n < count; n++) {
+      const at = (step: number) => origin + ((target - origin) * step) / count - width / 2;
+      hops.push({ start, end: start + HOP_TIME, from: at(n), to: at(n + 1) });
+      start += HOP_TIME + GROUND_TIME;
+    }
+    if (target === secondEnd) start += REST;
+  }
+  return hops;
 }
 
 function playScene(character: HTMLElement, rail: HTMLElement): Animation[] {
-  const [first, second] = Array.from(rail.children) as HTMLElement[];
-  const half = character.offsetWidth / 2;
-  const cornerOf = (card: HTMLElement) => card.offsetLeft - first.offsetLeft + card.offsetWidth - CORNER - half;
+  const hops = planHops(rail, character.offsetWidth);
+  const end = hops[hops.length - 1].end;
   const x = (px: number) => `translateX(${px}px)`;
   const y = (px: number) => `translateY(${px}px)`;
-  const height = character.offsetHeight;
-  const up = "cubic-bezier(0.2, 0.6, 0.4, 1)";
-  const down = "cubic-bezier(0.6, 0, 0.8, 0.4)";
-  const halfway = (from: number, to: number) => (from + to) / 2;
+  // The two halves of a natural arc
+  const up = "cubic-bezier(0.33, 0.67, 0.67, 1)";
+  const down = "cubic-bezier(0.33, 0, 0.67, 0.33)";
+  const soft = "ease-in-out";
+
+  /** Animates an element through steps set at moments of the scene */
+  const animateSteps = (element: Element, steps: Step[]) =>
+    element.animate(
+      steps.map(([time, transform, easing = "linear"]) => ({ offset: Math.min(time / end, 1), transform, easing })),
+      { duration: end, fill: "both" },
+    );
 
   const animations = [
     animateSteps(character, [
-      [0, x(cornerOf(first))],
-      [JUMP_1, x(cornerOf(first))],
-      [LAND, x(cornerOf(second))],
-      [JUMP_2, x(cornerOf(second))],
-      [END, x(rail.offsetWidth + half * 3)],
+      [0, x(hops[0].from)],
+      ...hops.flatMap(({ start, end, from, to }): Step[] => [[start, x(from)], [end, x(to)]]),
     ]),
   ];
 
@@ -134,76 +157,61 @@ function playScene(character: HTMLElement, rail: HTMLElement): Animation[] {
   if (!heightLayer || !bodyLayer || !eyes) return animations;
 
   animations.push(
-    // Comes out (the dive into the audit button, backwards), jumps, lands with a small bounce and jumps again
+    // Comes out (the dive into the audit button, backwards) and hops
     animateSteps(heightLayer, [
-      [0, y(height + 4), up],
-      [RISE, y(-12), "ease-in"],
+      [0, y(character.offsetHeight + 4), up],
+      [RISE, y(-8), soft],
       [STAND, y(0)],
-      [JUMP_1, y(0), up],
-      [halfway(JUMP_1, LAND), y(-JUMP_HEIGHT), down],
-      [LAND, y(0)],
-      [LAND + 80, y(0), up],
-      [LAND + 200, y(-3), down],
-      [LAND + 320, y(0)],
-      [JUMP_2, y(0), up],
-      [halfway(JUMP_2, END), y(-JUMP_HEIGHT), down],
-      [END, y(0)],
+      ...hops.flatMap(({ start, end }): Step[] => [
+        [start, y(0), up],
+        [(start + end) / 2, y(-HOP_HEIGHT), down],
+        [end, y(0)],
+      ]),
     ]),
-    // Thin while it comes out. Then it turns slowly to the right, stays that way, and crouches a little before each jump
+    // Thin while it comes out. Then it turns slowly to the right and gives a little on the ground between hops
     animateSteps(bodyLayer, [
-      [0, body({ width: 0.62, height: 1.12 }), "ease-in-out"],
-      [RISE, body({ width: 0.9, height: 1.04 }), "ease-in-out"],
-      [STAND, body({ width: 1.08, height: 0.9 }), "ease-out"],
-      [STAND + 120, body({}), "ease-in-out"],
-      [JUMP_1 - 350, body({ turn: TURN })],
-      [JUMP_1 - 300, body({ turn: TURN }), "ease-in-out"],
-      [JUMP_1 - 50, body({ turn: TURN, width: 1.06, height: 0.88 }), "ease-in-out"],
-      [JUMP_1 + 150, body({ turn: TURN, lean: LEAN, width: 0.98, height: 1.04 }), "ease-in-out"],
-      [LAND - 40, body({ turn: TURN }), "ease-out"],
-      [LAND + 80, body({ turn: TURN, width: 1.07, height: 0.87 }), "ease-in-out"],
-      [LAND + 300, body({ turn: TURN })],
-      [JUMP_2 - 300, body({ turn: TURN }), "ease-in-out"],
-      [JUMP_2 - 50, body({ turn: TURN, width: 1.06, height: 0.88 }), "ease-in-out"],
-      [JUMP_2 + 150, body({ turn: TURN, lean: LEAN, width: 0.98, height: 1.04 }), "ease-in-out"],
-      [END, body({ turn: TURN })],
+      [0, body({ width: 0.62, height: 1.12 }), soft],
+      [RISE, body({ width: 0.92, height: 1.03 }), soft],
+      [STAND, body({}), soft],
+      [TURNED, body({ turn: TURN }), soft],
+      ...hops.flatMap(({ start, end }): Step[] => [
+        [start - GROUND_TIME / 2, body({ turn: TURN, width: 1.04, height: 0.93 }), soft],
+        [start + HOP_TIME * 0.3, body({ turn: TURN, width: 0.99, height: 1.02 }), soft],
+        [end, body({ turn: TURN }), soft],
+      ]),
     ]),
     // The eyes go first: they look to the right just before the body turns
     animateSteps(eyes, [
       [0, "none"],
-      [STAND + 40, "none", "ease-in-out"],
-      [STAND + 240, x(18)],
-      [END, x(18)],
+      [STAND - 100, "none", soft],
+      [STAND + 250, x(18)],
+      [end, x(18)],
     ]),
-    // The push of the last jump: the carousel gives way and comes back
-    rail.animate([{ transform: "none" }, { transform: "translateX(-12px)" }, { transform: "none" }], {
-      duration: 800,
-      delay: END - 220,
-      easing: "ease-in-out",
+    // The push of the last hop: the carousel gives way and comes back
+    rail.animate([{ transform: "none" }, { transform: "translateX(-10px)" }, { transform: "none" }], {
+      duration: 900,
+      delay: end - 200,
+      easing: soft,
     }),
   );
 
-  // The two upper pieces are its arms: folded while it comes out, they open at the top and flap in the air
+  // The two upper pieces are its arms: folded while it comes out, they open at the top and lift a little in each hop
   for (const [selector, side] of [[".family-arm-left", 1], [".family-arm-right", -1]] as const) {
     const arm = character.querySelector(selector);
     if (!arm) continue;
     const pose = (angle: number) => `rotate(${angle * side}deg)`;
     animations.push(
-      arm.animate(
-        [{ transform: pose(30) }, { offset: RISE / STAND, transform: pose(-14) }, { transform: pose(0) }],
-        { duration: STAND, easing: "ease-in-out" },
-      ),
+      animateSteps(arm, [
+        [0, pose(30), soft],
+        [RISE, pose(-8), soft],
+        [STAND, pose(0)],
+        ...hops.flatMap(({ start, end }): Step[] => [
+          [start, pose(0), soft],
+          [(start + end) / 2, pose(9), soft],
+          [end, pose(0)],
+        ]),
+      ]),
     );
-    for (const [from, to] of [[JUMP_1, LAND], [JUMP_2, END]]) {
-      animations.push(
-        arm.animate([{ transform: pose(-6) }, { transform: pose(14) }], {
-          duration: (to - from) / 4,
-          delay: from,
-          iterations: 4,
-          direction: "alternate",
-          easing: "ease-in-out",
-        }),
-      );
-    }
   }
 
   return animations;
