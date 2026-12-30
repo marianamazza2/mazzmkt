@@ -319,3 +319,146 @@
 @utility text-subsection-title {
   font-size: var(--font-subsection);
 }
+
+/* The MAZZMKT family: eyes in the dark (home hero) and the family section.
+   MAZZMKT's face can blink, look and hop, but it never rotates (brand rule). */
+[data-eyes] {
+  transition: transform 0.2s ease-out;
+}
+
+.family-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: family-blink 5.2s infinite;
+}
+
+.family-tiqsi .family-blink {
+  animation-delay: -1.7s;
+}
+
+.family-newcomer .family-blink {
+  animation-delay: -3.6s;
+}
+
+@keyframes family-blink {
+  0%, 94%, 100% { transform: none; }
+  97% { transform: scaleY(0.08); }
+}
+
+/* Mobile: strip under the hero text. Desktop: right third, clear of the headline and the header */
+.hero-family {
+  --light-x: 50%;
+  --light-y: 55%;
+  --light-size: 110px;
+  position: relative;
+  height: 96px;
+  margin-top: 28px;
+}
+
+.hero-family .family-character {
+  position: absolute;
+}
+
+.hero-family .family-mazzmkt { left: 6%; top: 8px; width: 84px; }
+.hero-family .family-tiqsi { left: 41%; top: 16px; width: 78px; }
+.hero-family .family-newcomer { left: 74%; top: 0; width: 72px; }
+
+.hero-family-bodies {
+  mask-image: radial-gradient(circle var(--light-size) at var(--light-x) var(--light-y), #000 35%, transparent);
+}
+
+@media (min-width: 768px) {
+  .hero-family {
+    --light-size: 21vw;
+    position: absolute;
+    inset: 110px 3vw 40px auto;
+    width: 32vw;
+    height: auto;
+    margin-top: 0;
+  }
+
+  .hero-family .family-mazzmkt { left: 4%; top: 4%; width: 46%; }
+  .hero-family .family-tiqsi { left: 60%; top: 40%; width: 38%; }
+  .hero-family .family-newcomer { left: 8%; top: 64%; width: 36%; }
+}
+
+/* Tablet: the hero paragraph reaches further right */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-family .family-newcomer { left: 48%; top: 66%; }
+}
+
+/* Arrival: they walk in from the left, hopping, only once */
+.family-walker {
+  transform-origin: 50% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The headline comes first; the eyes open afterwards */
+  .hero-family { animation: family-appear 0.8s 1s ease-out both; }
+
+  .family-walker { opacity: 0; }
+
+  .family-arrived .family-walker {
+    animation: family-walk 1.5s cubic-bezier(0.3, 0.6, 0.4, 1) both;
+  }
+
+  .family-arrived .family-walker .family-character {
+    animation: family-hop 0.25s ease-in-out 6 alternate;
+  }
+
+  .family-arrived .family-walker-mazzmkt { animation-delay: 0.35s; }
+  .family-arrived .family-walker-mazzmkt .family-character { animation-delay: 0.35s; }
+
+  /* The newcomer does not walk: its eyes open in the dark */
+  .family-arrived .family-walker-newcomer { animation: family-open 0.5s 1.7s ease-out both; }
+  .family-arrived .family-walker-newcomer .family-character { animation: none; }
+
+  .family-greet-mazzmkt { animation: family-jump 0.6s ease-out; }
+  .family-greet-tiqsi { animation: family-ring 0.75s linear; transform-origin: 50% 90%; }
+  .family-greet-newcomer { animation: family-surprise 0.7s ease-in-out; transform-origin: 50% 68%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .family-blink { animation: none; }
+  .hero-family-bodies { mask-image: none; opacity: 0.35; }
+}
+
+@keyframes family-appear {
+  from { opacity: 0; }
+}
+
+@keyframes family-walk {
+  from { opacity: 0; transform: translateX(-110%); }
+  25% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes family-hop {
+  to { transform: translateY(-9%); }
+}
+
+@keyframes family-open {
+  from { opacity: 0; transform: scaleY(0.05); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes family-jump {
+  40% { transform: translateY(-9%); }
+  70% { transform: none; }
+  85% { transform: translateY(-2%); }
+}
+
+@keyframes family-ring {
+  0%, 100% { transform: none; }
+  8% { transform: rotate(9deg); }
+  20% { transform: rotate(-8deg); }
+  32% { transform: rotate(7deg); }
+  44% { transform: rotate(-6deg); }
+  56% { transform: rotate(5deg); }
+  68% { transform: rotate(-3deg); }
+  80% { transform: rotate(2deg); }
+}
+
+@keyframes family-surprise {
+  25%, 60% { transform: scale(1.18); }
+}
