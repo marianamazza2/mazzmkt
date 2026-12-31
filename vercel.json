@@ -40,10 +40,16 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/videos/tiqsi-vertical-web.mp4",
+      "destination": "/videos/tiqsi-vertical-720.mp4"
+    }
+  ],
   "headers": [
     {
       "source": "/videos/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
     }
   ],
   "cleanUrls": true,
