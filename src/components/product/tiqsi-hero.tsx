@@ -9,8 +9,8 @@ const { desktop, mobile } = tiqsiVideo;
 
 // Tiqsi product hero: slogan, the two actions and the product video.
 // The video starts by itself, muted, and only plays while it is on screen. With reduced motion it waits
-// for a click. An iPhone in low power mode blocks every video until it is touched, but not animated images:
-// there the same video is shown as an animated image, and the first touch changes it for the real one.
+// for a click. An iPhone in low power mode blocks every video until it is touched: there the poster stays,
+// with a large play button.
 // The first time the sound is turned on, it goes back to the start.
 export function TiqsiHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -20,33 +20,14 @@ export function TiqsiHero() {
   const [started, setStarted] = useState(false);
   const [ended, setEnded] = useState(false);
   const [muted, setMuted] = useState(true);
-  // Animated image in place of the video, and when it appeared
-  const [preview, setPreview] = useState(false);
-  const previewSince = useRef(0);
-  const resumeAt = useRef<number | null>(null);
+  // The video needs a click to start: the browser blocked it, or reduced motion
+  const [needsClick, setNeedsClick] = useState(false);
 
   const play = useCallback(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    // Coming from the animated image, the video goes on from more or less the same moment
-    if (previewSince.current) {
-      resumeAt.current = ((performance.now() - previewSince.current) / 1000) % tiqsiVideo.duration;
-      if (video.readyState >= 1) applyResume(video);
-    }
-    video.play().catch((error: unknown) => {
-      const blocked = error instanceof DOMException && error.name === "NotAllowedError";
-      if (!blocked || previewSince.current || video.currentTime > 0) return;
-      if (!window.matchMedia("(max-width: 767px)").matches) return;
-      previewSince.current = performance.now();
-      setPreview(true);
+    videoRef.current?.play().catch((error: unknown) => {
+      if (error instanceof DOMException && error.name === "NotAllowedError") setNeedsClick(true);
     });
   }, []);
-
-  function applyResume(video: HTMLVideoElement) {
-    if (resumeAt.current === null) return;
-    video.currentTime = resumeAt.current;
-    resumeAt.current = null;
-  }
 
   useEffect(() => {
     const video = videoRef.current;
@@ -55,6 +36,7 @@ export function TiqsiHero() {
     video.muted = true;
     video.setAttribute("muted", "");
     pausedByUser.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setNeedsClick(pausedByUser.current);
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) video.pause();
@@ -63,26 +45,7 @@ export function TiqsiHero() {
       { threshold: 0.2 },
     );
     observer.observe(video);
-
-    const stopWaiting = () => {
-      document.removeEventListener("touchend", startOnTouch);
-      document.removeEventListener("click", startOnTouch);
-      video.removeEventListener("playing", stopWaiting);
-    };
-    const startOnTouch = (e: Event) => {
-      // Touches on the player are already handled by its own controls
-      if (pausedByUser.current || !video.paused || video.parentElement?.contains(e.target as Node)) return;
-      const box = video.getBoundingClientRect();
-      if (box.top < window.innerHeight && box.bottom > 0) play();
-    };
-    document.addEventListener("touchend", startOnTouch, { passive: true });
-    document.addEventListener("click", startOnTouch);
-    video.addEventListener("playing", stopWaiting);
-
-    return () => {
-      observer.disconnect();
-      stopWaiting();
-    };
+    return () => observer.disconnect();
   }, [play]);
 
   function togglePlay() {
@@ -98,8 +61,6 @@ export function TiqsiHero() {
     if (!video) return;
     pausedByUser.current = false;
     setEnded(false);
-    previewSince.current = 0;
-    resumeAt.current = null;
     video.currentTime = 0;
     play();
   }
@@ -166,10 +127,8 @@ export function TiqsiHero() {
             aria-label={tiqsiVideo.title}
             className="absolute inset-0 h-full w-full cursor-pointer object-cover"
             onClick={togglePlay}
-            onLoadedMetadata={(e) => applyResume(e.currentTarget)}
             onPlaying={() => {
-              previewSince.current = 0;
-              setPreview(false);
+              setNeedsClick(false);
               setPlaying(true);
               setStarted(true);
               setEnded(false);
@@ -192,9 +151,17 @@ export function TiqsiHero() {
             <img src={desktop.poster} alt="" fetchPriority="high" className="h-full w-full object-cover" />
           </picture>
 
-          {/* Over the poster, which stays until the first frames arrive */}
-          {preview && (
-            <img src={mobile.preview} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
+          {needsClick && !started && (
+            <button
+              type="button"
+              onClick={togglePlay}
+              className="absolute inset-0 flex items-center justify-center"
+              aria-label="Reproducir el vídeo"
+            >
+              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-light text-dark shadow-lg md:h-24 md:w-24">
+                <Play className="ml-1 h-8 w-8" strokeWidth={1.5} />
+              </span>
+            </button>
           )}
 
           {ended ? (
@@ -213,7 +180,7 @@ export function TiqsiHero() {
             </div>
           ) : (
             <div className="absolute bottom-3 right-3 flex gap-2 md:bottom-5 md:right-5">
-              {!preview && (
+              {started && (
                 <button type="button" onClick={togglePlay} className={round} aria-label={playing ? "Pausar el vídeo" : "Reproducir el vídeo"}>
                   <PlayIcon className="h-4 w-4" strokeWidth={1.5} />
                 </button>
