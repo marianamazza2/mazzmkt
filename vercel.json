@@ -40,6 +40,12 @@
       "permanent": true
     }
   ],
+  "headers": [
+    {
+      "source": "/videos/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+    }
+  ],
   "cleanUrls": true,
   "trailingSlash": false,
   "crons": [

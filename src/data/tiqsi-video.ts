@@ -1,4 +1,5 @@
 // Tiqsi product video: files, posters and the data for Google.
+// Browsers keep /videos for a month (vercel.json): a new cut needs a new file name.
 export const tiqsiVideo = {
   title: "Tiqsi, recepcionista con IA: cómo funciona",
   description:
@@ -9,11 +10,7 @@ export const tiqsiVideo = {
   uploadDate: "2026-12-30",
   desktop: { src: "/videos/tiqsi-web.mp4", poster: "/images/tiqsi/tiqsi-portada.webp" },
   mobile: {
-    src: "/videos/tiqsi-vertical-web.mp4",
+    src: "/videos/tiqsi-vertical-720.mp4",
     poster: "/images/tiqsi/tiqsi-vertical-portada.webp",
-    /** The whole video as a silent animated image, for phones that block autoplay (made with ffmpeg and img2webp) */
-    preview: "/images/tiqsi/tiqsi-vertical-preview.webp",
   },
-  /** Length in seconds */
-  duration: 110,
 };
