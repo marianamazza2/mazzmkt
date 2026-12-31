@@ -1,5 +1,6 @@
 // Tiqsi product video: files, posters and the data for Google.
-// Browsers keep /videos for a month (vercel.json): a new cut needs a new file name.
+// Browsers keep /videos for a day (vercel.json): a new cut needs a new file name, and the old name
+// a rewrite to the new one, because pages already open still ask for it.
 export const tiqsiVideo = {
   title: "Tiqsi, recepcionista con IA: cómo funciona",
   description:

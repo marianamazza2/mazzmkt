@@ -20,11 +20,15 @@ export function TiqsiHero() {
   const [started, setStarted] = useState(false);
   const [ended, setEnded] = useState(false);
   const [muted, setMuted] = useState(true);
-  // The video needs a click to start: the browser blocked it, or reduced motion
+  // The video needs a click to start: the browser blocked it, the file failed to load, or reduced motion
   const [needsClick, setNeedsClick] = useState(false);
 
   const play = useCallback(() => {
-    videoRef.current?.play().catch((error: unknown) => {
+    const video = videoRef.current;
+    if (!video) return;
+    // The file could not be loaded before: try again
+    if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) video.load();
+    video.play().catch((error: unknown) => {
       if (error instanceof DOMException && error.name === "NotAllowedError") setNeedsClick(true);
     });
   }, []);
@@ -47,6 +51,19 @@ export function TiqsiHero() {
     observer.observe(video);
     return () => observer.disconnect();
   }, [play]);
+
+  // A source failed. If none is left to try, play() neither starts nor fails: show the play button to try again
+  function checkSources() {
+    window.setTimeout(() => {
+      const video = videoRef.current;
+      if (video?.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) setNeedsClick(true);
+    }, 300);
+  }
+
+  function start() {
+    pausedByUser.current = false;
+    play();
+  }
 
   function togglePlay() {
     const video = videoRef.current;
@@ -139,8 +156,14 @@ export function TiqsiHero() {
               trackEvent("video_completado", { producto: "tiqsi" });
             }}
           >
-            <source media="(max-width: 767px)" src={mobile.src} type="video/mp4" />
-            <source src={desktop.src} type="video/mp4" />
+            {/* Both with media: if the vertical file fails, phones must not fall back to the horizontal one. */}
+            <source media="(max-width: 767px)" src={mobile.src} type="video/mp4" onError={checkSources} />
+            <source
+              media="(min-width: 767.02px)"
+              src={desktop.src}
+              type="video/mp4"
+              onError={checkSources}
+            />
           </video>
 
           {/* Poster as an image, so each screen gets its own and it shows before the JavaScript runs */}
@@ -154,7 +177,7 @@ export function TiqsiHero() {
           {needsClick && !started && (
             <button
               type="button"
-              onClick={togglePlay}
+              onClick={start}
               className="absolute inset-0 flex items-center justify-center"
               aria-label="Reproducir el vídeo"
             >
